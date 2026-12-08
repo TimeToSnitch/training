@@ -58,7 +58,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 .set{min-width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:none;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
 .set.on{background:var(--grn);border-color:var(--grn);color:#fff}
 .kg{width:84px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif;padding:0 10px}
-.cp{border:0;background:none;color:var(--blue);font:600 13px Inter,sans-serif;cursor:pointer;padding:6px 4px;min-height:32px}
+.cp{justify-self:start;border:0;background:none;color:var(--blue);font:600 13px Inter,sans-serif;cursor:pointer;padding:6px 4px;min-height:32px}
 .alert{border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:15px;background:light-dark(#fde9e7,#3a1f1c);border:1px solid var(--red)}
 .alert.info{background:light-dark(#fff6dc,#352c12);border-color:var(--yel)}
 .timer{position:fixed;left:0;right:0;bottom:0;background:#16181b;color:#fff;display:none;align-items:center;gap:10px;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));z-index:9;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
@@ -67,6 +67,14 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 .timer.end{background:var(--grn)}
 .fin{width:100%;margin-top:8px;background:var(--ink);color:var(--bg);border:0}
 body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.sets{flex-direction:column;align-items:stretch}
+.row{display:flex;gap:8px;align-items:center}.row .kg{width:76px}.u{font-size:13px;color:var(--mute)}
+.last{font-size:14px;color:var(--mute);margin-top:2px}
+.up{font-size:14px;font-weight:600;color:var(--grn);margin-top:2px}
+.hist{font-size:14px;color:var(--mute);margin:4px 0 0;padding-left:1.1em}
+.calc{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0 4px}.calc label{display:flex;gap:8px;align-items:center}
+label.btn{display:inline-flex;align-items:center}
+.toast{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;max-width:600px;margin:0 auto;background:var(--yel);color:#16181b;font-weight:600;padding:12px 14px;border-radius:12px;z-index:10;display:none;box-shadow:0 6px 20px rgba(0,0,0,.3)}.toast.on{display:block}
 @media(prefers-reduced-motion:reduce){.plate{transition:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -83,11 +91,25 @@ body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
 <main>
 <section class="band" id="workout"></section>
 <div class="timer" id="timer" role="timer" aria-live="polite"><span class="t" id="tt">0:00</span><span class="lbl" id="tl"></span><button id="tplus">+30 s</button><button id="tstop">Stopp</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<section class="band">
+  <h2>Rechner</h2>
+  <h3>Aufwärmen</h3>
+  <div class="calc"><label>Arbeitsgewicht <input id="wk" class="kg" inputmode="decimal" placeholder="kg"></label></div>
+  <div id="wo" class="small"></div>
+  <h3 style="margin-top:18px">Scheiben</h3>
+  <div class="calc"><label>Gesamt <input id="pk" class="kg" inputmode="decimal" placeholder="kg"></label><label>Stange <select id="pb" class="kg"><option value="20">20 kg</option><option value="15">15 kg</option><option value="10">10 kg</option><option value="0">keine</option></select></label></div>
+  <div id="po" class="small"></div>
+  <h3 style="margin-top:18px">Daten sichern</h3>
+  <p class="small">Dein Verlauf liegt nur auf diesem Handy. Ab und zu sichern, z. B. in iCloud Drive.</p>
+  <button class="btn" id="bk">Sichern</button> <label class="btn">Laden<input type="file" id="ld" accept=".json,application/json" hidden></label>
+</section>
 
 <section class="band">
   <h2>So steigerst du dich</h2>
   <ol>
-    <li><b>Wiederholungsbereich nutzen:</b> Steht da 8–10, startest du mit einem Gewicht, bei dem du 8 schaffst. Schaffst du in <i>allen</i> Sätzen 10, beim nächsten Mal 2,5–5 kg mehr (Isolation: kleinster Schritt).</li>
+    <li><b>Wiederholungsbereich nutzen:</b> Steht da 8–10, startest du mit einem Gewicht, bei dem du 8 schaffst. Schaffst du in <i>allen</i> Sätzen 10, beim nächsten Mal 2,5–5 kg mehr (Isolation: kleinster Schritt). Die App zeigt dir dann „↑ Ziel erreicht“ und trägt +2,5 kg schon vor.</li>
     <li><b>RIR</b> = Wiederholungen im Tank. RIR 2 heißt: noch 2 wären gegangen. Grundübungen RIR 1–2, Isolation RIR 0–1, Beine RIR 2–3.</li>
     <li>Die Runde zählt die App selbst: Nach D und „Workout abschließen“ geht es eine Runde weiter. <b>Runde 1–2:</b> überall RIR 3, Technik und Gewichte finden. <b>Runde 3–6:</b> nach Plan. <b>Runde 7:</b> Deload, gleiche Gewichte, Sätze halbieren, RIR 4. Danach wieder Runde 1 mit etwas mehr Gewicht.</li>
     <li>Aufwärmen: Aufwärmsätze vor der ersten schweren Übung. Vor dem Beintag zusätzlich 5–8 Min. Rad.</li>
@@ -162,9 +184,30 @@ const W=[
 ];
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let st=Object.assign({cur:0,next:0,round:1,sets:{},kg:{}},store.get("tp-state")||{});
+const FRESH=()=>({cur:0,next:0,round:1,sets:{},kg:{},w:{},log:[]});
+let st=Object.assign(FRESH(),store.get("tp-state")||{});
 const save=()=>store.set("tp-state",st);
 const $=id=>document.getElementById(id);
+// Logbuch: st.w[id][satz]={k,r} läuft gerade, st.log=[{d,w,r,x:{id:[[kg,wdh],…]}}] beim Abschließen.
+const num=v=>{const x=parseFloat(String(v??"").replace(",","."));return isFinite(x)?x:null};
+const r25=x=>Math.round(x/2.5)*2.5;
+const de=x=>String(+(+x).toFixed(2)).replace(".",",");
+const dd=d=>d.slice(8,10)+"."+d.slice(5,7)+".";
+const timed=e=>/\ss$/.test(e[3]);
+const topR=e=>{const m=e[3].split("×")[1].match(/\d+/g);return m?+m[m.length-1]:0};
+const e1=(k,r)=>k>0&&r>0?k*(1+r/30):0; // Epley-Schätzung
+const hist=id=>st.log.filter(l=>l.x&&l.x[id]).map(l=>({d:l.d,r:l.r,s:l.x[id]}));
+const fs=(e,s)=>timed(e)?(s[0]?de(s[0])+" kg · ":"")+s[1]+" s":(s[0]?de(s[0])+"×":"")+s[1];
+const plates=(tot,bar)=>{let side=(tot-bar)/2;const out=[];for(const p of [25,20,15,10,5,2.5,1.25])while(side>=p-1e-9){out.push(p);side-=p}return {out,rest:Math.max(0,side)}};
+const warm=k=>[[.5,8],[.7,4],[.85,2]].map(([p,r])=>[r25(k*p),r]);
+// Ziel erreicht = letzte normale Einheit mit allen geplanten Sätzen am oberen Ende des Bereichs
+const up=(e,L)=>!!L&&st.round!==7&&L.r!==7&&e[4]!=="–"&&!timed(e)&&L.s.length>=(parseInt(e[3])||1)&&L.s.every(s=>s[1]>=topR(e));
+function sug(e,id,j){const L=hist(id).at(-1),p=L?L.s[Math.min(j,L.s.length-1)]:null;let k=p?p[0]:num(st.kg[id]);if(k&&up(e,L))k+=2.5;return {k:k??"",r:p?p[1]:""}}
+function isRecord(e,id,j,k,r){const v=timed(e)?0:e1(k,r);if(!v)return false;const H=hist(id);let best=0;for(const h of H)for(const s of h.s)best=Math.max(best,e1(s[0],s[1]));(st.sets[id]||[]).forEach(i=>{if(i!==j){const x=(st.w[id]||[])[i]||{};best=Math.max(best,e1(num(x.k),num(x.r)))}});return H.length>0&&v>best+1e-6}
+console.assert(plates(100,20).out.join()==="25,15"&&plates(61,20).rest>0,"plates");
+console.assert(warm(100).map(x=>x[0]).join()==="50,70,85"&&topR(["","","","3 × 8–10"])===10&&timed(["","","","3 × 30–45 s"]),"helpers");
+let tT=0;function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(tT);tT=setTimeout(()=>$("toast").classList.remove("on"),5000)}
+let openH=null;
 const phase=r=>r<=2?["Einstieg","überall RIR 3, Technik und Gewichte finden"]:r<=6?["Aufbau","RIR wie angegeben, Gewicht steigern"]:["Deload","Sätze halbiert, gleiche Gewichte, RIR 4"];
 const nSets=e=>{const n=parseInt(e[3])||1;return st.round===7?Math.ceil(n/2):n};
 const secs=t=>{const[m,s]=t.split(":").map(Number);return m*60+(s||0)};
@@ -198,16 +241,41 @@ function render(){
    <div class="app">Suche: <code>${esc(e[1])}</code>${e[2]?" ✓":""} <button class="cp" data-c="${esc(e[1])}">Kopieren</button></div>
    <div class="nums"><span class="s">${n} × ${esc(e[3].split("×")[1].trim())}</span><span>${rir}</span><span>Pause ${esc(e[5])}</span></div>
    ${e[6]?`<div class="note">${e[6]}</div>`:""}
-   <div class="sets">${Array.from({length:n},(_,j)=>`<button class="set${on.includes(j)?" on":""}" data-id="${id}" data-j="${j}" data-p="${secs(e[5])}" data-n="${esc(e[0])}" aria-pressed="${on.includes(j)}" aria-label="Satz ${j+1}">${on.includes(j)?"✓":j+1}</button>`).join("")}
-   <input class="kg" inputmode="decimal" data-id="${id}" placeholder="kg" aria-label="Gewicht ${esc(e[0])}" value="${esc(st.kg[id]??"")}"></div></div>`}).join("");
+   ${(()=>{const H=hist(id),L=H.at(-1);let s="";
+     if(L)s+=`<div class="last">Letztes Mal (${dd(L.d)}): ${L.s.map(x=>fs(e,x)).join(" · ")}</div>`;
+     if(up(e,L))s+=`<div class="up">↑ Ziel erreicht: heute +2,5 kg (Maschine/Kabel: kleinster Schritt)</div>`;
+     const k1=num(((st.w[id]||[])[0]||{}).k)??num(sug(e,id,0).k);
+     if(i===0&&k1>0&&!timed(e))s+=`<div class="note">Aufwärmen: ${warm(k1).map(([a,r])=>de(a)+" × "+r).join(" · ")}</div>`;
+     s+=`<button class="cp" data-h="${id}" aria-expanded="${openH===id}">${openH===id?"Verlauf zu":"Verlauf"}</button>`;
+     if(openH===id)s+=H.length?`<ul class="hist">${H.slice(-10).reverse().map(h=>{const b=Math.max(...h.s.map(x=>e1(x[0],x[1])));return `<li>${dd(h.d)}${h.r===7?" (Deload)":""}: ${h.s.map(x=>fs(e,x)).join(" · ")}${b&&!timed(e)?" · 1RM ≈ "+Math.round(b)+" kg":""}</li>`}).join("")}</ul>`:`<div class="hist">Noch kein Eintrag. Wird beim Abschließen gespeichert.</div>`;
+     return s})()}
+   <div class="sets">${Array.from({length:n},(_,j)=>{const v=(st.w[id]||[])[j]||{},p=sug(e,id,j),d=on.includes(j);return `<div class="row"><button class="set${d?" on":""}" data-id="${id}" data-i="${i}" data-j="${j}" data-p="${secs(e[5])}" data-n="${esc(e[0])}" aria-pressed="${d}" aria-label="Satz ${j+1} erledigt">${d?"✓":j+1}</button>
+   <input class="kg" inputmode="decimal" data-id="${id}" data-j="${j}" data-f="k" placeholder="${esc(p.k===""?"kg":de(p.k))}" aria-label="Satz ${j+1} Gewicht in kg" value="${esc(v.k??"")}"><span class="u">kg</span>
+   <input class="kg" inputmode="numeric" data-id="${id}" data-j="${j}" data-f="r" placeholder="${esc(p.r===""?(timed(e)?"s":"Wdh"):p.r)}" aria-label="Satz ${j+1} ${timed(e)?"Sekunden":"Wiederholungen"}" value="${esc(v.r??"")}"><span class="u">${timed(e)?"s":"Wdh"}</span></div>`}).join("")}</div></div>`}).join("");
   $("workout").innerHTML=`<h2>${w.k} · ${esc(w.t)}</h2><div class="meta"><span>${esc(w.m)}</span><span>${doneN} von ${total} Sätzen</span></div>`+alerts+cards+
-   `<button class="btn fin" id="fin">${armed?"Sicher? Nochmal tippen":"Workout abschließen"}</button><p class="small">Abschließen leert die Haken, springt zum nächsten Workout und zählt nach D die Runde hoch. Gewichte bleiben gespeichert, nur auf diesem Handy.</p>`;
-  $("workout").querySelectorAll(".set").forEach(b=>b.onclick=()=>{const id=b.dataset.id,j=+b.dataset.j,l=st.sets[id]||[];const add=!l.includes(j);st.sets[id]=add?[...l,j]:l.filter(x=>x!==j);save();if(add)startTimer(+b.dataset.p,b.dataset.n);render()});
-  $("workout").querySelectorAll(".kg").forEach(inp=>inp.onchange=()=>{st.kg[inp.dataset.id]=inp.value.trim();save()});
-  $("workout").querySelectorAll(".cp").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.textContent="Kopiert"}catch(e){b.textContent="Geht hier nicht"}});
-  $("fin").onclick=()=>{if(!armed){armed=true;render();return}armed=false;w.x.forEach((e,i)=>delete st.sets[w.k+i]);if(st.cur===3)st.round=st.round>=7?1:st.round+1;st.cur=st.next=(st.cur+1)%4;save();render();scrollTo({top:0,behavior:"smooth"})};
+   `<button class="btn fin" id="fin">${armed?"Sicher? Nochmal tippen":"Workout abschließen"}</button><p class="small">Abschließen speichert die erledigten Sätze im Verlauf, leert die Haken, springt zum nächsten Workout und zählt nach D die Runde hoch. Leere Felder übernehmen beim Abhaken den grauen Vorschlag. Alles nur auf diesem Handy.</p>`;
+  $("workout").querySelectorAll(".set").forEach(b=>b.onclick=()=>{const id=b.dataset.id,j=+b.dataset.j,e=w.x[+b.dataset.i],l=st.sets[id]||[];const add=!l.includes(j);
+   if(add){const a=st.w[id]=st.w[id]||[],v=a[j]=a[j]||{},p=sug(e,id,j);if(!v.k&&p.k!=="")v.k=String(p.k);if(!v.r&&p.r!=="")v.r=String(p.r);
+    const k=num(v.k),r=num(v.r);if(isRecord(e,id,j,k,r))toast(`Neuer Rekord! ${e[0]}: ${de(k)} kg × ${r} (1RM ≈ ${Math.round(e1(k,r))} kg)`)}
+   st.sets[id]=add?[...l,j]:l.filter(x=>x!==j);save();if(add)startTimer(+b.dataset.p,b.dataset.n);render()});
+  $("workout").querySelectorAll(".kg").forEach(inp=>inp.onchange=()=>{const a=st.w[inp.dataset.id]=st.w[inp.dataset.id]||[],j=+inp.dataset.j;(a[j]=a[j]||{})[inp.dataset.f]=inp.value.trim();save()});
+  $("workout").querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{openH=openH===b.dataset.h?null:b.dataset.h;render()});
+  $("workout").querySelectorAll(".cp[data-c]").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.textContent="Kopiert"}catch(e){b.textContent="Geht hier nicht"}});
+  $("fin").onclick=()=>{if(!armed){armed=true;render();return}armed=false;const x={};
+   w.x.forEach((e,i)=>{const id=w.k+i,s=(st.sets[id]||[]).slice().sort((a,b)=>a-b).map(j=>{const v=(st.w[id]||[])[j]||{};return [num(v.k)??0,num(v.r)??0]});
+    if(s.length){x[id]=s;if(s.at(-1)[0])st.kg[id]=String(s.at(-1)[0])}delete st.sets[id];delete st.w[id]});
+   if(Object.keys(x).length)st.log.push({d:new Date().toLocaleDateString("sv"),w:w.k,r:st.round,x});if(st.cur===3)st.round=st.round>=7?1:st.round+1;st.cur=st.next=(st.cur+1)%4;save();render();scrollTo({top:0,behavior:"smooth"})};
 }
 render();
+$("wk").oninput=()=>{const k=num($("wk").value);$("wo").textContent=k>0?warm(k).map(([a,r])=>de(a)+" kg × "+r).join(" · ")+" · dann Arbeitssätze":""};
+const pc=()=>{const k=num($("pk").value),b=+$("pb").value;if(!(k>0)){$("po").textContent="";return}if(k<b){$("po").textContent="Weniger als die Stange.";return}
+ const {out,rest}=plates(k,b);$("po").textContent=(out.length?"Pro Seite: "+out.map(de).join(" + ")+" kg":"Nur die Stange")+(rest>.01?` · Rest ${de(rest)} kg pro Seite geht nicht auf`:"")};
+$("pk").oninput=pc;$("pb").onchange=pc;
+$("bk").onclick=async()=>{const n="training-backup-"+new Date().toLocaleDateString("sv")+".json",f=new File([JSON.stringify(st)],n,{type:"application/json"});
+ try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==="AbortError")return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=n;a.click()};
+$("ld").onchange=async()=>{try{const d=JSON.parse(await $("ld").files[0].text());if(!d||!Array.isArray(d.log))throw 0;
+ if(confirm("Backup laden? Die Daten auf diesem Handy werden ersetzt.")){st=Object.assign(FRESH(),d);save();render()}}catch(e){alert("Diese Datei ist kein Trainings-Backup.")}$("ld").value=""};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 </script>
