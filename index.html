@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trainingsplan 4er-Split</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Training">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#16181b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#16181b);--card:light-dark(#ffffff,#202327);--ink:light-dark(#16181b,#ecebe6);--mute:light-dark(#5b5f66,#a3a7ad);--line:light-dark(#dcdad3,#33373d);--red:#d8352a;--blue:#2f6fd6;--yel:#e8b21c;--grn:#2e9a5b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,7vw,52px)}h2{font-size:30px;margin-bottom:10px}h3{font-size:22px}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px);max-width:820px;margin:0 auto}
+.top{background:#16181b;color:#ecebe6;max-width:none;padding-top:max(clamp(22px,4vw,48px),calc(env(safe-area-inset-top) + 12px))}
+.top>*{max-width:820px;margin-left:auto;margin-right:auto}
+.top p{color:#b9bcc1;margin:8px auto 0}
+.plates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.plate{all:unset;cursor:pointer;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;position:relative;color:#fff;font:700 clamp(15px,3.6vw,22px)/1 "Barlow Condensed",sans-serif;box-shadow:inset 0 0 0 6px rgba(0,0,0,.25),inset 0 -10px 18px rgba(0,0,0,.25);opacity:.5;transition:transform .2s,opacity .2s}
+.plate::after{content:"";position:absolute;width:14%;aspect-ratio:1;border-radius:50%;background:#16181b;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+.plate span{position:absolute;bottom:16%;left:0;right:0;font-size:.62em;font-weight:600;letter-spacing:.02em}
+.plate b{position:absolute;top:15%;left:0;right:0;font-size:1.25em}
+.plate[aria-selected=true]{opacity:1;transform:scale(1.06)}
+.plate:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.arrow{color:#8a8e94;font-size:14px;margin-top:10px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--mute);font-size:14px;margin:6px 0 14px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr);gap:4px 12px}
+.ex.done{opacity:.5}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.name{font-weight:600;font-size:17px}
+.app{font-size:14px;color:var(--mute)}
+.app code{font:600 13px/1.4 ui-monospace,monospace;background:light-dark(#efeee9,#2a2e33);padding:1px 6px;border-radius:6px}
+.nums{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.nums span{font-size:14px;white-space:nowrap;border-radius:999px;padding:2px 10px;background:light-dark(#efeee9,#2a2e33)}
+.nums .s{background:var(--ink);color:var(--bg);font-weight:600}
+.note{font-size:14px;color:var(--mute);margin-top:4px}
+.knee{color:var(--red);font-weight:600}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.box{border-left:4px solid var(--red);background:var(--card);padding:14px 16px;border-radius:0 12px 12px 0;margin:14px 0}
+ol,ul{padding-left:1.2em}li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.small{font-size:13px;color:var(--mute)}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px;color:#d6d8db;font-size:15px}
+.bar b{color:#fff}.bar .phase{background:#2a2e33;border-radius:999px;padding:4px 12px}
+.rnd{display:inline-flex;gap:6px;align-items:center}.rnd button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #3a3e44;background:#202327;color:#fff;font:600 18px Inter,sans-serif;cursor:pointer}
+.next{position:absolute;top:-6px;right:-2px;background:#fff;color:#16181b;font:700 11px Inter,sans-serif;border-radius:999px;padding:2px 7px;z-index:2}
+.sets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.set{min-width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:none;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.set.on{background:var(--grn);border-color:var(--grn);color:#fff}
+.kg{width:84px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif;padding:0 10px}
+.cp{border:0;background:none;color:var(--blue);font:600 13px Inter,sans-serif;cursor:pointer;padding:6px 4px;min-height:32px}
+.alert{border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:15px;background:light-dark(#fde9e7,#3a1f1c);border:1px solid var(--red)}
+.alert.info{background:light-dark(#fff6dc,#352c12);border-color:var(--yel)}
+.timer{position:fixed;left:0;right:0;bottom:0;background:#16181b;color:#fff;display:none;align-items:center;gap:10px;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));z-index:9;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+.timer.on{display:flex}.timer .t{font:700 34px/1 "Barlow Condensed",sans-serif;min-width:80px}.timer .lbl{flex:1;font-size:14px;color:#b9bcc1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.timer button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #3a3e44;background:#202327;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.timer.end{background:var(--grn)}
+.fin{width:100%;margin-top:8px;background:var(--ink);color:var(--bg);border:0}
+body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){.plate{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top">
+  <h1>Trainingsplan: 4er-Split, knieschonend</h1>
+  <p>Gym jeden 2. Tag. Reihenfolge A → B → C → D, dann von vorn. Eine Runde dauert etwa 8 Tage.</p>
+  <div class="plates" role="tablist" aria-label="Workout wählen" id="plates"></div>
+  <div class="arrow">„Jetzt“ markiert das nächste Workout. Satz antippen = erledigt, die Pause läuft automatisch.</div>
+  <div class="bar" id="bar"></div>
+</header>
+
+<main>
+<section class="band" id="workout"></section>
+<div class="timer" id="timer" role="timer" aria-live="polite"><span class="t" id="tt">0:00</span><span class="lbl" id="tl"></span><button id="tplus">+30 s</button><button id="tstop">Stopp</button></div>
+
+<section class="band">
+  <h2>So steigerst du dich</h2>
+  <ol>
+    <li><b>Wiederholungsbereich nutzen:</b> Steht da 8–10, startest du mit einem Gewicht, bei dem du 8 schaffst. Schaffst du in <i>allen</i> Sätzen 10, beim nächsten Mal 2,5–5 kg mehr (Isolation: kleinster Schritt).</li>
+    <li><b>RIR</b> = Wiederholungen im Tank. RIR 2 heißt: noch 2 wären gegangen. Grundübungen RIR 1–2, Isolation RIR 0–1, Beine RIR 2–3.</li>
+    <li>Die Runde zählt die App selbst: Nach D und „Workout abschließen“ geht es eine Runde weiter. <b>Runde 1–2:</b> überall RIR 3, Technik und Gewichte finden. <b>Runde 3–6:</b> nach Plan. <b>Runde 7:</b> Deload, gleiche Gewichte, Sätze halbieren, RIR 4. Danach wieder Runde 1 mit etwas mehr Gewicht.</li>
+    <li>Aufwärmen: Aufwärmsätze vor der ersten schweren Übung. Vor dem Beintag zusätzlich 5–8 Min. Rad.</li>
+  </ol>
+</section>
+
+<section class="band">
+  <h2>Knie: deine Regeln</h2>
+  <div class="box">
+    <b>Vor dem ersten Beintag:</b> Freigabe von Orthopäde oder Physio holen. Dieser Plan ist eine Trainingsidee, keine ärztliche Freigabe.
+  </div>
+  <ul>
+    <li><b>Schmerz:</b> im Satz höchstens 3 von 10, am nächsten Morgen weg, keine Schwellung. Sonst Gewicht oder Bewegungsweg zurück.</li>
+    <li><b>Kniebeugung unter Last</b> nur bis etwa 90°. Keine tiefen Kniebeugen, keine Sprünge, keine Ausfallschritte mit Drehung, bis das freigegeben ist.</li>
+    <li><b>Sofort aufhören und abklären lassen:</b> Knie blockiert oder rastet ein, knickt weg, schwillt an, stechender Schmerz im Gelenkspalt.</li>
+    <li><b>Basketball Mo + Mi:</b> Beine (C) nicht am Sonntag oder Dienstag. Ist C dann dran, erst D machen und C einen Tag später.</li>
+  </ul>
+</section>
+
+<section class="band">
+  <h2>Was sich gegenüber deinem alten Split ändert</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Änderung</th><th>Warum</th></tr></thead>
+    <tbody>
+      <tr><td>Beintag neu (knieschonend)</td><td>Kräftige Hüfte und Beinrückseite schützen die Knie beim Basketball</td></tr>
+      <tr><td>Klimmzüge, Kabelrudern, Face Pulls neu</td><td>Vertikaler Zug fehlte, Face Pulls für gesunde Schultern beim Werfen</td></tr>
+      <tr><td>Schrägbank, Dips und Schulterdrücken neu, Chest Press raus</td><td>Freie Grundübungen statt Maschine, Dips nehmen den Trizeps mit</td></tr>
+      <tr><td>Front Raises raus</td><td>Vordere Schulter arbeitet bei jedem Drücken schon mit</td></tr>
+      <tr><td>Reverse Curls hinter dem Rücken raus</td><td>Ersetzt durch Hammer Curls und Kurzhantel-Curls</td></tr>
+      <tr><td>High Cable Flys und Back Extensions raus</td><td>Platz für wichtigere Übungen, Rückenstrecker macht das RDL</td></tr>
+      <tr><td>Pallof Press neu</td><td>Rumpf gegen Drehung, hilft bei Richtungswechseln</td></tr>
+      <tr><td>Fest 4 × 8 → Bereiche mit RIR</td><td>Klare Regel, wann das Gewicht steigt</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">Stand 09.12.2026. Erstellt mit Claude für den eigenen Gebrauch.</p>
+</section>
+</main>
+
+<script>
+{
+const W=[
+ {k:"A",t:"Push",c:"var(--red)",m:"Brust · Schulter · Trizeps",x:[
+  ["Schrägbankdrücken mit Kurzhanteln","Incline Bench Press · Dumbbells",0,"3 × 8–10","RIR 1–2","2:00","Bank ca. 30°"],
+  ["Dips mit Gewicht","Dips",0,"3 × 6–10","RIR 1–2","2:30","Oberkörper leicht vor, unten bis Oberarm parallel. Über 10 Wdh.: Gewicht dazu"],
+  ["Schulterdrücken (Maschine)","Shoulder Press · Machine",0,"3 × 8–10","RIR 1–2","2:00",""],
+  ["Butterfly, weiter Griff","Butterfly with Wide Grip · Machine",1,"2 × 10–15","RIR 0–1","1:30",""],
+  ["Trizeps über Kopf mit Seil","Overhead Triceps Extensions with Rope · Cable",1,"3 × 10–15","RIR 0–1","1:30",""]]},
+ {k:"B",t:"Pull",c:"var(--blue)",m:"Rücken · Bizeps · hintere Schulter",x:[
+  ["Klimmzüge (mit Gewicht, wenn über 10)","Pull-ups",0,"3 × 6–10","RIR 1–2","2:30","Ganz aushängen, Brust zur Stange. Über 10 Wdh.: Gewicht dazu"],
+  ["T-Bar-Rudern, enger Griff","T-Bar Rows with Close Grip · Barbell",1,"3 × 8–10","RIR 1–2","2:30","Rücken gerade, kein Schwung"],
+  ["Kabelrudern sitzend","Seated Cable Row",0,"3 × 10–12","RIR 1–2","2:00",""],
+  ["Pullovers am Kabel","Pullovers · Cable",1,"2 × 12–15","RIR 0–1","1:30",""],
+  ["Face Pulls","Face Pulls · Cable",0,"2 × 12–15","RIR 1","1:30","Seil auf Augenhöhe, Ellbogen hoch"],
+  ["Preacher Curls am Kabel","Preacher Curls · Cable",1,"3 × 10–12","RIR 0–1","1:30",""],
+  ["Hammer Curls","Hammer Curls · Dumbbells",0,"2 × 10–12","RIR 0–1","1:00",""]]},
+ {k:"C",t:"Beine",c:"var(--yel)",m:"knieschonend · vorher 5–8 Min. Rad",x:[
+  ["Hip Thrust","Hip Thrust",0,"3 × 8–12","RIR 2","2:30","Knie bleibt fast ruhig, Kraft aus dem Gesäß"],
+  ["Rumänisches Kreuzheben, Kurzhanteln","Romanian Deadlift · Dumbbells",0,"3 × 8–10","RIR 2–3","2:30","Knie leicht gebeugt und fest, leicht anfangen"],
+  ["Beinbeuger sitzend","Seated Leg Curl",0,"3 × 10–12","RIR 1–2","1:30","Beinrückseite stützt das Kreuzband"],
+  ["Beinpresse","Leg Press",0,"3 × 10–12","RIR 2–3","2:00","<span class=knee>Nur bis ca. 90° im Knie</span>, Füße hoch und schulterbreit"],
+  ["Wandsitzen","Wall Sit",0,"3 × 30–45 s","–","1:00","Kniewinkel 60–90°, so tief, wie es schmerzfrei geht"],
+  ["Adduktoren-Maschine","Hip Adduction · Machine",0,"2 × 12–15","RIR 1–2","1:00","Später Copenhagen Plank, wenn freigegeben"],
+  ["Wadenheben stehend","Calf Raises",0,"3 × 12–15","RIR 0–1","1:00","Unten kurz halten"]]},
+ {k:"D",t:"Schulter",c:"var(--grn)",m:"Schulter · Arme · Rumpf",x:[
+  ["Seitheben (Maschine)","Lateral Raises · Machine",1,"4 × 12–15","RIR 0–1","1:30",""],
+  ["Reverse Flys am Kabel","Reverse Flys · Cable",1,"3 × 12–15","RIR 0–1","1:30",""],
+  ["Shrugs hinter dem Rücken","Behind-the-Back Shrugs · Smith machine",1,"3 × 10–12","RIR 1","1:30",""],
+  ["Trizepsdrücken am Kabel","Triceps Pushdowns · Cable",1,"3 × 10–15","RIR 0–1","1:00",""],
+  ["Kurzhantel-Curls","Dumbbell Curls",0,"2 × 10–12","RIR 0–1","1:00",""],
+  ["Crunches kniend am Kabel","Kneeling Crunches · Cable",1,"3 × 10–15","RIR 1","1:00",""],
+  ["Pallof Press","Pallof Press · Cable",0,"2 × 10 je Seite","–","1:00","Rumpf hält gegen die Drehung"]]}
+];
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let st=Object.assign({cur:0,next:0,round:1,sets:{},kg:{}},store.get("tp-state")||{});
+const save=()=>store.set("tp-state",st);
+const $=id=>document.getElementById(id);
+const phase=r=>r<=2?["Einstieg","überall RIR 3, Technik und Gewichte finden"]:r<=6?["Aufbau","RIR wie angegeben, Gewicht steigern"]:["Deload","Sätze halbiert, gleiche Gewichte, RIR 4"];
+const nSets=e=>{const n=parseInt(e[3])||1;return st.round===7?Math.ceil(n/2):n};
+const secs=t=>{const[m,s]=t.split(":").map(Number);return m*60+(s||0)};
+const fmt=x=>Math.floor(x/60)+":"+String(x%60).padStart(2,"0");
+let tEnd=0,tLbl="",tId=0,ac=null,lock=null;
+// Bildschirm bleibt an, solange die Pause läuft: bei gesperrtem iPhone pausiert iOS die App und der Ton käme nicht.
+async function wake(on){try{if(on&&!lock&&navigator.wakeLock){lock=await navigator.wakeLock.request("screen");lock.onrelease=()=>lock=null}else if(!on&&lock){await lock.release()}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&tId)wake(true)});
+function beep(){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.4)}catch(e){}try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}
+function tick(){const left=Math.max(0,Math.round((tEnd-Date.now())/1000));$("tt").textContent=fmt(left);$("tl").textContent=left?tLbl:"Pause vorbei: nächster Satz";$("timer").classList.toggle("end",!left);if(!left){clearInterval(tId);tId=0;beep();wake(false)}}
+function startTimer(sec,lbl){try{ac=ac||new AudioContext();ac.resume()}catch(e){}tEnd=Date.now()+sec*1000;tLbl="Pause · "+lbl;$("timer").classList.add("on");clearInterval(tId);tId=setInterval(tick,500);wake(true);tick()}
+$("tplus").onclick=()=>{tEnd=Math.max(tEnd,Date.now())+30000;if(!tId){tId=setInterval(tick,500);wake(true)}tick()};
+$("tstop").onclick=()=>{clearInterval(tId);tId=0;wake(false);$("timer").classList.remove("on","end")};
+let armed=false;
+function render(){
+  const [ph,phTxt]=phase(st.round);
+  $("bar").innerHTML=`<span>Runde <b>${st.round}</b> von 7</span><span class="phase">${ph}: ${phTxt}</span><span class="rnd"><button id="rm" aria-label="Runde zurück">−</button><button id="rp" aria-label="Runde vor">+</button></span>`;
+  $("rm").onclick=()=>{st.round=Math.max(1,st.round-1);save();render()};$("rp").onclick=()=>{st.round=Math.min(7,st.round+1);save();render()};
+  $("plates").innerHTML=W.map((w,i)=>`<button class="plate" role="tab" aria-label="${w.k} ${w.t}" aria-selected="${i===st.cur}" style="background:${w.c}">${i===st.next?'<i class="next">Jetzt</i>':""}<b>${w.k}</b><span>${w.t}</span></button>`).join("");
+  $("plates").querySelectorAll(".plate").forEach((b,i)=>b.onclick=()=>{st.cur=i;armed=false;save();render()});
+  const w=W[st.cur],day=new Date().getDay();
+  let alerts="";
+  if(w.k==="C")alerts+=`<div class="alert"><b>Knie:</b> max. ca. 90° unter Last, Schmerz höchstens 3/10. Stopp bei Blockieren, Wegknicken oder Schwellung. Erst nach Freigabe vom Arzt oder Physio.</div>`;
+  if(w.k==="C"&&(day===0||day===2))alerts+=`<div class="alert info"><b>Morgen ist Basketball.</b> Heute lieber D machen, Beine einen Tag später.</div>`;
+  if(st.round===7)alerts+=`<div class="alert info"><b>Deload-Runde:</b> Sätze sind halbiert. Gleiche Gewichte, locker bleiben.</div>`;
+  let total=0,doneN=0;
+  const cards=w.x.map((e,i)=>{const id=w.k+i,n=nSets(e),on=st.sets[id]||[];total+=n;doneN+=on.filter(x=>x<n).length;
+   const rir=st.round<=2&&e[4]!=="–"?"RIR 3":st.round===7&&e[4]!=="–"?"RIR 4":e[4];
+   return `<div class="ex${on.filter(x=>x<n).length>=n?" done":""}">
+   <div class="name">${esc(e[0])}</div>
+   <div class="app">Suche: <code>${esc(e[1])}</code>${e[2]?" ✓":""} <button class="cp" data-c="${esc(e[1])}">Kopieren</button></div>
+   <div class="nums"><span class="s">${n} × ${esc(e[3].split("×")[1].trim())}</span><span>${rir}</span><span>Pause ${esc(e[5])}</span></div>
+   ${e[6]?`<div class="note">${e[6]}</div>`:""}
+   <div class="sets">${Array.from({length:n},(_,j)=>`<button class="set${on.includes(j)?" on":""}" data-id="${id}" data-j="${j}" data-p="${secs(e[5])}" data-n="${esc(e[0])}" aria-pressed="${on.includes(j)}" aria-label="Satz ${j+1}">${on.includes(j)?"✓":j+1}</button>`).join("")}
+   <input class="kg" inputmode="decimal" data-id="${id}" placeholder="kg" aria-label="Gewicht ${esc(e[0])}" value="${esc(st.kg[id]??"")}"></div></div>`}).join("");
+  $("workout").innerHTML=`<h2>${w.k} · ${esc(w.t)}</h2><div class="meta"><span>${esc(w.m)}</span><span>${doneN} von ${total} Sätzen</span></div>`+alerts+cards+
+   `<button class="btn fin" id="fin">${armed?"Sicher? Nochmal tippen":"Workout abschließen"}</button><p class="small">Abschließen leert die Haken, springt zum nächsten Workout und zählt nach D die Runde hoch. Gewichte bleiben gespeichert, nur auf diesem Handy.</p>`;
+  $("workout").querySelectorAll(".set").forEach(b=>b.onclick=()=>{const id=b.dataset.id,j=+b.dataset.j,l=st.sets[id]||[];const add=!l.includes(j);st.sets[id]=add?[...l,j]:l.filter(x=>x!==j);save();if(add)startTimer(+b.dataset.p,b.dataset.n);render()});
+  $("workout").querySelectorAll(".kg").forEach(inp=>inp.onchange=()=>{st.kg[inp.dataset.id]=inp.value.trim();save()});
+  $("workout").querySelectorAll(".cp").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.c);b.textContent="Kopiert"}catch(e){b.textContent="Geht hier nicht"}});
+  $("fin").onclick=()=>{if(!armed){armed=true;render();return}armed=false;w.x.forEach((e,i)=>delete st.sets[w.k+i]);if(st.cur===3)st.round=st.round>=7?1:st.round+1;st.cur=st.next=(st.cur+1)%4;save();render();scrollTo({top:0,behavior:"smooth"})};
+}
+render();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
