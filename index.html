@@ -3,88 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Trainingsplan 4er-Split</title>
+<title>TimeToGym</title>
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Training">
+<meta name="apple-mobile-web-app-title" content="TimeToGym">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#16181b">
+<meta name="theme-color" content="#141619">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#16181b);--card:light-dark(#ffffff,#202327);--ink:light-dark(#16181b,#ecebe6);--mute:light-dark(#5b5f66,#a3a7ad);--line:light-dark(#dcdad3,#33373d);--red:#d8352a;--blue:#2f6fd6;--yel:#e8b21c;--grn:#2e9a5b}
+/* TimeToGym · Design-Tokens. Herkunft: TimeToSnitch-Wallpaper (Graphit, Schnee, Abendlicht), bewusst entsättigt.
+   Eine Akzentfarbe (Bernstein) nur für die eine Hauptaktion und Hinweise. Alles andere Graphit und Schnee. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f3f1ec,#141619);--card:light-dark(#ffffff,#1c1f23);--raise:light-dark(#ebe8e2,#24282d);
+ --ink:light-dark(#1a1c1f,#ebe7e0);--mute:light-dark(#5d6168,#9da2a8);--line:light-dark(#dcd8d0,#2c3035);
+ --acc:light-dark(#8a5f25,#d1a464);--acc-bg:#d1a464;--acc-ink:#141619;
+ --ok:light-dark(#3f7a52,#7fa889);--on-ok:light-dark(#ffffff,#141619);--warn:light-dark(#a54a37,#c9705f);
+ --pa:#b06a5c;--pb:#6d87a3;--pc:#c4a46b;--pd:#7c9a84;
+ --night:#101214;--snow:#ebe7e0;--slate:#9da2a8;
+ --r:12px;--r-s:10px;--f-head:"Barlow Condensed",Inter,system-ui,sans-serif;--f-body:Inter,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(34px,7vw,52px)}h2{font-size:30px;margin-bottom:10px}h3{font-size:22px}
-.band{padding:clamp(22px,4vw,48px) max(5vw,16px);max-width:820px;margin:0 auto}
-.top{background:#16181b;color:#ecebe6;max-width:none;padding-top:max(clamp(22px,4vw,48px),calc(env(safe-area-inset-top) + 12px))}
-.top>*{max-width:820px;margin-left:auto;margin-right:auto}
-.top p{color:#b9bcc1;margin:8px auto 0}
-.plates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
-.plate{all:unset;cursor:pointer;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;position:relative;color:#fff;font:700 clamp(15px,3.6vw,22px)/1 "Barlow Condensed",sans-serif;box-shadow:inset 0 0 0 6px rgba(0,0,0,.25),inset 0 -10px 18px rgba(0,0,0,.25);opacity:.5;transition:transform .2s,opacity .2s}
-.plate::after{content:"";position:absolute;width:14%;aspect-ratio:1;border-radius:50%;background:#16181b;top:50%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(255,255,255,.35)}
-.plate span{position:absolute;bottom:16%;left:0;right:0;font-size:.62em;font-weight:600;letter-spacing:.02em}
-.plate b{position:absolute;top:15%;left:0;right:0;font-size:1.25em}
-.plate[aria-selected=true]{opacity:1;transform:scale(1.06)}
-.plate:focus-visible{outline:3px solid #fff;outline-offset:4px}
-.arrow{color:#8a8e94;font-size:14px;margin-top:10px}
-.meta{display:flex;flex-wrap:wrap;gap:8px 16px;color:var(--mute);font-size:14px;margin:6px 0 14px}
-.ex{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr);gap:4px 12px}
-.ex.done{opacity:.5}
-.btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--f-head);font-weight:600;line-height:1.1;margin:0;letter-spacing:.01em;text-wrap:balance}
+h2{font-size:28px;margin-bottom:10px}h3{font-size:20px;margin:16px 0 4px}
+.band{padding:clamp(20px,4vw,40px) max(5vw,16px);max-width:760px;margin:0 auto}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* Kopf: immer dunkel, wie das Markenbild */
+.top{background:var(--night);color:var(--snow);max-width:none;padding-top:max(20px,calc(env(safe-area-inset-top) + 10px));padding-bottom:22px}
+.top>*{max-width:760px;margin-left:auto;margin-right:auto}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:40px;height:40px;flex:none}
+.word{font:600 26px/1 var(--f-head);letter-spacing:.04em;text-transform:uppercase}.word span{color:var(--slate);font-weight:500}
+.sub{color:var(--slate);font-size:14px;margin-top:6px}
+.plates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.plate{all:unset;cursor:pointer;aspect-ratio:1;border-radius:50%;position:relative;display:grid;place-items:center;color:var(--snow);background:#1c1f23;box-shadow:inset 0 0 0 3px var(--c);font:600 clamp(15px,3.6vw,20px)/1 var(--f-head);transition:background .2s,color .2s}
+.plate::after{content:"";position:absolute;width:12%;aspect-ratio:1;border-radius:50%;background:var(--night);top:50%;left:50%;transform:translate(-50%,-50%)}
+.plate b{position:absolute;top:17%;left:0;right:0;text-align:center;font-size:1.3em;font-weight:600}
+.plate span{position:absolute;bottom:17%;left:0;right:0;text-align:center;font-size:.7em;font-weight:500;letter-spacing:.03em}
+.plate[aria-selected=true]{background:var(--c);color:#141619;box-shadow:none}
+.plate:focus-visible{outline:2px solid var(--snow);outline-offset:4px}
+.next{position:absolute;top:-4px;right:0;background:var(--snow);color:#141619;font:600 11px var(--f-body);border-radius:999px;padding:2px 7px;z-index:2}
+.hint{color:var(--slate);font-size:13px;margin-top:12px}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px;color:var(--snow);font-size:15px}
+.bar .phase{background:#24282d;border-radius:999px;padding:4px 12px;color:var(--slate);font-size:14px}
+.rnd{display:inline-flex;gap:6px}.rnd button{min-width:44px;min-height:44px;border-radius:var(--r-s);border:1px solid #2c3035;background:#1c1f23;color:var(--snow);font:500 18px var(--f-body);cursor:pointer}
+
+/* Workout */
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mute);font-size:14px;margin:2px 0 14px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.ex.done{opacity:.55}
 .name{font-weight:600;font-size:17px}
-.app{font-size:14px;color:var(--mute)}
-.app code{font:600 13px/1.4 ui-monospace,monospace;background:light-dark(#efeee9,#2a2e33);padding:1px 6px;border-radius:6px}
+.app{font-size:13px;color:var(--mute)}
+.app code{font:500 12px/1.4 ui-monospace,monospace;background:var(--raise);padding:1px 6px;border-radius:6px}
 .nums{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.nums span{font-size:14px;white-space:nowrap;border-radius:999px;padding:2px 10px;background:light-dark(#efeee9,#2a2e33)}
+.nums span{font-size:13px;white-space:nowrap;border-radius:999px;padding:2px 10px;background:var(--raise);color:var(--mute)}
 .nums .s{background:var(--ink);color:var(--bg);font-weight:600}
-.note{font-size:14px;color:var(--mute);margin-top:4px}
-.knee{color:var(--red);font-weight:600}
-.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
-.box{border-left:4px solid var(--red);background:var(--card);padding:14px 16px;border-radius:0 12px 12px 0;margin:14px 0}
+.note,.last{font-size:14px;color:var(--mute)}
+.up{font-size:14px;font-weight:600;color:var(--ok)}
+.knee{color:var(--warn);font-weight:600}
+.hist{font-size:14px;color:var(--mute);margin:2px 0 0;padding-left:1.1em}
+.cp{justify-self:start;border:0;background:none;color:var(--acc);font:600 13px var(--f-body);cursor:pointer;padding:6px 2px;min-height:32px}
+.sets{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.row{display:flex;gap:8px;align-items:center}
+.set{min-width:44px;height:44px;border-radius:var(--r-s);border:1.5px solid var(--line);background:none;color:var(--ink);font:600 15px var(--f-body);cursor:pointer}
+.set.on{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}
+.kg{width:84px;height:44px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px var(--f-body);padding:0 10px}
+.row .kg{width:76px}.u{font-size:13px;color:var(--mute)}
+.alert{border-radius:var(--r);padding:12px 14px;margin:0 0 12px;font-size:15px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--warn)}
+.alert.info{border-left-color:var(--acc)}
+.btn{min-height:44px;padding:0 16px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px var(--f-body);cursor:pointer}
+label.btn{display:inline-flex;align-items:center}
+.fin{width:100%;margin-top:8px;background:var(--acc-bg);color:var(--acc-ink);border:0}
+.small{font-size:13px;color:var(--mute)}
+
+/* Aufklappbare Bereiche: Training zuerst, Wissen auf Abruf */
+details.fold{border-top:1px solid var(--line)}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:56px;font:600 22px/1.1 var(--f-head);letter-spacing:.01em}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+details.fold[open]>summary::after{transform:rotate(-135deg)}
+details.fold>div{padding-bottom:18px}
+.box{border-left:3px solid var(--warn);background:var(--card);padding:12px 14px;border-radius:0 var(--r-s) var(--r-s) 0;margin:8px 0}
+.calc{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:8px 0 4px}.calc label{display:flex;gap:8px;align-items:center}
 ol,ul{padding-left:1.2em}li{margin:4px 0}
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-.small{font-size:13px;color:var(--mute)}
 .scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:18px;color:#d6d8db;font-size:15px}
-.bar b{color:#fff}.bar .phase{background:#2a2e33;border-radius:999px;padding:4px 12px}
-.rnd{display:inline-flex;gap:6px;align-items:center}.rnd button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #3a3e44;background:#202327;color:#fff;font:600 18px Inter,sans-serif;cursor:pointer}
-.next{position:absolute;top:-6px;right:-2px;background:#fff;color:#16181b;font:700 11px Inter,sans-serif;border-radius:999px;padding:2px 7px;z-index:2}
-.sets{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
-.set{min-width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:none;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
-.set.on{background:var(--grn);border-color:var(--grn);color:#fff}
-.kg{width:84px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Inter,sans-serif;padding:0 10px}
-.cp{justify-self:start;border:0;background:none;color:var(--blue);font:600 13px Inter,sans-serif;cursor:pointer;padding:6px 4px;min-height:32px}
-.alert{border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:15px;background:light-dark(#fde9e7,#3a1f1c);border:1px solid var(--red)}
-.alert.info{background:light-dark(#fff6dc,#352c12);border-color:var(--yel)}
-.timer{position:fixed;left:0;right:0;bottom:0;background:#16181b;color:#fff;display:none;align-items:center;gap:10px;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));z-index:9;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
-.timer.on{display:flex}.timer .t{font:700 34px/1 "Barlow Condensed",sans-serif;min-width:80px}.timer .lbl{flex:1;font-size:14px;color:#b9bcc1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.timer button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #3a3e44;background:#202327;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
-.timer.end{background:var(--grn)}
-.fin{width:100%;margin-top:8px;background:var(--ink);color:var(--bg);border:0}
-body{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
-.sets{flex-direction:column;align-items:stretch}
-.row{display:flex;gap:8px;align-items:center}.row .kg{width:76px}.u{font-size:13px;color:var(--mute)}
-.last{font-size:14px;color:var(--mute);margin-top:2px}
-.up{font-size:14px;font-weight:600;color:var(--grn);margin-top:2px}
-.hist{font-size:14px;color:var(--mute);margin:4px 0 0;padding-left:1.1em}
-.calc{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:10px 0 4px}.calc label{display:flex;gap:8px;align-items:center}
-label.btn{display:inline-flex;align-items:center}
-.toast{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;max-width:600px;margin:0 auto;background:var(--yel);color:#16181b;font-weight:600;padding:12px 14px;border-radius:12px;z-index:10;display:none;box-shadow:0 6px 20px rgba(0,0,0,.3)}.toast.on{display:block}
-@media(prefers-reduced-motion:reduce){.plate{transition:none}}
+.foot{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);padding-top:18px}.foot svg{width:22px;height:22px}
+
+/* Timer und Hinweis */
+.timer{position:fixed;left:0;right:0;bottom:0;background:var(--night);color:var(--snow);display:none;align-items:center;gap:10px;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));z-index:9;border-top:1px solid #2c3035}
+.timer.on{display:flex}.timer .t{font:600 34px/1 var(--f-head);min-width:80px;color:var(--acc-bg);font-variant-numeric:tabular-nums}.timer .lbl{flex:1;font-size:14px;color:var(--slate);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.timer button{min-height:44px;padding:0 14px;border-radius:var(--r-s);border:1px solid #2c3035;background:#1c1f23;color:var(--snow);font:600 15px var(--f-body);cursor:pointer}
+.timer.end{background:#7fa889;color:#141619}.timer.end .t,.timer.end .lbl{color:#141619}
+.toast{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;max-width:600px;margin:0 auto;background:var(--acc-bg);color:var(--acc-ink);font-weight:600;padding:12px 14px;border-radius:var(--r);z-index:10;display:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}.toast.on{display:block}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tg" viewBox="80 80 352 352"><polygon points="100,92 412,92 388,126 124,126" fill="#d1a464"/><polygon points="150,142 362,142 342,172 170,172" fill="currentColor"/><rect x="237" y="172" width="38" height="178" fill="currentColor"/><path d="M326.7 245.7 A110 110 0 1 0 364.3 311" fill="none" stroke="currentColor" stroke-width="38"/><rect x="256" y="311" width="128" height="39" fill="currentColor"/></symbol></svg>
 <header class="band top">
-  <h1>Trainingsplan: 4er-Split, knieschonend</h1>
-  <p>Gym jeden 2. Tag. Reihenfolge A → B → C → D, dann von vorn. Eine Runde dauert etwa 8 Tage.</p>
+  <div class="brand"><svg aria-hidden="true"><use href="#tg"/></svg><h1 class="word">Time<span>To</span>Gym</h1></div>
+  <div class="sub">4er-Split · knieschonend · jeden 2. Tag, A → B → C → D</div>
   <div class="plates" role="tablist" aria-label="Workout wählen" id="plates"></div>
-  <div class="arrow">„Jetzt“ markiert das nächste Workout. Satz antippen = erledigt, die Pause läuft automatisch.</div>
+  <div class="hint">„Jetzt“ ist das nächste Workout. Satz antippen = erledigt, die Pause startet.</div>
   <div class="bar" id="bar"></div>
 </header>
 
@@ -93,44 +121,41 @@ label.btn{display:inline-flex;align-items:center}
 <div class="timer" id="timer" role="timer" aria-live="polite"><span class="t" id="tt">0:00</span><span class="lbl" id="tl"></span><button id="tplus">+30 s</button><button id="tstop">Stopp</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<section class="band">
-  <h2>Rechner</h2>
+<section class="band" style="padding-top:0">
+<details class="fold"><summary>Rechner</summary><div>
   <h3>Aufwärmen</h3>
   <div class="calc"><label>Arbeitsgewicht <input id="wk" class="kg" inputmode="decimal" placeholder="kg"></label></div>
   <div id="wo" class="small"></div>
-  <h3 style="margin-top:18px">Scheiben</h3>
+  <h3>Scheiben</h3>
   <div class="calc"><label>Gesamt <input id="pk" class="kg" inputmode="decimal" placeholder="kg"></label><label>Stange <select id="pb" class="kg"><option value="20">20 kg</option><option value="15">15 kg</option><option value="10">10 kg</option><option value="0">keine</option></select></label></div>
   <div id="po" class="small"></div>
-  <h3 style="margin-top:18px">Daten sichern</h3>
-  <p class="small">Dein Verlauf liegt nur auf diesem Handy. Ab und zu sichern, z. B. in iCloud Drive.</p>
-  <button class="btn" id="bk">Sichern</button> <label class="btn">Laden<input type="file" id="ld" accept=".json,application/json" hidden></label>
-</section>
+</div></details>
 
-<section class="band">
-  <h2>So steigerst du dich</h2>
+<details class="fold"><summary>Daten sichern</summary><div>
+  <p class="small" style="margin-top:0">Dein Verlauf liegt nur auf diesem Handy. Ab und zu sichern, z. B. in iCloud Drive.</p>
+  <button class="btn" id="bk">Sichern</button> <label class="btn">Laden<input type="file" id="ld" accept=".json,application/json" hidden></label>
+</div></details>
+
+<details class="fold"><summary>So steigerst du dich</summary><div>
   <ol>
     <li><b>Wiederholungsbereich nutzen:</b> Steht da 8–10, startest du mit einem Gewicht, bei dem du 8 schaffst. Schaffst du in <i>allen</i> Sätzen 10, beim nächsten Mal 2,5–5 kg mehr (Isolation: kleinster Schritt). Die App zeigt dir dann „↑ Ziel erreicht“ und trägt +2,5 kg schon vor.</li>
     <li><b>RIR</b> = Wiederholungen im Tank. RIR 2 heißt: noch 2 wären gegangen. Grundübungen RIR 1–2, Isolation RIR 0–1, Beine RIR 2–3.</li>
     <li>Die Runde zählt die App selbst: Nach D und „Workout abschließen“ geht es eine Runde weiter. <b>Runde 1–2:</b> überall RIR 3, Technik und Gewichte finden. <b>Runde 3–6:</b> nach Plan. <b>Runde 7:</b> Deload, gleiche Gewichte, Sätze halbieren, RIR 4. Danach wieder Runde 1 mit etwas mehr Gewicht.</li>
     <li>Aufwärmen: Aufwärmsätze vor der ersten schweren Übung. Vor dem Beintag zusätzlich 5–8 Min. Rad.</li>
   </ol>
-</section>
+</div></details>
 
-<section class="band">
-  <h2>Knie: deine Regeln</h2>
-  <div class="box">
-    <b>Vor dem ersten Beintag:</b> Freigabe von Orthopäde oder Physio holen. Dieser Plan ist eine Trainingsidee, keine ärztliche Freigabe.
-  </div>
+<details class="fold"><summary>Knie: deine Regeln</summary><div>
+  <div class="box"><b>Vor dem ersten Beintag:</b> Freigabe von Orthopäde oder Physio holen. Dieser Plan ist eine Trainingsidee, keine ärztliche Freigabe.</div>
   <ul>
     <li><b>Schmerz:</b> im Satz höchstens 3 von 10, am nächsten Morgen weg, keine Schwellung. Sonst Gewicht oder Bewegungsweg zurück.</li>
     <li><b>Kniebeugung unter Last</b> nur bis etwa 90°. Keine tiefen Kniebeugen, keine Sprünge, keine Ausfallschritte mit Drehung, bis das freigegeben ist.</li>
     <li><b>Sofort aufhören und abklären lassen:</b> Knie blockiert oder rastet ein, knickt weg, schwillt an, stechender Schmerz im Gelenkspalt.</li>
     <li><b>Basketball Mo + Mi:</b> Beine (C) nicht am Sonntag oder Dienstag. Ist C dann dran, erst D machen und C einen Tag später.</li>
   </ul>
-</section>
+</div></details>
 
-<section class="band">
-  <h2>Was sich gegenüber deinem alten Split ändert</h2>
+<details class="fold"><summary>Was sich am Split geändert hat</summary><div>
   <div class="scroll"><table class="stack">
     <thead><tr><th>Änderung</th><th>Warum</th></tr></thead>
     <tbody>
@@ -144,20 +169,22 @@ label.btn{display:inline-flex;align-items:center}
       <tr><td>Fest 4 × 8 → Bereiche mit RIR</td><td>Klare Regel, wann das Gewicht steigt</td></tr>
     </tbody>
   </table></div>
-  <p class="small">Stand 09.12.2026. Erstellt mit Claude für den eigenen Gebrauch.</p>
+</div></details>
+
+<div class="foot"><svg aria-hidden="true" style="color:var(--ink)"><use href="#tg"/></svg><span>TimeToGym · Stand 09.12.2026 · <a href="brand.html" style="color:var(--acc)">Marke &amp; Downloads</a></span></div>
 </section>
 </main>
 
 <script>
 {
 const W=[
- {k:"A",t:"Push",c:"var(--red)",m:"Brust · Schulter · Trizeps",x:[
+ {k:"A",t:"Push",c:"var(--pa)",m:"Brust · Schulter · Trizeps",x:[
   ["Schrägbankdrücken mit Kurzhanteln","Incline Bench Press · Dumbbells",0,"3 × 8–10","RIR 1–2","2:00","Bank ca. 30°"],
   ["Dips mit Gewicht","Dips",0,"3 × 6–10","RIR 1–2","2:30","Oberkörper leicht vor, unten bis Oberarm parallel. Über 10 Wdh.: Gewicht dazu"],
   ["Schulterdrücken (Maschine)","Shoulder Press · Machine",0,"3 × 8–10","RIR 1–2","2:00",""],
   ["Butterfly, weiter Griff","Butterfly with Wide Grip · Machine",1,"2 × 10–15","RIR 0–1","1:30",""],
   ["Trizeps über Kopf mit Seil","Overhead Triceps Extensions with Rope · Cable",1,"3 × 10–15","RIR 0–1","1:30",""]]},
- {k:"B",t:"Pull",c:"var(--blue)",m:"Rücken · Bizeps · hintere Schulter",x:[
+ {k:"B",t:"Pull",c:"var(--pb)",m:"Rücken · Bizeps · hintere Schulter",x:[
   ["Klimmzüge (mit Gewicht, wenn über 10)","Pull-ups",0,"3 × 6–10","RIR 1–2","2:30","Ganz aushängen, Brust zur Stange. Über 10 Wdh.: Gewicht dazu"],
   ["T-Bar-Rudern, enger Griff","T-Bar Rows with Close Grip · Barbell",1,"3 × 8–10","RIR 1–2","2:30","Rücken gerade, kein Schwung"],
   ["Kabelrudern sitzend","Seated Cable Row",0,"3 × 10–12","RIR 1–2","2:00",""],
@@ -165,7 +192,7 @@ const W=[
   ["Face Pulls","Face Pulls · Cable",0,"2 × 12–15","RIR 1","1:30","Seil auf Augenhöhe, Ellbogen hoch"],
   ["Preacher Curls am Kabel","Preacher Curls · Cable",1,"3 × 10–12","RIR 0–1","1:30",""],
   ["Hammer Curls","Hammer Curls · Dumbbells",0,"2 × 10–12","RIR 0–1","1:00",""]]},
- {k:"C",t:"Beine",c:"var(--yel)",m:"knieschonend · vorher 5–8 Min. Rad",x:[
+ {k:"C",t:"Beine",c:"var(--pc)",m:"knieschonend · vorher 5–8 Min. Rad",x:[
   ["Hip Thrust","Hip Thrust",0,"3 × 8–12","RIR 2","2:30","Knie bleibt fast ruhig, Kraft aus dem Gesäß"],
   ["Rumänisches Kreuzheben, Kurzhanteln","Romanian Deadlift · Dumbbells",0,"3 × 8–10","RIR 2–3","2:30","Knie leicht gebeugt und fest, leicht anfangen"],
   ["Beinbeuger sitzend","Seated Leg Curl",0,"3 × 10–12","RIR 1–2","1:30","Beinrückseite stützt das Kreuzband"],
@@ -173,7 +200,7 @@ const W=[
   ["Wandsitzen","Wall Sit",0,"3 × 30–45 s","–","1:00","Kniewinkel 60–90°, so tief, wie es schmerzfrei geht"],
   ["Adduktoren-Maschine","Hip Adduction · Machine",0,"2 × 12–15","RIR 1–2","1:00","Später Copenhagen Plank, wenn freigegeben"],
   ["Wadenheben stehend","Calf Raises",0,"3 × 12–15","RIR 0–1","1:00","Unten kurz halten"]]},
- {k:"D",t:"Schulter",c:"var(--grn)",m:"Schulter · Arme · Rumpf",x:[
+ {k:"D",t:"Schulter",c:"var(--pd)",m:"Schulter · Arme · Rumpf",x:[
   ["Seitheben (Maschine)","Lateral Raises · Machine",1,"4 × 12–15","RIR 0–1","1:30",""],
   ["Reverse Flys am Kabel","Reverse Flys · Cable",1,"3 × 12–15","RIR 0–1","1:30",""],
   ["Shrugs hinter dem Rücken","Behind-the-Back Shrugs · Smith machine",1,"3 × 10–12","RIR 1","1:30",""],
@@ -226,7 +253,7 @@ function render(){
   const [ph,phTxt]=phase(st.round);
   $("bar").innerHTML=`<span>Runde <b>${st.round}</b> von 7</span><span class="phase">${ph}: ${phTxt}</span><span class="rnd"><button id="rm" aria-label="Runde zurück">−</button><button id="rp" aria-label="Runde vor">+</button></span>`;
   $("rm").onclick=()=>{st.round=Math.max(1,st.round-1);save();render()};$("rp").onclick=()=>{st.round=Math.min(7,st.round+1);save();render()};
-  $("plates").innerHTML=W.map((w,i)=>`<button class="plate" role="tab" aria-label="${w.k} ${w.t}" aria-selected="${i===st.cur}" style="background:${w.c}">${i===st.next?'<i class="next">Jetzt</i>':""}<b>${w.k}</b><span>${w.t}</span></button>`).join("");
+  $("plates").innerHTML=W.map((w,i)=>`<button class="plate" role="tab" aria-label="${w.k} ${w.t}" aria-selected="${i===st.cur}" style="--c:${w.c}">${i===st.next?'<i class="next">Jetzt</i>':""}<b>${w.k}</b><span>${w.t}</span></button>`).join("");
   $("plates").querySelectorAll(".plate").forEach((b,i)=>b.onclick=()=>{st.cur=i;armed=false;save();render()});
   const w=W[st.cur],day=new Date().getDay();
   let alerts="";

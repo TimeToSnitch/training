@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TimeToGym · Marke</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#141619">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141619;--card:#1c1f23;--raise:#24282d;--ink:#ebe7e0;--mute:#9da2a8;--line:#2c3035;--acc:#d1a464;--ok:#7fa889;--warn:#c9705f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) max(5vw,16px) 60px}
+h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:600;letter-spacing:.01em;margin:0}
+h1{font-size:44px;letter-spacing:.04em;text-transform:uppercase}h1 span{color:var(--mute);font-weight:500}
+h2{font-size:26px;margin:44px 0 6px}p{color:var(--mute);margin:6px 0 14px;max-width:62ch}
+a{color:var(--acc)}.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.sw{height:64px;border-radius:10px;margin-bottom:10px;border:1px solid var(--line)}
+.tile b{display:block}.tile small{color:var(--mute);font:13px ui-monospace,monospace}
+.logos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.logos .tile{display:grid;place-items:center;min-height:200px}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;display:inline-flex;align-items:center;text-decoration:none}
+.btn.pri{background:var(--acc);color:#141619;border:0}.btn.ok{background:var(--ok);color:#141619;border:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.plate{width:72px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:600 22px "Barlow Condensed",sans-serif;background:var(--c);color:#141619}
+.plate.off{background:var(--card);box-shadow:inset 0 0 0 3px var(--c);color:var(--ink)}
+.wp{display:grid;gap:12px;grid-template-columns:1fr 2.2fr}.wp img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+ul{color:var(--mute);padding-left:1.2em}
+</style>
+</head>
+<body>
+<main>
+<div class="row" style="gap:14px"><img src="logo.svg" width="56" height="56" alt=""><h1>Time<span>To</span>Gym</h1></div>
+<p>Die Trainings-App aus der Welt von TimeToSnitch. Gleiche Herkunft, ruhigere Sprache: Graphit, Schnee und ein Rest Abendlicht.</p>
+<p><a href="./">← Zur App</a></p>
+
+<h2>Zeichen</h2>
+<p>Das T mit den zwei abgeschrägten Balken stammt aus dem TS-Monogramm. Aus der Schlange wird ein G. Stamm und Querbalken stehen wie Uhrzeiger: <i>Time</i> und <i>Gym</i> in einem Zeichen. Der obere Balken ist das einzige farbige Element, wie das Licht über den Bergen im alten Wallpaper.</p>
+<div class="logos">
+  <div class="tile"><img src="logo.svg" width="140" height="140" alt="TimeToGym-Zeichen"></div>
+  <div class="tile" style="background:#ebe7e0"><img src="icon-512.png" width="140" height="140" alt="App-Icon" style="border-radius:30px"></div>
+  <div class="tile"><img src="favicon-32.png" width="32" height="32" alt="Favicon 32 px"><small>Favicon 32 px</small></div>
+</div>
+<p class="row" style="margin-top:12px"><a class="btn" href="logo.svg" download>logo.svg</a><a class="btn" href="icon-512.png" download>Icon 512</a><a class="btn" href="icon-maskable-512.png" download>Icon maskable</a><a class="btn" href="favicon.svg" download>favicon.svg</a></p>
+
+<h2>Farben</h2>
+<p>Eine Akzentfarbe, sparsam: nur für die Hauptaktion („Workout abschließen“), den Pausen-Timer und Hinweise. Alles andere bleibt Graphit. Kontraste geprüft: Text mindestens 4,5 : 1.</p>
+<div class="grid">
+  <div class="tile"><div class="sw" style="background:#101214"></div><b>Nacht</b><small>#101214 · Kopf, Timer</small></div>
+  <div class="tile"><div class="sw" style="background:#141619"></div><b>Graphit</b><small>#141619 · Fläche</small></div>
+  <div class="tile"><div class="sw" style="background:#1c1f23"></div><b>Karte</b><small>#1c1f23</small></div>
+  <div class="tile"><div class="sw" style="background:#2c3035"></div><b>Linie</b><small>#2c3035</small></div>
+  <div class="tile"><div class="sw" style="background:#9da2a8"></div><b>Schiefer</b><small>#9da2a8 · Nebentext</small></div>
+  <div class="tile"><div class="sw" style="background:#ebe7e0"></div><b>Schnee</b><small>#ebe7e0 · Text</small></div>
+  <div class="tile"><div class="sw" style="background:#d1a464"></div><b>Abendlicht</b><small>#d1a464 · Akzent</small></div>
+  <div class="tile"><div class="sw" style="background:#7fa889"></div><b>Salbei</b><small>#7fa889 · erledigt</small></div>
+  <div class="tile"><div class="sw" style="background:#c9705f"></div><b>Ziegel</b><small>#c9705f · Warnung Knie</small></div>
+</div>
+<p style="margin-top:14px">Workouts, gedämpft und mit dunkler Schrift lesbar:</p>
+<div class="row">
+  <div class="plate" style="--c:#b06a5c">A</div><div class="plate" style="--c:#6d87a3">B</div><div class="plate" style="--c:#c4a46b">C</div><div class="plate" style="--c:#7c9a84">D</div>
+  <div class="plate off" style="--c:#6d87a3">B</div><span style="color:var(--mute);font-size:14px">aktiv gefüllt · inaktiv nur Ring</span>
+</div>
+
+<h2>Schrift</h2>
+<p>Überschriften in <b style="color:var(--ink)">Barlow Condensed</b>: schmal und kantig wie die abgeschrägten Balken. Text in <b style="color:var(--ink)">Inter</b>: ruhig und gut lesbar im Studio. Der Pinsel-Schriftzug vom Kanal bleibt beim Gaming, er wäre hier zu laut.</p>
+<div class="tile"><div style="font:600 40px/1.1 'Barlow Condensed';letter-spacing:.04em;text-transform:uppercase">Time<span style="color:var(--mute);font-weight:500">To</span>Gym</div>
+<div style="font:600 28px 'Barlow Condensed';margin-top:10px">A · Push</div>
+<div style="margin-top:6px">Schrägbankdrücken mit Kurzhanteln <span style="color:var(--mute)">· 3 × 8–10 · RIR 1–2</span></div></div>
+
+<h2>Formen und Knöpfe</h2>
+<p>Ecken 12 px (Karten) und 10 px (Knöpfe, Felder). Runde Scheiben nur für die Workouts. Jeder Knopf mindestens 44 px hoch.</p>
+<div class="row"><a class="btn pri">Workout abschließen</a><a class="btn">Sichern</a><a class="btn ok">✓</a><a class="btn">+30 s</a></div>
+
+<h2>Wallpaper</h2>
+<p>Selbst gezeichnete Berge statt Foto, das Zeichen im Abendlicht. iPhone 17 Pro (1206 × 2622) und Desktop (2560 × 1440).</p>
+<div class="wp"><a href="wallpaper-iphone.png" download><img src="wallpaper-iphone.png" alt="Wallpaper iPhone"></a><a href="wallpaper-desktop.png" download><img src="wallpaper-desktop.png" alt="Wallpaper Desktop"></a></div>
+<p>Aufs iPhone: Bild antippen, lange drücken → „Zu Fotos hinzufügen“ → Einstellungen → Hintergrundbild.</p>
+
+<h2>Regeln</h2>
+<ul>
+  <li>Training zuerst. Wissen (Knie, Steigerung, Rechner) ist eingeklappt und auf Abruf da.</li>
+  <li>Farbe bedeutet etwas: Salbei = erledigt, Abendlicht = Aktion oder Hinweis, Ziegel = Vorsicht. Nie Farbe nur zur Deko.</li>
+  <li>Kein Neon, keine Verläufe in der App, keine Emojis in der Oberfläche.</li>
+</ul>
+</main>
+</body>
+</html>
