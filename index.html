@@ -22,7 +22,7 @@
  --ink:light-dark(#1a1c1f,#ebe7e0);--mute:light-dark(#5d6168,#9da2a8);--line:light-dark(#dcd8d0,#2c3035);
  --acc:light-dark(#8a5f25,#d1a464);--acc-bg:#d1a464;--acc-ink:#141619;
  --ok:light-dark(#3f7a52,#7fa889);--on-ok:light-dark(#ffffff,#141619);--warn:light-dark(#a54a37,#c9705f);
- --pa:#b06a5c;--pb:#6d87a3;--pc:#c4a46b;--pd:#7c9a84;
+ --pa:#b06a5c;--pb:#6d87a3;--pc:#c4a46b;--pd:#7c9a84;--pe:#9a86b5;
  --night:#101214;--snow:#ebe7e0;--slate:#9da2a8;
  --r:12px;--ease:cubic-bezier(.2,.8,.2,1);--r-s:10px;--f-head:"Barlow Condensed",Inter,system-ui,sans-serif;--f-body:Inter,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -53,7 +53,7 @@ button:active,.exh:active{transform:scale(.97)}
 .tabs a{flex:1;justify-content:center;color:var(--slate);text-decoration:none;font:500 15px var(--f-body);padding:0 8px;min-height:44px;display:flex;align-items:center;border-bottom:2px solid transparent;margin-bottom:-1px}
 @media(prefers-color-scheme:dark){.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:linear-gradient(var(--night),transparent);pointer-events:none}}
 .tabs a[aria-current=page]{color:var(--snow);border-bottom-color:var(--acc-bg)}
-.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
 .day{position:relative;min-height:46px;border-radius:var(--r-s);border:0;background:#1c1f23;color:var(--slate);font:500 13px var(--f-body);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .day b{font:600 18px/1 var(--f-head);color:var(--snow)}
 .day[aria-pressed=true]{background:#2a2f35;color:var(--snow);box-shadow:inset 0 -3px 0 var(--c)}
@@ -93,7 +93,9 @@ details.more>summary::before{content:"+ ";white-space:pre}details.more[open]>sum
 .del{margin-top:6px;color:var(--warn)!important;border-color:var(--line)!important}
 .btn{min-height:44px;padding:0 16px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px var(--f-body);cursor:pointer}
 label.btn{display:inline-flex;align-items:center}
-.fin{width:100%;margin-top:12px;background:var(--acc-bg);color:var(--acc-ink);border:0;min-height:52px}.fin.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.fin{width:100%;margin-top:12px;background:var(--acc-bg);color:var(--acc-ink);border:0;min-height:52px}
+/* TimeToSnitch-Detail: schräg abgeschnittene Ecken statt Rundung (Healthbar-Form) */
+.fin:not(.ghost){border-radius:0;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}.fin:not(.ghost):focus-visible{outline:2px solid var(--acc-ink);outline-offset:-5px}.fin.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
 .small{font-size:13px;color:var(--mute)}
 .hist{font-size:15px;color:var(--mute);margin:4px 0;padding-left:1.1em}
 .plus{color:var(--ok)}.minus{color:var(--warn)}
@@ -128,10 +130,12 @@ ol,ul{padding-left:1.2em}li{margin:4px 0}
 
 /* Timer und Hinweis */
 .timer{position:fixed;left:0;right:0;bottom:0;background:var(--night);color:var(--snow);display:flex;transform:translateY(105%);visibility:hidden;transition:transform .32s var(--ease),visibility .32s,background-color .3s;align-items:center;gap:10px;padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom));z-index:9;border-top:1px solid #2c3035}
-.timer.on{transform:none;visibility:visible}.timer .t{font:600 34px/1 var(--f-head);min-width:64px;color:var(--acc-bg);font-variant-numeric:tabular-nums}.timer .lbl{flex:1;font-size:15px;color:var(--slate);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.timer{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);border-top-color:var(--acc-bg)!important}.timer.on{transform:none;visibility:visible}.timer .t{font:600 34px/1 var(--f-head);min-width:64px;color:var(--acc-bg);font-variant-numeric:tabular-nums}.timer .lbl{flex:1;font-size:15px;color:var(--slate);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .timer button{min-height:44px;padding:0 12px;border-radius:var(--r-s);border:1px solid #2c3035;background:#1c1f23;color:var(--snow);font:600 15px var(--f-body);cursor:pointer}
 .timer.end{background:#7fa889;color:#141619}.timer.end .t,.timer.end .lbl{color:#141619}
 .toast{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:12px;right:12px;max-width:600px;margin:0 auto;background:#24282d;color:var(--snow);border-left:3px solid var(--acc-bg);font-weight:500;padding:12px 14px;border-radius:var(--r);z-index:10;opacity:0;transform:translateY(-12px);pointer-events:none;transition:opacity .25s,transform .3s var(--ease);box-shadow:0 8px 24px rgba(0,0,0,.3)}.toast.on{opacity:1;transform:none}
+/* Krone = neuer Bestwert (aus dem TimeToSnitch-Monogramm) */
+.toast.pr{display:flex;align-items:center;gap:10px}.toast.pr::before{content:"";flex:none;width:24px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpolygon points='1,15 1,5 6.5,9 9,1 12,7 15,1 17.5,9 23,5 23,15' fill='%23d1a464'/%3E%3C/svg%3E") no-repeat center/contain}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>if(navigator.standalone||matchMedia("(display-mode: standalone)").matches)document.documentElement.classList.add("app");</script>
@@ -196,35 +200,40 @@ const W=[
  {k:"A",t:"Push",c:"var(--pa)",m:"Brust · Schulter · Trizeps",x:[
   ["Schrägbankdrücken mit Kurzhanteln","Incline Bench Press · Dumbbells",0,"3 × 8–10","RIR 1–2","2:00","Bank ca. 30°"],
   ["Dips","Dips",0,"3 × 6–10","RIR 1–2","2:30","Oberkörper leicht vor, unten bis Oberarm parallel. Über 10 Wdh.: Gewicht dazu"],
-  ["Schulterdrücken (Maschine)","Shoulder Press · Machine",0,"3 × 8–10","RIR 1–2","2:00",""],
+  ["Schulterdrücken (Maschine)","Shoulder Press · Machine",0,"3 × 8–10","RIR 1–2","2:00","",1],
   ["Butterfly, weiter Griff","Butterfly with Wide Grip · Machine",1,"2 × 10–15","RIR 0–1","1:30",""],
-  ["Trizeps über Kopf mit Seil","Overhead Triceps Extensions with Rope · Cable",1,"3 × 10–15","RIR 0–1","1:30",""]]},
+  ["Trizeps über Kopf mit Seil","Overhead Triceps Extensions with Rope · Cable",1,"3 × 10–15","RIR 0–1","1:30",""],
+  ["Seitheben (Maschine)","Lateral Raises · Machine",1,"3 × 12–15","RIR 0–1","1:30","Zweites Mal pro Woche, für die Schulterbreite"]]},
  {k:"B",t:"Pull",c:"var(--pb)",m:"Rücken · Bizeps · hintere Schulter",x:[
-  ["Klimmzüge","Pull-ups",0,"3 × 6–10","RIR 1–2","2:30","Ganz aushängen, Brust zur Stange. Über 10 Wdh.: Gewicht dazu"],
-  ["T-Bar-Rudern, enger Griff","T-Bar Rows with Close Grip · Barbell",1,"3 × 8–10","RIR 1–2","2:30","Rücken gerade, kein Schwung"],
-  ["Kabelrudern sitzend","Seated Cable Row",0,"3 × 10–12","RIR 1–2","2:00",""],
+  ["Klimmzüge","Pull-ups",0,"4 × 6–10","RIR 1–2","2:30","Ganz aushängen, Brust zur Stange. Über 10 Wdh.: Gewicht dazu"],
+  ["T-Bar-Rudern, enger Griff","T-Bar Rows with Close Grip · Barbell",1,"4 × 8–10","RIR 1–2","2:30","Rücken gerade, kein Schwung"],
+  ["Kabelrudern sitzend","Seated Cable Row",0,"3 × 10–12","RIR 1–2","2:00","",1],
   ["Pullovers am Kabel","Pullovers · Cable",1,"2 × 12–15","RIR 0–1","1:30",""],
-  ["Face Pulls","Face Pulls · Cable",0,"2 × 12–15","RIR 1","1:30","Seil auf Augenhöhe, Ellbogen hoch"],
+  ["Face Pulls","Face Pulls · Cable",0,"2 × 12–15","RIR 1","1:30","Seil auf Augenhöhe, Ellbogen hoch",1],
   ["Preacher Curls am Kabel","Preacher Curls · Cable",1,"3 × 10–12","RIR 0–1","1:30",""],
-  ["Hammer Curls","Hammer Curls · Dumbbells",0,"2 × 10–12","RIR 0–1","1:00",""]]},
- {k:"C",t:"Beine",c:"var(--pc)",m:"knieschonend · vorher 5–8 Min. Rad",x:[
+  ["Hammer Curls","Hammer Curls · Dumbbells",0,"2 × 10–12","RIR 0–1","1:00","",1]]},
+ {k:"C",t:"Beine",c:"var(--pc)",m:"knieschonend · vorher 5–8 Min. Rad + 2 × 30 s Wandsitzen",x:[
   ["Hip Thrust","Hip Thrust",0,"3 × 8–12","RIR 2","2:30","Knie bleibt fast ruhig, Kraft aus dem Gesäß"],
   ["Rumänisches Kreuzheben, Kurzhanteln","Romanian Deadlift · Dumbbells",0,"3 × 8–10","RIR 2–3","2:30","Knie leicht gebeugt und fest, leicht anfangen"],
   ["Beinbeuger sitzend","Seated Leg Curl",0,"3 × 10–12","RIR 1–2","1:30","Stärkt die Beinrückseite, gut fürs Knie"],
   ["Beinpresse","Leg Press",0,"3 × 10–12","RIR 2–3","2:00","<span class=knee>Nur bis ca. 90° im Knie</span>, Füße hoch und schulterbreit"],
-  ["Wandsitzen","Wall Sit",0,"3 × 30–45 s","–","1:00","Kniewinkel 60–90°, so tief, wie es schmerzfrei geht"],
+  ["Wandsitzen","Wall Sit",0,"3 × 30–45 s","–","1:00","Kniewinkel 60–90°, so tief, wie es schmerzfrei geht",1],
   ["Adduktoren-Maschine","Hip Adduction · Machine",0,"2 × 12–15","RIR 1–2","1:00","Später auch Copenhagen Plank"],
   ["Wadenheben stehend","Calf Raises",0,"3 × 12–15","RIR 0–1","1:00","Unten kurz halten"]]},
  {k:"D",t:"Schulter",c:"var(--pd)",m:"Schulter · Arme · Rumpf",x:[
-  ["Seitheben (Maschine)","Lateral Raises · Machine",1,"4 × 12–15","RIR 0–1","1:30",""],
+  ["Seitheben (Maschine)","Lateral Raises · Machine",1,"3 × 12–15","RIR 0–1","1:30",""],
   ["Reverse Flys am Kabel","Reverse Flys · Cable",1,"3 × 12–15","RIR 0–1","1:30",""],
   ["Shrugs hinter dem Rücken","Behind-the-Back Shrugs · Smith machine",1,"3 × 10–12","RIR 1","1:30",""],
   ["Trizepsdrücken am Kabel","Triceps Pushdowns · Cable",1,"3 × 10–15","RIR 0–1","1:00",""],
-  ["Kurzhantel-Curls","Dumbbell Curls",0,"2 × 10–12","RIR 0–1","1:00",""],
+  ["Kurzhantel-Curls","Dumbbell Curls",0,"3 × 10–12","RIR 0–1","1:00",""],
   ["Crunches kniend am Kabel","Kneeling Crunches · Cable",1,"3 × 10–15","RIR 1","1:00",""],
-  ["Pallof Press","Pallof Press · Cable",0,"2 × 10 je Seite","–","1:00","Rumpf hält gegen die Drehung"]]}
+  ["Pallof Press","Pallof Press · Cable",0,"2 × 10 je Seite","–","1:00","Rumpf hält gegen die Drehung"]]},
+ {k:"E",t:"Calisthenics",s:"Calis",c:"var(--pe)",m:"Klimmzüge · Dips · Rumpf · kurz, Kraft fürs Spiel sparen",x:[
+  ["Klimmzüge, Untergriff","Chin-ups",0,"3 × 6–10","RIR 2","2:30","Anderer Griff als an B. Über 10 Wdh.: Gewicht dazu"],
+  ["Dips","Dips",0,"3 × 6–10","RIR 2","2:30","2 Wdh. Reserve, am Wochenende ist Spiel"],
+  ["Hängendes Beinheben","Hanging Leg Raises",0,"3 × 8–12","RIR 1–2","1:30","Ohne Schwung, Becken einrollen"]]}
 ];
-const APPV="v17 · 09.12.2026"; // bei jeder neuen Version mit V in sw.js hochzählen
+const APPV="v19 · 09.12.2026"; // bei jeder neuen Version mit V in sw.js hochzählen
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast("Speichern hat nicht geklappt. Bitte unter Mehr sichern.");return false}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const FRESH=()=>({cur:0,next:0,round:1,sets:{},kg:{},w:{},ts:{},log:[]});
@@ -241,13 +250,16 @@ const FADE=[{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}
 // Nur im Handy (nie in dieser Datei): st.bw = Körpergewicht, st.sport = Sporttage (0 = So).
 // Faustregeln für die Ampel, passend zur Rotation (jeder Tag kommt etwa alle 8 Tage dran). Anpassbar.
 const AMP={aufbau:10,abbau:21,vol:.75}; // Tage seit letzter Einheit · Anteil der geplanten Sätze in 14 Tagen
-const BWX=new Set(["A1","B0"]); // Dips, Klimmzüge: kg-Feld = Zusatzgewicht
+const BWX=new Set(["A1","B0","E0","E1"]),PLAN=[null,0,1,3,2,4,null]; // Dips, Klimmzüge: kg-Feld = Zusatzgewicht
 const num=v=>{const x=parseFloat(String(v??"").replace(",",".").replace("−","-"));return isFinite(x)?x:null};
 const r25=x=>Math.round(x/2.5)*2.5;
 const byD=(a,b)=>a.d<b.d?-1:a.d>b.d?1:0; // Log immer nach Datum, sonst stimmt "Letztes Mal" nicht
 const de=x=>String(+(+x).toFixed(2)).replace(".",",");
 const dd=d=>d.slice(8,10)+"."+d.slice(5,7)+".";
-const DAY=864e5,today=()=>new Date().toLocaleDateString("sv"),wd=d=>["So","Mo","Di","Mi","Do","Fr","Sa"][new Date(d+"T12:00").getDay()];
+const DAY=864e5,today=()=>new Date().toLocaleDateString("sv"),
+ // Serie: nur echte Tage zählen (gespeichertes Workout oder selbst bestätigter Sporttag). Heute offen bricht sie nicht
+ serie=()=>{const A=new Set([...st.log.map(l=>l.d),...(st.akt||[])]),x=new Date(today()+"T12:00"),k=()=>x.toLocaleDateString("sv");let n=0,best=0,r=0,p=null;if(!A.has(k()))x.setDate(x.getDate()-1);while(A.has(k())){n++;x.setDate(x.getDate()-1)}
+  for(const d of [...A].sort()){r=p&&Date.parse(d)-Date.parse(p)===DAY?r+1:1;best=Math.max(best,r);p=d}return {n,best,heute:A.has(today())}},wd=d=>["So","Mo","Di","Mi","Do","Fr","Sa"][new Date(d+"T12:00").getDay()];
 const timed=e=>/\ss$/.test(e[3]);
 const topR=e=>{const m=e[3].split("×")[1].match(/\d+/g);return m?+m[m.length-1]:0};
 const lowR=e=>{const m=e[3].split("×")[1].match(/\d+/);return m?+m[0]:0};
@@ -322,7 +334,7 @@ function wfazit(w,x){const F=w.x.map((e,i)=>{const id=w.k+i;return x[id]?{e,f:fa
 // Ampel pro Trainingstag (nicht pro Muskel)
 function amp(w){const L=st.log.filter(l=>l.w===w.k&&l.x);if(!L.length)return {c:"none",t:"",y:"noch nicht trainiert"};
  // Soll = eine volle Einheit; war die letzte ein Deload, zählen die halbierten Sätze
- const dl=L.at(-1).r===7,n=w.x.reduce((s,e)=>{const k=parseInt(e[3])||1;return s+(dl?Math.ceil(k/2):k)},0);
+ const dl=L.at(-1).r===7,n=w.x.reduce((s,e)=>{if(e[7])return s;const k=parseInt(e[3])||1;return s+(dl?Math.ceil(k/2):k)},0);
  const T=Date.parse(today()),ago=Math.max(0,Math.round((T-Date.parse(L.at(-1).d))/DAY)),v=L.filter(l=>T-Date.parse(l.d)<14*DAY).reduce((s,l)=>s+Object.values(l.x).reduce((a,x)=>a+x.length,0),0),vor=ago?`vor ${ago} ${ago===1?"Tag":"Tagen"}`:"heute";
  if(ago>AMP.abbau)return {c:"warn",t:"Abbau möglich",y:`zuletzt ${vor}`};
  if(ago<=AMP.aufbau&&v>=AMP.vol*n)return {c:"ok",t:"Aufbau",y:`zuletzt ${vor} · ${v} Sätze in 14 Tagen`};
@@ -334,9 +346,9 @@ console.assert(wsOf([[12,10],[16,10],[20,10]]).length===1&&!topOK(["","","","3 �
 console.assert(load("B0",5,80)===85&&load("A0",5,80)===5&&load("B0",5,null)===0&&load("B0",-10,80)===70,"load");
 console.assert(fsj(["","","","3 × 30–45 s"],[[0,40],[0,40]],"C4")==="40/40 s"&&fsj(["","","","3 × 6–10"],[[-10,8],[-10,8]],"B0")==="−10 × 8/8"&&wsOf([[-10,8],[-10,8],[-20,8]]).length===2&&kgs("B0",-7.5)==="7,5 kg Hilfe","hilfe");
 console.assert(bad(W[0].x[0],"A0","r","999")&&bad(W[0].x[0],"A0","k","-5")&&!bad(W[0].x[0],"A0","k","11,25")&&!bad(W[1].x[0],"B0","k","-10")&&bad(W[2].x[4],"C4","r","700")&&!bad(W[2].x[4],"C4","r","45"),"bad");
-let tT=0;function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(tT);tT=setTimeout(()=>$("toast").classList.remove("on"),5000)}
+let tT=0;function toast(t,pr){$("toast").textContent=t;$("toast").classList.toggle("pr",!!pr);$("toast").classList.add("on");clearTimeout(tT);tT=setTimeout(()=>$("toast").classList.remove("on"),5000)}
 const phase=r=>r<=2?["Einstieg","überall RIR 3, Technik und Gewichte finden"]:r<=6?["Aufbau","RIR wie angegeben, Gewicht steigern"]:["Deload","Sätze halbiert, gleiche Gewichte, RIR 4"];
-const nSets=e=>{const n=parseInt(e[3])||1;return st.round===7?Math.ceil(n/2):n};
+const nSets=e=>{if(e[7])return 0;const n=parseInt(e[3])||1;return st.round===7?Math.ceil(n/2):n};
 const secs=t=>{const[m,s]=t.split(":").map(Number);return m*60+(s||0)};
 const fmt=x=>Math.floor(x/60)+":"+String(x%60).padStart(2,"0");
 let tEnd=0,tLbl="",tId=0,tFor="",ac=null,lock=null;
@@ -352,7 +364,7 @@ $("tstop").onclick=()=>{clearInterval(tId);tId=0;tFor="";wake(false);$("timer").
 let armed=false,armedAt=0,openEx=null,openH=null,saved=null,curView="",lastKey="",fadeW=false,justSet="";
 const VIEWS={training:"vt",fortschritt:"vf",mehr:"vm"};
 function render(){const v=VIEWS[location.hash.slice(1)]?location.hash.slice(1):"training";
- for(const k in VIEWS)$(VIEWS[k]).hidden=k!==v;$("days").hidden=v!=="training";$("hsub").textContent=`${wd(today())} ${dd(today())} · Runde ${st.round}`;
+ for(const k in VIEWS)$(VIEWS[k]).hidden=k!==v;$("days").hidden=v!=="training";const S=serie();$("hsub").textContent=`${wd(today())} ${dd(today())} · Runde ${st.round}`+(S.n?` · Serie ${S.n} ${S.n===1?"Tag":"Tage"}${S.heute?"":", heute offen"}${S.n>1&&S.n>=S.best?" · Rekord":""}`:"");
  document.querySelectorAll(".tabs a").forEach(a=>a.dataset.v===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  v==="training"?renderT():v==="fortschritt"?renderF():renderM();
  if(curView&&v!==curView)anim($(VIEWS[v]),FADE,240);curView=v}
@@ -379,8 +391,9 @@ function card(w,e,i,open,isDone){const id=w.k+i,n=nSets(e),on=st.sets[id]||[],c=
   H.length>1?`<ul class="hist">${H.slice(-5,-1).reverse().map(h=>`<li>${dd(h.d)}${h.r===7?" (Deload)":""}: ${fsj(e,h.s,id)}</li>`).join("")}</ul>`:""].join("");
  return s+(info?`<details class="more" data-h="${id}"${openH===id?" open":""}><summary>${e[6]&&!knee?(info.includes("<ul")||info.includes("Bestwert")?"Technik und Verlauf":"Technik"):"Verlauf"}</summary><div>${info}</div></details>`:"")+`</div>`}
 
-function renderT(){const [ph]=phase(st.round),w=W[st.cur],day=new Date().getDay();
- if(!$("days").children.length){$("days").innerHTML=W.map(x=>`<button class="day" style="--c:${x.c}"><b>${x.k}</b>${x.t}</button>`).join("");
+function renderT(){const day=new Date().getDay(),pl=PLAN[day];if(st.pd!==today()&&!/nopick/.test(location.search)){st.pd=today();if(pl!=null&&!Object.keys(st.ts).length)st.cur=pl}
+ const [ph]=phase(st.round),w=W[st.cur];
+ if(!$("days").children.length){$("days").innerHTML=W.map(x=>`<button class="day" style="--c:${x.c}"><b>${x.k}</b>${x.s||x.t}</button>`).join("");
   $("days").querySelectorAll(".day").forEach((b,i)=>b.onclick=()=>{if(i===st.cur)return;st.cur=i;armed=false;openEx=null;fadeW=true;save();render()})}
  $("days").querySelectorAll(".day").forEach((b,i)=>{b.setAttribute("aria-pressed",i===st.cur)});
  // Angefangen an einem früheren Tag (über 12 h her): erst speichern oder verwerfen, nie still mitschleppen
@@ -390,13 +403,14 @@ function renderT(){const [ph]=phase(st.round),w=W[st.cur],day=new Date().getDay(
    $("kd").onclick=()=>{if(confirm(`Angefangenes ${w.k} vom ${dd(d0)} verwerfen?`)){clear(w);save();render()}};return}}
  let total=0,doneN=0;const done=w.x.map((e,i)=>{const n=nSets(e),c=(st.sets[w.k+i]||[]).filter(x=>x<n).length;total+=n;doneN+=c;return c>=n});
  const act=openEx??done.findIndex(d=>!d);let al="";
- if(w.k==="C")al+=`<div class="alert">Knie: max. ca. 90° unter Last, Schmerz höchstens 3/10. Vorher 5–8 Min. Rad. <a href="#mehr" onclick="document.getElementById('knie').open=true">Regeln</a></div>`;
+ if(w.k==="C")al+=`<div class="alert">Knie: max. ca. 90° unter Last, Schmerz höchstens 3/10. Vorher 5–8 Min. Rad, dann 2 × 30 s Wandsitzen. <a href="#mehr" onclick="document.getElementById('knie').open=true">Regeln</a></div>`;
  if(w.k==="C"&&(st.sport||[]).includes((day+1)%7))al+=`<div class="alert info">Morgen Sport: heute lieber D, Beine einen Tag später.</div>`;
  const bkAge=st.bk?Math.round((Date.parse(today())-Date.parse(st.bk))/DAY):null,bkOld=saved&&saved.n&&(bkAge==null||bkAge>7);
  const sv=saved?`<div class="saved" role="status"><b>✓ ${saved.k} · ${esc(saved.t)} ${saved.n?`gespeichert · ${saved.n<saved.tot?`${saved.n} von ${saved.tot} Sätzen`:`${saved.n} ${saved.n===1?"Satz":"Sätze"}`}${saved.min?` · ${saved.min} Min.`:""}`:"abgeschlossen, nichts gespeichert"}</b>${saved.f&&saved.f.length?`<div class="small" style="flex:1 1 100%">${saved.f.map(esc).join("<br>")}</div>`:""}${bkOld?`<div class="small" style="flex:1 1 100%">${bkAge==null?"Noch nie gesichert.":`Zuletzt gesichert vor ${bkAge} Tagen.`}</div><button id="bk2">Jetzt sichern</button>`:""}${saved.n?`<a href="#fortschritt">Fortschritt</a>`:""}<button id="undo">Rückgängig</button></div>`:"";
- $("workout").innerHTML=sv+`<h2>${w.k} · ${esc(w.t)}</h2><div class="meta">Runde ${st.round} · ${ph}${st.round===7?", Sätze halbiert":""} · ${doneN} von ${total} Sätzen${st.cur!==st.next?` · dran wäre ${W[st.next].k}`:""}</div>${al}`+
-  w.x.map((e,i)=>card(w,e,i,i===act,done[i])).join("")+
-  `<button class="btn fin${doneN||armed?"":" ghost"}" id="fin">${armed?"Sicher? Nochmal tippen":"Workout abschließen"}</button>${armed?(()=>{const n=Object.values(toLog(w)).reduce((s,a)=>s+a.length,0);return `<p class="small">${n?`${n} ${n===1?"Satz wird":"Sätze werden"} gespeichert`:"Noch nichts eingetragen, es wird nichts gespeichert"}. Danach geht es mit ${W[(st.cur+1)%4].k} weiter.</p>`})():""}`;
+ $("workout").innerHTML=sv+`<h2>${w.k} · ${esc(w.t)}</h2><div class="meta">Runde ${st.round} · ${ph}${st.round===7?", Sätze halbiert":""} · ${doneN} von ${total} Sätzen${pl==null?" · heute: Spiel oder Rad + Sauna":st.cur!==pl?` · heute dran: ${W[pl].k}`:""}</div>${al}`+
+  w.x.map((e,i)=>e[7]?"":card(w,e,i,i===act,done[i])).join("")+
+  `<button class="btn fin${doneN||armed?"":" ghost"}" id="fin">${armed?"Sicher? Nochmal tippen":"Workout abschließen"}</button>${armed?(()=>{const n=Object.values(toLog(w)).reduce((s,a)=>s+a.length,0);return `<p class="small">${n?`${n} ${n===1?"Satz wird":"Sätze werden"} gespeichert`:"Noch nichts eingetragen, es wird nichts gespeichert"}. Danach geht es mit ${W[(st.cur+1)%W.length].k} weiter.</p>`})():""}<button class="btn fin ghost" id="akt" aria-pressed="${(st.akt||[]).includes(today())}">${(st.akt||[]).includes(today())?"✓ Heute Spiel, Basketball oder Rad · zurücknehmen":"Heute Spiel, Basketball oder Rad erledigt"}</button>`;
+ $("akt").onclick=()=>{const t=today(),a=st.akt||[];st.akt=a.includes(t)?a.filter(d=>d!==t):[...a,t];save();render()};
  const W_=$("workout"),ex=W_.querySelector(".ex"),key=w.k+act;
  if(fadeW)anim(W_,FADE,260);
  else if(ex&&lastKey&&key!==lastKey){ex.style.overflow="hidden";anim(ex,[{height:"46px",opacity:.5},{height:ex.offsetHeight+"px",opacity:1}],320);after(320,()=>ex.style.overflow="");ex.scrollIntoView({behavior:RM.matches?"auto":"smooth",block:"nearest"})}
@@ -411,7 +425,7 @@ function renderT(){const [ph]=phase(st.round),w=W[st.cur],day=new Date().getDay(
    // Ohne Wdh. oder mit unsinnigen Werten kein Satz: Hinweis, Feld rot, Fokus dorthin
    const bk=bad(e,id,"k",v.k),m=bk||bad(e,id,"r",v.r)||(num(v.r)>0?"":timed(e)?"Sekunden eintragen":"Wdh. eintragen");
    if(m){save();toast(m);render();const f=fld(id,j,bk?"k":"r");if(f)f.focus();return}
-   st.ts[w.k]??=Date.now();const k=num(v.k),r=num(v.r);if(isRecord(e,id,j,k,r))toast(`Neuer Bestwert · ${e[0]}: ${BWX.has(id)&&!k?r+" Wdh.":kgs(id,k??0)+" × "+r}`)}
+   st.ts[w.k]??=Date.now();const k=num(v.k),r=num(v.r);if(isRecord(e,id,j,k,r))toast(`Neuer Bestwert · ${e[0]}: ${BWX.has(id)&&!k?r+" Wdh.":kgs(id,k??0)+" × "+r}`,1)}
   else if(tFor===id+"-"+j)$("tstop").onclick(); // Häkchen zurück: Pause für genau diesen Satz endet
   st.sets[id]=add?[...l,j]:l.filter(x=>x!==j);justSet=add?id+"-"+j:"";if(add){saved=null;armed=false}if(openEx===i&&st.sets[id].filter(x=>x<nSets(e)).length>=nSets(e))openEx=null;
   save();if(add){const c=st.sets[id].filter(x=>x<nSets(e)).length;startTimer(secs(e[5]),c<nSets(e)?`Satz ${c+1} von ${nSets(e)}`:"Nächste Übung");tFor=id+"-"+j}render();
@@ -430,7 +444,7 @@ function renderT(){const [ph]=phase(st.round),w=W[st.cur],day=new Date().getDay(
   const mi=t0?Math.round((Date.now()-t0)/6e4):0,min=mi>=5&&mi<=240?mi:0;
   // Einheit zählt zum Tag, an dem sie begonnen hat (Start 21 Uhr, Ende nach Mitternacht)
   const n=commit(w,t0&&Date.now()-t0<432e5?new Date(t0).toLocaleDateString("sv"):today(),min);
-  $("tstop").onclick();saved={k:w.k,t:w.t,n,tot,min,prev,f};if(st.cur===3)st.round=st.round>=7?1:st.round+1;st.cur=st.next=(st.cur+1)%4;save();fadeW=true;render();scrollTo({top:0,behavior:"smooth"})}}
+  $("tstop").onclick();saved={k:w.k,t:w.t,n,tot,min,prev,f};if(st.cur===3)st.round=st.round>=7?1:st.round+1;st.cur=st.next=(st.cur+1)%W.length;save();fadeW=true;render();scrollTo({top:0,behavior:"smooth"})}}
 // Was beim Abschließen gespeichert wird: abgehakte Sätze und Zeilen mit eingetragenen Wdh. (bzw. Sekunden). Leeres kg-Feld = angezeigter Vorschlag
 function toLog(w){const x={};w.x.forEach((e,i)=>{const id=w.k+i,n=nSets(e),on=st.sets[id]||[],a=st.w[id]||[],s=[];
   for(let j=0;j<n;j++){const v=a[j]||{};if(on.includes(j)||num(v.r)>0)s.push([num(v.k)??num(sug(e,id,j).k)??0,num(v.r)??0])}if(s.length)x[id]=s});return x}
@@ -447,7 +461,7 @@ function chk(w){for(const [i,e] of w.x.entries()){const id=w.k+i,on=st.sets[id]|
 function reg(){const mon=d=>{const x=new Date(d+"T12:00");x.setDate(x.getDate()-(x.getDay()+6)%7);return x.toLocaleDateString("sv")},w0=mon(today()),c=Array(8).fill(0);
  for(const l of st.log){if(!l.x)continue;const k=Math.round((Date.parse(w0)-Date.parse(mon(l.d)))/(7*DAY));if(k>=0&&k<8)c[7-k]++}
  const f=c.findIndex(x=>x>0),avg=f<0?0:c.slice(f).reduce((s,x)=>s+x,0)/(8-f);
- return `<div class="reg"><div class="regh"><b>Diese Woche: ${c[7]} ${c[7]===1?"Einheit":"Einheiten"}</b><span class="small">${f>=0&&f<7?`Schnitt ${de(+avg.toFixed(1))} pro Woche · `:""}Plan: 3–4</span></div><div class="bars" role="img" aria-label="Einheiten pro Woche, letzte 8 Wochen: ${c.join(", ")}">${c.map((x,i)=>`<span><i style="height:${Math.max(4,Math.min(x/4,1)*100)}%"${i===7?' class="now"':""}></i><small>${x||""}</small></span>`).join("")}</div></div>`}
+ return `<div class="reg"><div class="regh"><b>Diese Woche: ${c[7]} ${c[7]===1?"Einheit":"Einheiten"}</b><span class="small">${f>=0&&f<7?`Schnitt ${de(+avg.toFixed(1))} pro Woche · `:""}Plan: 5 + Spiel</span></div><div class="bars" role="img" aria-label="Einheiten pro Woche, letzte 8 Wochen: ${c.join(", ")}">${c.map((x,i)=>`<span><i style="height:${Math.max(4,Math.min(x/4,1)*100)}%"${i===7?' class="now"':""}></i><small>${x||""}</small></span>`).join("")}</div></div>`}
 // Verlaufslinie: geschätzte Maximalkraft je Einheit (ohne Deload)
 function spark(e,id){const H=hist(id).filter(h=>h.r!==7).map(h=>({t:Date.parse(h.d),v:best1(id,h)})).filter(h=>h.v>0);if(H.length<2)return "";
  const t0=H[0].t,tn=H.at(-1).t-t0||1,lo=Math.min(...H.map(h=>h.v)),hi=Math.max(...H.map(h=>h.v)),sp=hi-lo||1;
@@ -495,7 +509,7 @@ $("bk").onclick=async()=>{const n="TimeToGym-Daten.json",f=new File([JSON.string
 // Felder dürfen fehlen (alte Sicherungen), aber nicht null sein: null würde die Vorgaben überschreiben
 const isO=o=>!!o&&typeof o==="object"&&!Array.isArray(o),no=v=>v===undefined,arrs=o=>no(o)||isO(o)&&Object.values(o).every(Array.isArray);
 const validLog=d=>isO(d)&&Array.isArray(d.log)&&d.log.every(l=>isO(l)&&/^\d{4}-\d\d-\d\d$/.test(l.d)&&typeof l.w==="string"&&(l.x==null||isO(l.x)&&Object.values(l.x).every(s=>Array.isArray(s)&&s.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))))
- &&arrs(d.sets)&&arrs(d.w)&&(no(d.kg)||isO(d.kg))&&(no(d.ts)||isO(d.ts))&&(no(d.sport)||Array.isArray(d.sport))&&[d.cur,d.next].every(v=>no(v)||Number.isInteger(v)&&v>=0&&v<4)&&(no(d.round)||Number.isInteger(d.round)&&d.round>=1&&d.round<=7);
+ &&arrs(d.sets)&&arrs(d.w)&&(no(d.kg)||isO(d.kg))&&(no(d.ts)||isO(d.ts))&&(no(d.sport)||Array.isArray(d.sport))&&(no(d.akt)||Array.isArray(d.akt)&&d.akt.every(v=>/^\d{4}-\d\d-\d\d$/.test(v)))&&[d.cur,d.next].every(v=>no(v)||Number.isInteger(v)&&v>=0&&v<W.length)&&(no(d.round)||Number.isInteger(d.round)&&d.round>=1&&d.round<=7);
 console.assert(validLog({log:[{d:"2026-12-09",w:"A",x:{A0:[[11.25,10]]}},{d:"2026-12-01",w:"Z"}],cur:1})&&!validLog({log:[{d:"2026-12-01",w:"A",x:{A0:"kaputt"}}]})&&!validLog({log:[],cur:9})&&!validLog({log:[{d:"1.12.",w:"A"}]})&&!validLog({log:[],sets:null})&&!validLog({log:[],ts:null}),"validLog");
 $("ld").onchange=async()=>{try{const d=JSON.parse(await $("ld").files[0].text());
  // Altwerte-Datei: nur ergänzen, nichts ersetzen
