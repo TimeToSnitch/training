@@ -58,7 +58,7 @@ button:active,.exh:active{transform:scale(.97)}
 .ex{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-bottom:8px;display:grid;gap:4px}
 .exh{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:46px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;margin-bottom:8px;cursor:pointer}
 .exh:focus-visible{outline:2px solid var(--acc)}
-.exh .name{font-weight:500;font-size:15px}.exh.done .name{opacity:.5}
+.exh .name{font-weight:500;font-size:15px}.exh.done .name{color:var(--mute)}
 .name{font-weight:600;font-size:16px}
 .u,.plan{font-size:13px;color:var(--mute);white-space:nowrap}
 .last{font-size:15px}
@@ -72,17 +72,19 @@ button:active,.exh:active{transform:scale(.97)}
 .set{min-width:52px;flex:none;height:44px;border-radius:var(--r-s);border:1.5px solid var(--line);background:none;color:var(--ink);font:600 15px var(--f-body);cursor:pointer}
 .set.on{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}
 .set.pop{animation:pop .3s var(--ease)}@keyframes pop{0%{transform:scale(.82)}60%{transform:scale(1.06)}100%{transform:none}}
-.kg::placeholder{color:var(--mute);opacity:.75}
+.kg::placeholder{color:var(--mute);opacity:.75}@media(prefers-color-scheme:light){.kg::placeholder{opacity:1}} /* hell sonst unter 4,5:1 */
+.kg[aria-invalid=true]{border-color:var(--warn)}
+button.u{min-width:44px;height:44px;flex:none;padding:0;border:1px solid var(--line);border-radius:var(--r-s);background:none;font:13px var(--f-body);cursor:pointer}
 .kg{width:80px;height:44px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px var(--f-body);padding:0 10px}
 details.more{margin-top:6px}
-details.more>summary,details.ex2>summary{cursor:pointer;color:var(--mute);font-size:13px;min-height:40px;display:flex;align-items:center;list-style:none}
+details.more>summary,details.ex2>summary{cursor:pointer;color:var(--mute);font-size:13px;min-height:44px;display:flex;align-items:center;list-style:none}
 details.more>summary::-webkit-details-marker,details.ex2>summary::-webkit-details-marker{display:none}
 details.more>summary::before{content:"+ ";white-space:pre}details.more[open]>summary::before{content:"− "}
-.en{all:unset;cursor:pointer;font-size:13px;color:var(--mute);margin-top:-2px;justify-self:start;padding:2px 0}.en:focus-visible{outline:2px solid var(--acc)}
+.en{all:unset;cursor:pointer;font-size:13px;color:var(--mute);margin:-13px 0 -11px;justify-self:start;padding:13px 0} /* Tippfläche 44 px, Lage wie vorher */.en:focus-visible{outline:2px solid var(--acc)}
 .alert{border-radius:var(--r);padding:10px 14px;margin:0 0 10px;font-size:15px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--warn)}
 .alert.info{border-left-color:var(--acc)}
 .saved{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;border-radius:var(--r);padding:10px 14px;margin:0 0 12px;font-size:15px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ok)}
-.saved b{flex:1 1 100%}.saved a,.saved button{display:inline-flex;align-items:center;font:600 15px var(--f-body);color:var(--acc);background:none;border:0;padding:0;min-height:36px;cursor:pointer;text-decoration:none}
+.saved b{flex:1 1 100%}.saved a,.saved button{display:inline-flex;align-items:center;font:600 15px var(--f-body);color:var(--acc);background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:none}
 .del{margin-top:6px;color:var(--warn)!important;border-color:var(--line)!important}
 .btn{min-height:44px;padding:0 16px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px var(--f-body);cursor:pointer}
 label.btn{display:inline-flex;align-items:center}
@@ -104,12 +106,12 @@ details.dayf>summary{font:600 20px/1.2 var(--f-head);min-height:54px}details.day
 .bars{display:flex;gap:6px;height:44px;align-items:flex-end}.bars span{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}
 .bars i{display:block;width:100%;border-radius:3px;background:var(--line)}.bars i.now{background:var(--acc)}.bars small{font-size:12px;color:var(--mute);line-height:1;min-height:12px}
 .spark{display:block;width:100%;height:36px;margin:6px 0 2px}.spark polyline{fill:none;stroke:var(--acc);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-.ver{text-align:center;font-size:12px;color:var(--mute);margin:28px 0 0;opacity:.8}
+.ver{text-align:center;font-size:12px;color:var(--mute);margin:28px 0 0}.ver a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 
 /* Mehr */
 .opt>:first-child{flex:1 1 170px}.opt>:last-child{flex:none}
 .opt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.rnd{display:inline-flex;gap:6px}.rnd button{min-width:44px;min-height:44px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 18px var(--f-body);cursor:pointer}
+.rnd{display:inline-flex;gap:6px}.rnd.wk{gap:4px}.rnd button[aria-pressed=true]{background:var(--acc-bg);border-color:var(--acc-bg);color:var(--acc-ink)}.rnd button{min-width:44px;min-height:44px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 18px var(--f-body);cursor:pointer}
 details.fold{border-bottom:1px solid var(--line)}
 details.fold>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;min-height:54px;font:600 20px/1.1 var(--f-head)}
 details.fold>summary::-webkit-details-marker{display:none}
@@ -145,6 +147,7 @@ ol,ul{padding-left:1.2em}li{margin:4px 0}
 <section class="band" id="vm" hidden>
   <div class="opt"><div><b>Runde</b><div class="small" id="rtxt"></div></div><span class="rnd"><button id="rm" aria-label="Runde zurück">−</button><button id="rp" aria-label="Runde vor">+</button></span></div>
   <div class="opt"><label for="bw"><b>Körpergewicht</b><div class="small">für Dips und Klimmzüge: dort nur das Zusatzgewicht eintragen</div></label><input id="bw" class="kg" inputmode="decimal" placeholder="kg"></div>
+  <div class="opt"><div><b>Sporttage</b><div class="small">anderer Sport: Beine nicht am Tag davor</div></div><span class="rnd wk" id="sp" role="group" aria-label="Sporttage"></span></div>
   <div class="opt"><div><b>Daten</b><div class="small" id="bktxt"></div></div><span style="display:flex;gap:6px"><button class="btn" id="bk">Sichern</button><label class="btn">Laden<input type="file" id="ld" accept=".json,application/json" hidden></label></span></div>
 
   <details class="fold"><summary>Rechner</summary><div>
@@ -159,20 +162,19 @@ ol,ul{padding-left:1.2em}li{margin:4px 0}
   <details class="fold"><summary>So steigerst du dich</summary><div>
     <ol>
       <li><b>Wiederholungsbereich nutzen:</b> Steht da 8–10, startest du mit einem Gewicht, bei dem du 8 schaffst. Schaffst du in <i>allen</i> Sätzen 10, beim nächsten Mal 2,5–5 kg mehr (Isolation: kleinster Schritt). Leichtere Staffelsätze zählen nicht: erst alle Sätze mit dem gleichen Gewicht. Die App zeigt dann „↑ Ziel erreicht“ und trägt +2,5 kg vor.</li>
-      <li><b>Dips und Klimmzüge:</b> erst Wiederholungen steigern. Schaffst du alle Sätze am oberen Ende, 2,5–5 kg Zusatz (Dip-Gürtel mit Kette, Gewichtsweste oder Kurzhantel zwischen den Füßen) und wieder unten im Bereich anfangen.</li>
+      <li><b>Dips und Klimmzüge:</b> erst Wiederholungen steigern. Schaffst du alle Sätze am oberen Ende, 2,5–5 kg Zusatz (Dip-Gürtel mit Kette, Gewichtsweste oder Kurzhantel zwischen den Füßen) und wieder unten im Bereich anfangen. Mit Hilfe (Band, Maschine): neben dem Feld „+kg“ antippen, dann steht „−kg“. Weniger Hilfe zählt als Steigerung.</li>
       <li><b>RIR</b> = Wiederholungen im Tank. RIR 2 heißt: noch 2 wären gegangen. Grundübungen RIR 1–2, Isolation RIR 0–1, Beine RIR 2–3.</li>
       <li>Die Runde zählt die App selbst: nach D und „Workout abschließen“ eine Runde weiter. <b>Runde 1–2:</b> überall RIR 3. <b>Runde 3–6:</b> nach Plan. <b>Runde 7:</b> Deload, gleiche Gewichte, Sätze halbiert, RIR 4.</li>
       <li>Aufwärmsätze vor der ersten Übung zeigt die App dort an. Vor dem Beintag zusätzlich 5–8 Min. Rad.</li>
     </ol>
   </div></details>
 
-  <details class="fold" id="knie"><summary>Knie: deine Regeln</summary><div>
-    <div class="alert"><b>Vor dem ersten Beintag:</b> Freigabe von Orthopäde oder Physio holen. Dieser Plan ist eine Trainingsidee, keine ärztliche Freigabe.</div>
+  <details class="fold" id="knie"><summary>Knie-Regeln</summary><div>
     <ul>
       <li><b>Schmerz:</b> im Satz höchstens 3 von 10, am nächsten Morgen weg, keine Schwellung. Sonst Gewicht oder Bewegungsweg zurück.</li>
-      <li><b>Kniebeugung unter Last</b> nur bis etwa 90°. Keine tiefen Kniebeugen, keine Sprünge, keine Ausfallschritte mit Drehung, bis das freigegeben ist.</li>
+      <li><b>Kniebeugung unter Last</b> nur bis etwa 90°. Keine tiefen Kniebeugen, keine Sprünge, keine Ausfallschritte mit Drehung.</li>
       <li><b>Sofort aufhören und abklären lassen:</b> Knie blockiert oder rastet ein, knickt weg, schwillt an, stechender Schmerz im Gelenkspalt.</li>
-      <li><b>Basketball Mo + Mi:</b> Beine (C) nicht am Sonntag oder Dienstag. Ist C dann dran, erst D machen und C einen Tag später.</li>
+      <li><b>Sporttage</b> (oben einstellen): Beine (C) nicht am Tag davor. Ist C dann dran, erst D machen und C einen Tag später.</li>
     </ul>
   </div></details>
 
@@ -180,7 +182,7 @@ ol,ul{padding-left:1.2em}li{margin:4px 0}
 <p class="ver" id="ver"></p>
 </main>
 
-<div class="timer" id="timer" role="timer" aria-live="polite"><span class="t" id="tt">0:00</span><span class="lbl" id="tl"></span><button id="tplus">+30 s</button><button id="tstop">Stopp</button></div>
+<div class="timer" id="timer" role="timer"><span class="t" id="tt">0:00</span><span class="lbl" id="tl"></span><button id="tplus">+30 s</button><button id="tstop">Stopp</button><span class="vh" id="tsr" aria-live="polite"></span></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -203,10 +205,10 @@ const W=[
  {k:"C",t:"Beine",c:"var(--pc)",m:"knieschonend · vorher 5–8 Min. Rad",x:[
   ["Hip Thrust","Hip Thrust",0,"3 × 8–12","RIR 2","2:30","Knie bleibt fast ruhig, Kraft aus dem Gesäß"],
   ["Rumänisches Kreuzheben, Kurzhanteln","Romanian Deadlift · Dumbbells",0,"3 × 8–10","RIR 2–3","2:30","Knie leicht gebeugt und fest, leicht anfangen"],
-  ["Beinbeuger sitzend","Seated Leg Curl",0,"3 × 10–12","RIR 1–2","1:30","Beinrückseite stützt das Kreuzband"],
+  ["Beinbeuger sitzend","Seated Leg Curl",0,"3 × 10–12","RIR 1–2","1:30","Stärkt die Beinrückseite, gut fürs Knie"],
   ["Beinpresse","Leg Press",0,"3 × 10–12","RIR 2–3","2:00","<span class=knee>Nur bis ca. 90° im Knie</span>, Füße hoch und schulterbreit"],
   ["Wandsitzen","Wall Sit",0,"3 × 30–45 s","–","1:00","Kniewinkel 60–90°, so tief, wie es schmerzfrei geht"],
-  ["Adduktoren-Maschine","Hip Adduction · Machine",0,"2 × 12–15","RIR 1–2","1:00","Später Copenhagen Plank, wenn freigegeben"],
+  ["Adduktoren-Maschine","Hip Adduction · Machine",0,"2 × 12–15","RIR 1–2","1:00","Später auch Copenhagen Plank"],
   ["Wadenheben stehend","Calf Raises",0,"3 × 12–15","RIR 0–1","1:00","Unten kurz halten"]]},
  {k:"D",t:"Schulter",c:"var(--pd)",m:"Schulter · Arme · Rumpf",x:[
   ["Seitheben (Maschine)","Lateral Raises · Machine",1,"4 × 12–15","RIR 0–1","1:30",""],
@@ -217,11 +219,12 @@ const W=[
   ["Crunches kniend am Kabel","Kneeling Crunches · Cable",1,"3 × 10–15","RIR 1","1:00",""],
   ["Pallof Press","Pallof Press · Cable",0,"2 × 10 je Seite","–","1:00","Rumpf hält gegen die Drehung"]]}
 ];
-const APPV="v15 · 09.12.2026"; // bei jeder neuen Version mit V in sw.js hochzählen
+const APPV="v16 · 09.12.2026"; // bei jeder neuen Version mit V in sw.js hochzählen
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast("Speichern hat nicht geklappt. Bitte unter Mehr sichern.");return false}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const FRESH=()=>({cur:0,next:0,round:1,sets:{},kg:{},w:{},log:[]});
+const FRESH=()=>({cur:0,next:0,round:1,sets:{},kg:{},w:{},ts:{},log:[]});
 let st=Object.assign(FRESH(),store.get("tp-state")||{});
+if(st.t0){if(W[st.cur])st.ts[W[st.cur].k]??=st.t0;delete st.t0} // bis v15 eine Startzeit für alle Tage
 const save=()=>store.set("tp-state",st);
 const $=id=>document.getElementById(id);
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
@@ -229,11 +232,12 @@ const anim=(el,kf,ms)=>RM.matches||!el.animate?null:el.animate(kf,{duration:ms,e
 // Zustand per Zeit setzen, nicht per Animationsende: das bleibt aus, wenn iOS die App kurz anhält
 const after=(ms,f)=>setTimeout(f,RM.matches?0:ms);
 const FADE=[{opacity:0,transform:"translateY(6px)"},{opacity:1,transform:"none"}];
-// Logbuch: st.w[id][satz]={k,r} läuft gerade, st.log=[{d,w,r,bw?,x:{id:[[kg,wdh],…]}}] beim Abschließen. st.bw = Körpergewicht (optional).
+// Logbuch: st.w[id][satz]={k,r} läuft gerade, st.ts[Tag] = Start der angefangenen Einheit, st.log=[{d,w,r,bw?,x:{id:[[kg,wdh],…]}}] beim Abschließen.
+// Nur im Handy (nie in dieser Datei): st.bw = Körpergewicht, st.sport = Sporttage (0 = So).
 // Faustregeln für die Ampel, passend zur Rotation (jeder Tag kommt etwa alle 8 Tage dran). Anpassbar.
 const AMP={aufbau:10,abbau:21,vol:.75}; // Tage seit letzter Einheit · Anteil der geplanten Sätze in 14 Tagen
 const BWX=new Set(["A1","B0"]); // Dips, Klimmzüge: kg-Feld = Zusatzgewicht
-const num=v=>{const x=parseFloat(String(v??"").replace(",","."));return isFinite(x)?x:null};
+const num=v=>{const x=parseFloat(String(v??"").replace(",",".").replace("−","-"));return isFinite(x)?x:null};
 const r25=x=>Math.round(x/2.5)*2.5;
 const byD=(a,b)=>a.d<b.d?-1:a.d>b.d?1:0; // Log immer nach Datum, sonst stimmt "Letztes Mal" nicht
 const de=x=>String(+(+x).toFixed(2)).replace(".",",");
@@ -247,19 +251,27 @@ const hist=id=>st.log.filter(l=>l.x&&l.x[id]).map(l=>({d:l.d,r:l.r,s:l.x[id],bw:
 // Effektive Last: bei Dips/Klimmzügen Körpergewicht + Zusatz; ohne Körpergewicht keine Schätzung
 const load=(id,k,bw)=>BWX.has(id)?(num(bw)>0?num(bw)+(k||0):0):k;
 const best1=(id,h)=>Math.max(0,...h.s.map(x=>e1(load(id,x[0],h.bw??st.bw),x[1])));
-const fs=(e,s,id)=>!s[0]&&!s[1]?"–":timed(e)?(s[0]?de(s[0])+" kg · ":"")+s[1]+" s":(s[0]?(BWX.has(id)?"+":"")+de(s[0])+" × ":"")+s[1];
+// Gewicht mit Vorzeichen: Dips/Klimmzüge +Zusatz oder −Hilfe
+const sg=(id,k)=>BWX.has(id)?(k<0?"−":"+")+de(Math.abs(k)):de(k);
+const kgs=(id,k)=>BWX.has(id)&&k<0?de(-k)+" kg Hilfe":sg(id,k)+" kg";
+const fs=(e,s,id)=>!s[0]&&!s[1]?"–":timed(e)?(s[0]?de(s[0])+" kg · ":"")+s[1]+" s":(s[0]?sg(id,s[0])+" × ":"")+s[1];
 const plates=(tot,bar)=>{let side=(tot-bar)/2;const out=[];for(const p of [25,20,15,10,5,2.5,1.25])while(side>=p-1e-9){out.push(p);side-=p}return {out,rest:Math.max(0,side)}};
 const warm=k=>[[.5,8],[.7,4],[.85,2]].map(([p,r])=>[r25(k*p),r]);
 // Ziel erreicht = letzte normale Einheit mit allen geplanten Sätzen am oberen Ende des Bereichs
 // Arbeitssätze = Sätze mit mindestens 90 % des schwersten Gewichts; leichtere Staffelsätze zählen nicht
-const wsOf=s=>{const m=Math.max(...s.map(x=>x[0]));return s.filter(x=>x[0]>=m*.9)};
+const wsOf=s=>{const m=Math.max(...s.map(x=>x[0]));return s.filter(x=>x[0]>=m-Math.abs(m)*.1)}; // auch bei Hilfe (negativ)
 const topOK=(e,s)=>{const ws=wsOf(s);return ws.length>=(parseInt(e[3])||1)&&ws.every(x=>x[1]>=topR(e))};
 const up=(e,L)=>!!L&&st.round!==7&&L.r!==7&&e[4]!=="–"&&!timed(e)&&topOK(e,L.s);
-// Sätze kurz: gleiches Gewicht -> "20 × 10/10/9", sonst einzeln
-const fsj=(e,s,id)=>s.length>1&&!timed(e)&&s.every(x=>x[0]===s[0][0])?(s[0][0]?(BWX.has(id)?"+":"")+de(s[0][0])+" × ":"")+s.map(x=>x[1]).join("/"):s.map(x=>fs(e,x,id)).join(" · ");
+// Sätze kurz: gleiches Gewicht -> "20 × 10/10/9" bzw. "40/40/40 s", sonst einzeln
+const fsj=(e,s,id)=>s.length>1&&s.every(x=>x[0]===s[0][0])?(timed(e)?(s[0][0]?de(s[0][0])+" kg · ":"")+s.map(x=>x[1]).join("/")+" s":(s[0][0]?sg(id,s[0][0])+" × ":"")+s.map(x=>x[1]).join("/")):s.map(x=>fs(e,x,id)).join(" · ");
+// Eingaben prüfen: leer ist erlaubt (dann gilt der Vorschlag), sonst Zahl im sinnvollen Bereich. Minus nur bei Dips/Klimmzügen (= Hilfe)
+function bad(e,id,f,v){v=String(v??"").trim();if(!v)return "";const x=num(v),b=BWX.has(id);
+ if(f==="k")return x===null||x>500||x<(b?-100:0)?`kg: ${b?"−100":"0"} bis 500`:"";
+ return x===null||x<1||x>(timed(e)?600:100)?(timed(e)?"Sekunden: 1 bis 600":"Wdh.: 1 bis 100"):""}
 // Vorschlag: Gewicht vom Satz davor (heute), sonst vom letzten Mal; Wdh. vom letzten Mal, sonst vom Satz davor
 function sug(e,id,j){const L=hist(id).at(-1),p=L?L.s[Math.min(j,L.s.length-1)]:null,c=j>0?(st.w[id]||[])[j-1]||{}:{},u=up(e,L);let k=L?Math.max(...L.s.map(x=>x[0])):num(st.kg[id]);if(k!=null&&u)k+=2.5;
- const ck=num(c.k);if(ck!=null)k=ck;return {k:k??"",r:p?(u?lowR(e):p[1]):num(c.r)??""}}
+ const ck=num(c.k);if(ck!=null)k=ck;if(k===0&&!BWX.has(id))k=null; // "0 kg" ist kein Vorschlag (z. B. Wandsitzen)
+ return {k:k??"",r:p?(u?lowR(e):p[1]):num(c.r)??""}}
 // Bestwert = kein früherer Satz war gleich schwer oder schwerer mit gleich vielen oder mehr Wdh., und ein früherer wird klar übertroffen
 function isRecord(e,id,j,k,r){if(timed(e)||!(r>0))return false;k=k||0;const P=hist(id).flatMap(h=>h.s);if(!P.length)return false;
  (st.sets[id]||[]).forEach(i=>{if(i!==j){const x=(st.w[id]||[])[i]||{};if(num(x.r)>0)P.push([num(x.k)||0,num(x.r)])}});
@@ -271,28 +283,28 @@ function trend(e,id,x){if(timed(e))return null;const H=[...hist(id),...(x?[x]:[]
  {const xs=H.map(h=>(Date.parse(h.d)-t0)/DAY),mx=xs.reduce((s,x)=>s+x,0)/xs.length,my=H.reduce((s,h)=>s+h.v,0)/H.length;
   // shortcut: lineare Fortsetzung, gedeckelt auf 3 %/Woche; bei langen Verläufen wäre ein gleitender Schnitt ehrlicher
   const sl=Math.min(xs.reduce((s,x,i)=>s+(x-mx)*(H[i].v-my),0)/xs.reduce((s,x)=>s+(x-mx)**2,0),b.v*.03/7);
-  if(sl>0){const r=lowR(e);o.f={k:Math.max(0,r25((b.v+sl*28)/(1+r/30)-(BWX.has(id)?num(st.bw):0))),r}}}
+  if(sl>0&&(!BWX.has(id)||num(st.bw)>0)){const r=lowR(e),v=r25((b.v+sl*28)/(1+r/30)-(BWX.has(id)?num(st.bw):0));o.f={k:BWX.has(id)?v:Math.max(0,v),r}}}
  return o}
 // Fazit je Übung nach festen Regeln (keine KI): s = Sätze heute [[kg,wdh]], L = letzte Einheit davor
-function fazit(e,id,s,L){if(!s.length||timed(e))return null;
+function fazit(e,id,s,L){if(!s.length||timed(e)||e[4]==="–")return null; // ohne RIR (Pallof Press) steigert die App nicht, also auch kein Steigerungs-Fazit
  if(st.round===7)return {k:"",t:"✓ Deload",l:["Deload erledigt: Gewicht halten, nächste Runde wieder normal."]};
- const lo=lowR(e),hi=topR(e),bw=BWX.has(id),pre=bw?"+":"",mk=Math.max(...s.map(x=>x[0]));
+ const lo=lowR(e),hi=topR(e),bw=BWX.has(id),mk=Math.max(...s.map(x=>x[0]));
  if(!mk&&!bw)return {k:"",t:"✓ erledigt",l:["Kein Gewicht eingetragen, daher kein Fazit."]};
  const ws=wsOf(s),rs=ws.map(x=>x[1]),l=[];let k,t,sh,cmp=null;
- if(ws.length<s.length)l.push(`Gestaffelt: nur ${ws.length} von ${s.length} Sätzen mit ${pre}${de(mk)} kg. Nächstes Mal alle Sätze mit dem gleichen Gewicht.`);
- if(topOK(e,s)){k="up";t=`✓ nächstes Mal ${pre}${de(mk+2.5)} kg`;sh=`✓ ↑ ${pre}${de(mk+2.5)} kg`;l.push(`Alle Arbeitssätze mit ${hi}+ Wdh. Nächstes Mal mit ${lo} Wdh. anfangen.`)}
- else if(ws.length<s.length&&rs.every(r=>r>=hi)){k="even";t=`✓ nächstes Mal alle Sätze ${pre}${de(mk)} kg`;sh=`✓ alle ${pre}${de(mk)} kg`}
+ if(ws.length<s.length)l.push(`Gestaffelt: nur ${ws.length} von ${s.length} Sätzen mit ${kgs(id,mk)}. Nächstes Mal alle Sätze mit dem gleichen Gewicht.`);
+ if(topOK(e,s)){k="up";t=`✓ nächstes Mal ${kgs(id,mk+2.5)}`;sh=`✓ ↑ ${kgs(id,mk+2.5)}`;l.push(`Alle Arbeitssätze mit ${hi}+ Wdh. Nächstes Mal mit ${lo} Wdh. anfangen.`)}
+ else if(ws.length<s.length&&rs.every(r=>r>=hi)){k="even";t=`✓ nächstes Mal alle Sätze ${kgs(id,mk)}`;sh=`✓ alle ${kgs(id,mk)}`}
  else if(rs.some(r=>r<lo)){k="low";t="✓ Gewicht halten";l.push(`Unter ${lo} Wdh.: Gewicht halten${rs.every(r=>r<lo)?" oder 2,5 kg weniger":""}.`)}
- else{k="keep";t=`✓ ${pre}${de(mk)} kg halten`;l.push(`Im Bereich: ${pre}${de(mk)} kg halten, bis alle Sätze ${hi} Wdh. schaffen.`)}
+ else{k="keep";t=`✓ ${kgs(id,mk)} halten`;l.push(`Im Bereich: ${kgs(id,mk)} halten, bis alle Sätze ${hi} Wdh. schaffen.`)}
  if(rs.length>1&&rs[0]-rs.at(-1)>=3)l.push(`Wdh. fallen stark ab (${rs[0]} → ${rs.at(-1)}): Pause voll ausnutzen.`);
  if(L&&L.s.length){const lm=Math.max(...L.s.map(x=>x[0])),av=a=>a.reduce((q,x)=>q+x[1],0)/a.length,dr=Math.round(av(ws)-av(wsOf(L.s)));
-  if(mk>lm){cmp=1;l.push(`Mehr Gewicht als am ${dd(L.d)}: ${pre}${de(lm)} → ${pre}${de(mk)} kg.`)}
-  else if(mk<lm){cmp=0;l.push(`Leichter als am ${dd(L.d)} (${pre}${de(lm)} kg).`)}
-  else if(ws.length>wsOf(L.s).length&&dr>=-1){cmp=1;l.push(`Mehr Sätze mit ${pre}${de(mk)} kg als am ${dd(L.d)} (${ws.length} statt ${wsOf(L.s).length}).`)}
+  if(mk>lm){cmp=1;l.push(`Mehr Gewicht als am ${dd(L.d)}: ${kgs(id,lm)} → ${kgs(id,mk)}.`)}
+  else if(mk<lm){cmp=0;l.push(`Leichter als am ${dd(L.d)} (${kgs(id,lm)}).`)}
+  else if(ws.length>wsOf(L.s).length&&dr>=-1){cmp=1;l.push(`Mehr Sätze mit ${kgs(id,mk)} als am ${dd(L.d)} (${ws.length} statt ${wsOf(L.s).length}).`)}
   else if(dr>=1){cmp=1;l.push(`Mehr Wdh. als am ${dd(L.d)} (im Schnitt +${dr}).`)}
   else if(dr<=-2){cmp=-1;l.push(`Weniger Wdh. als am ${dd(L.d)} (im Schnitt ${dr}). Schlaf, Essen und Pause prüfen.`)}
   else{cmp=0;l.push(`Gleich wie am ${dd(L.d)}.`)}}
- const T=trend(e,id,{d:today(),r:st.round,s,bw:st.bw});if(T&&T.f&&T.f.k>mk)l.push(`In 4 Wochen möglich: ca. ${pre}${de(T.f.k)} kg × ${T.f.r}.`);
+ const T=trend(e,id,{d:today(),r:st.round,s,bw:st.bw});if(T&&T.f&&T.f.k>mk)l.push(`In 4 Wochen möglich: ca. ${kgs(id,T.f.k)} × ${T.f.r}.`);
  return {k,t,sh:sh||t,l,cmp,pyr:ws.length<s.length}}
 // Fazit fürs ganze Workout, vor dem Speichern berechnet (Verlauf ohne heute)
 function wfazit(w,x){const F=w.x.map((e,i)=>{const id=w.k+i;return x[id]?{e,f:fazit(e,id,x[id],hist(id).at(-1))}:null}).filter(o=>o&&o.f),
@@ -303,7 +315,9 @@ function wfazit(w,x){const F=w.x.map((e,i)=>{const id=w.k+i;return x[id]?{e,f:fa
  const nd=new Date(Date.now()+AMP.aufbau*DAY).toLocaleDateString("sv");out.push(`Nächstes ${w.k} spätestens ${wd(nd)} ${dd(nd)}`);
  return out}
 // Ampel pro Trainingstag (nicht pro Muskel)
-function amp(w){const n=w.x.reduce((s,e)=>s+(parseInt(e[3])||1),0),L=st.log.filter(l=>l.w===w.k&&l.x);if(!L.length)return {c:"none",t:"",y:"noch nicht trainiert"};
+function amp(w){const L=st.log.filter(l=>l.w===w.k&&l.x);if(!L.length)return {c:"none",t:"",y:"noch nicht trainiert"};
+ // Soll = eine volle Einheit; war die letzte ein Deload, zählen die halbierten Sätze
+ const dl=L.at(-1).r===7,n=w.x.reduce((s,e)=>{const k=parseInt(e[3])||1;return s+(dl?Math.ceil(k/2):k)},0);
  const T=Date.parse(today()),ago=Math.max(0,Math.round((T-Date.parse(L.at(-1).d))/DAY)),v=L.filter(l=>T-Date.parse(l.d)<14*DAY).reduce((s,l)=>s+Object.values(l.x).reduce((a,x)=>a+x.length,0),0),vor=ago?`vor ${ago} ${ago===1?"Tag":"Tagen"}`:"heute";
  if(ago>AMP.abbau)return {c:"warn",t:"Abbau möglich",y:`zuletzt ${vor}`};
  if(ago<=AMP.aufbau&&v>=AMP.vol*n)return {c:"ok",t:"Aufbau",y:`zuletzt ${vor} · ${v} Sätze in 14 Tagen`};
@@ -312,23 +326,25 @@ console.assert(plates(100,20).out.join()==="25,15"&&plates(61,20).rest>0,"plates
 console.assert(warm(100).map(x=>x[0]).join()==="50,70,85"&&topR(["","","","3 × 8–10"])===10&&lowR(["","","","3 × 8–10"])===8&&timed(["","","","3 × 30–45 s"]),"helpers");
 console.assert(fsj(["","","","3 × 8–10"],[[20,10],[20,10],[20,9]],"A0")==="20 × 10/10/9"&&fsj(["","","","3 × 8–10"],[[12,10],[16,10]],"A0")==="12 × 10 · 16 × 10"&&fsj(["","","","3 × 6–10"],[[0,10],[0,9]],"B0")==="10/9","fsj");
 console.assert(wsOf([[12,10],[16,10],[20,10]]).length===1&&!topOK(["","","","3 × 8–10"],[[12,10],[16,10],[20,10]])&&topOK(["","","","3 × 8–10"],[[20,10],[20,10],[20,11]]),"ws");
-console.assert(load("B0",5,77)===82&&load("A0",5,77)===5&&load("B0",5,null)===0,"load");
+console.assert(load("B0",5,80)===85&&load("A0",5,80)===5&&load("B0",5,null)===0&&load("B0",-10,80)===70,"load");
+console.assert(fsj(["","","","3 × 30–45 s"],[[0,40],[0,40]],"C4")==="40/40 s"&&fsj(["","","","3 × 6–10"],[[-10,8],[-10,8]],"B0")==="−10 × 8/8"&&wsOf([[-10,8],[-10,8],[-20,8]]).length===2&&kgs("B0",-7.5)==="7,5 kg Hilfe","hilfe");
+console.assert(bad(W[0].x[0],"A0","r","999")&&bad(W[0].x[0],"A0","k","-5")&&!bad(W[0].x[0],"A0","k","11,25")&&!bad(W[1].x[0],"B0","k","-10")&&bad(W[2].x[4],"C4","r","700")&&!bad(W[2].x[4],"C4","r","45"),"bad");
 let tT=0;function toast(t){$("toast").textContent=t;$("toast").classList.add("on");clearTimeout(tT);tT=setTimeout(()=>$("toast").classList.remove("on"),5000)}
 const phase=r=>r<=2?["Einstieg","überall RIR 3, Technik und Gewichte finden"]:r<=6?["Aufbau","RIR wie angegeben, Gewicht steigern"]:["Deload","Sätze halbiert, gleiche Gewichte, RIR 4"];
 const nSets=e=>{const n=parseInt(e[3])||1;return st.round===7?Math.ceil(n/2):n};
 const secs=t=>{const[m,s]=t.split(":").map(Number);return m*60+(s||0)};
 const fmt=x=>Math.floor(x/60)+":"+String(x%60).padStart(2,"0");
-let tEnd=0,tLbl="",tId=0,ac=null,lock=null;
+let tEnd=0,tLbl="",tId=0,tFor="",ac=null,lock=null;
 // Bildschirm bleibt an, solange die Pause läuft: bei gesperrtem iPhone pausiert iOS die App und der Ton käme nicht.
 async function wake(on){try{if(on&&!lock&&navigator.wakeLock){lock=await navigator.wakeLock.request("screen");lock.onrelease=()=>lock=null}else if(!on&&lock){await lock.release()}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&tId)wake(true)});
 function beep(){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.4)}catch(e){}try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}
-function tick(){const left=Math.max(0,Math.round((tEnd-Date.now())/1000));$("tt").textContent=fmt(left);$("tl").textContent=left?tLbl:"Pause vorbei: nächster Satz";$("timer").classList.toggle("end",!left);if(!left){clearInterval(tId);tId=0;beep();wake(false)}}
-function startTimer(sec,lbl){try{ac=ac||new AudioContext();ac.resume()}catch(e){}tEnd=Date.now()+sec*1000;tLbl=lbl;$("timer").classList.add("on");clearInterval(tId);tId=setInterval(tick,500);wake(true);tick()}
+function tick(){const left=Math.max(0,Math.round((tEnd-Date.now())/1000));$("tt").textContent=fmt(left);$("tl").textContent=left?tLbl:"Pause vorbei: nächster Satz";$("timer").classList.toggle("end",!left);if(!left){clearInterval(tId);tId=0;beep();wake(false);$("tsr").textContent="Pause vorbei"}}
+function startTimer(sec,lbl){try{ac=ac||new AudioContext();ac.resume()}catch(e){}tEnd=Date.now()+sec*1000;tLbl=lbl;$("tsr").textContent="";$("timer").classList.add("on");clearInterval(tId);tId=setInterval(tick,500);wake(true);tick()}
 $("tplus").onclick=()=>{tEnd=Math.max(tEnd,Date.now())+30000;if(!tId){tId=setInterval(tick,500);wake(true)}tick()};
-$("tstop").onclick=()=>{clearInterval(tId);tId=0;wake(false);$("timer").classList.remove("on","end")};
+$("tstop").onclick=()=>{clearInterval(tId);tId=0;tFor="";wake(false);$("timer").classList.remove("on","end")};
 
-let armed=false,openEx=null,openH=null,saved=null,curView="",lastKey="",fadeW=false,justSet="";
+let armed=false,armedAt=0,openEx=null,openH=null,saved=null,curView="",lastKey="",fadeW=false,justSet="";
 const VIEWS={training:"vt",fortschritt:"vf",mehr:"vm"};
 function render(){const v=VIEWS[location.hash.slice(1)]?location.hash.slice(1):"training";
  for(const k in VIEWS)$(VIEWS[k]).hidden=k!==v;$("days").hidden=v!=="training";
@@ -347,11 +363,11 @@ function card(w,e,i,open,isDone){const id=w.k+i,n=nSets(e),on=st.sets[id]||[],c=
  if(L)s+=`<div class="last">Letztes Mal: ${fsj(e,L.s,id)}</div>`;else if(old)s+=`<div class="last">Bestwert früher: ${old}</div>`;
  if(F)s+=`<div class="up">${esc(F.t)}</div>${F.l.length?`<div class="small">${F.l.map(esc).join("<br>")}</div>`:""}`;else if(up(e,L))s+=`<div class="up">↑ Ziel erreicht: heute +2,5 kg${BWX.has(id)?" Zusatz":""}</div>`;
  if(i===0&&!c){const k1=num(((st.w[id]||[])[0]||{}).k)??num(sug(e,id,0).k);
-  if(BWX.has(id))s+=`<div class="note">Aufwärmen: 1–2 Sätze ohne Zusatz</div>`;
+  if(BWX.has(id))s+=`<div class="note">Aufwärmen: 1–2 Sätze ${k1<0?"mit mehr Hilfe":"ohne Zusatz"}</div>`;
   else if(k1>0&&!timed(e))s+=`<div class="note">Aufwärmen: ${warm(k1).map(([a,r])=>de(a)+" × "+r).join(" · ")}</div>`}
- s+=`<div class="sets">${Array.from({length:n},(_,j)=>{const v=(st.w[id]||[])[j]||{},p=sug(e,id,j),d=on.includes(j),bw=BWX.has(id);return `<div class="row${d?" done":""}"><span class="sn" aria-hidden="true">${j+1}</span>
-  <input class="kg" inputmode="decimal" data-id="${id}" data-j="${j}" data-f="k" placeholder="${esc(p.k===""?"":(bw?"+":"")+de(p.k))}" aria-label="Satz ${j+1} ${bw?"Zusatzgewicht":"Gewicht"} in kg" value="${esc(v.k??"")}"><span class="u">${bw?"+kg":"kg"}</span>
-  <input class="kg" inputmode="numeric" data-id="${id}" data-j="${j}" data-f="r" placeholder="${esc(p.r)}" aria-label="Satz ${j+1} ${timed(e)?"Sekunden":"Wiederholungen"}" value="${esc(v.r??"")}"><span class="u">${timed(e)?"s":"Wdh"}</span><button class="set${d?" on":""}${justSet===id+"-"+j?" pop":""}" data-id="${id}" data-i="${i}" data-j="${j}" aria-pressed="${d}" aria-label="Satz ${j+1} ${d?"erledigt, antippen zum Zurücknehmen":"speichern und Pause starten"}">${d?"✓":"OK"}</button></div>`}).join("")}</div>${!st.log.length&&!Object.values(st.sets).some(a=>a.length)&&i===0?`<div class="small" style="margin-top:6px">Satz eintragen und <b>OK</b> tippen: Der Satz wird gespeichert und die Pause startet.</div>`:""}`;
+ s+=`<div class="sets">${Array.from({length:n},(_,j)=>{const v=(st.w[id]||[])[j]||{},p=sug(e,id,j),d=on.includes(j),bw=BWX.has(id),vk=String(v.k??"").trim(),neg=vk?/^[-−]/.test(vk):p.k<0;return `<div class="row${d?" done":""}"><span class="sn" aria-hidden="true">${j+1}</span>
+  <input class="kg" inputmode="decimal" data-id="${id}" data-j="${j}" data-f="k" placeholder="${esc(p.k===""?"":sg(id,p.k))}" aria-label="Satz ${j+1} ${bw?(neg?"Hilfe":"Zusatzgewicht"):"Gewicht"} in kg" aria-invalid="${!!bad(e,id,"k",v.k)}" value="${esc(v.k??"")}">${bw?`<button class="u sg" data-id="${id}" data-j="${j}" aria-label="Satz ${j+1}: ${neg?"Hilfe":"Zusatzgewicht"}, antippen zum Umschalten">${neg?"−kg":"+kg"}</button>`:`<span class="u">kg</span>`}
+  <input class="kg" inputmode="numeric" data-id="${id}" data-j="${j}" data-f="r" placeholder="${esc(p.r)}" aria-label="Satz ${j+1} ${timed(e)?"Sekunden":"Wiederholungen"}" aria-invalid="${!!bad(e,id,"r",v.r)}" value="${esc(v.r??"")}"><span class="u">${timed(e)?"s":"Wdh"}</span><button class="set${d?" on":""}${justSet===id+"-"+j?" pop":""}" data-id="${id}" data-i="${i}" data-j="${j}" aria-pressed="${d}" aria-label="Satz ${j+1} ${d?"erledigt, antippen zum Zurücknehmen":"speichern und Pause starten"}">${d?"✓":"OK"}</button></div>`}).join("")}</div>${!st.log.length&&!Object.values(st.sets).some(a=>a.length)&&i===0?`<div class="small" style="margin-top:6px">Satz eintragen und <b>OK</b> tippen: Der Satz wird gespeichert und die Pause startet.</div>`:""}`;
  // Aufklappbereich nur mit dem, was oben noch nicht steht
  const info=[!knee&&e[6]?`<div class="note">${e[6]}</div>`:"",
   L&&old?`<div class="small">Bestwert früher: ${old}</div>`:"",
@@ -362,10 +378,15 @@ function renderT(){const [ph]=phase(st.round),w=W[st.cur],day=new Date().getDay(
  if(!$("days").children.length){$("days").innerHTML=W.map(x=>`<button class="day" style="--c:${x.c}"><b>${x.k}</b>${x.t}</button>`).join("");
   $("days").querySelectorAll(".day").forEach((b,i)=>b.onclick=()=>{if(i===st.cur)return;st.cur=i;armed=false;openEx=null;fadeW=true;save();render()})}
  $("days").querySelectorAll(".day").forEach((b,i)=>{b.setAttribute("aria-pressed",i===st.cur)});
+ // Angefangen an einem früheren Tag (über 12 h her): erst speichern oder verwerfen, nie still mitschleppen
+ const t0=st.ts[w.k];if(t0&&Date.now()-t0>432e5){const x=toLog(w),n=Object.values(x).reduce((s,a)=>s+a.length,0),d0=new Date(t0).toLocaleDateString("sv");
+  if(!n){clear(w);save()}else{$("workout").innerHTML=`<h2>${w.k} · ${esc(w.t)}</h2><div class="alert info"><b>Angefangen am ${wd(d0)} ${dd(d0)}: ${n} ${n===1?"Satz":"Sätze"}</b><div class="small">${Object.entries(x).map(([id,s])=>esc(w.x[+id.slice(1)][0])+": "+fsj(w.x[+id.slice(1)],s,id)).join("<br>")}</div></div><button class="btn fin" id="kp">Mit Datum ${dd(d0)} speichern</button><button class="btn fin ghost" id="kd">Verwerfen</button>`;
+   $("kp").onclick=()=>{commit(w,d0,0);save();toast(`✓ ${w.k} vom ${dd(d0)} gespeichert. Unter Fortschritt ansehen.`);render()};
+   $("kd").onclick=()=>{if(confirm(`Angefangenes ${w.k} vom ${dd(d0)} verwerfen?`)){clear(w);save();render()}};return}}
  let total=0,doneN=0;const done=w.x.map((e,i)=>{const n=nSets(e),c=(st.sets[w.k+i]||[]).filter(x=>x<n).length;total+=n;doneN+=c;return c>=n});
  const act=openEx??done.findIndex(d=>!d);let al="";
  if(w.k==="C")al+=`<div class="alert">Knie: max. ca. 90° unter Last, Schmerz höchstens 3/10. Vorher 5–8 Min. Rad. <a href="#mehr" onclick="document.getElementById('knie').open=true">Regeln</a></div>`;
- if(w.k==="C"&&(day===0||day===2))al+=`<div class="alert info">Morgen Basketball: heute lieber D, Beine einen Tag später.</div>`;
+ if(w.k==="C"&&(st.sport||[]).includes((day+1)%7))al+=`<div class="alert info">Morgen Sport: heute lieber D, Beine einen Tag später.</div>`;
  const bkAge=st.bk?Math.round((Date.parse(today())-Date.parse(st.bk))/DAY):null,bkOld=saved&&saved.n&&(bkAge==null||bkAge>7);
  const sv=saved?`<div class="saved" role="status"><b>✓ ${saved.k} · ${esc(saved.t)} ${saved.n?`gespeichert · ${saved.n<saved.tot?`${saved.n} von ${saved.tot} Sätzen`:`${saved.n} ${saved.n===1?"Satz":"Sätze"}`}${saved.min?` · ${saved.min} Min.`:""}`:"abgeschlossen, nichts gespeichert"}</b>${saved.f&&saved.f.length?`<div class="small" style="flex:1 1 100%">${saved.f.map(esc).join("<br>")}</div>`:""}${bkOld?`<div class="small" style="flex:1 1 100%">${bkAge==null?"Noch nie gesichert.":`Zuletzt gesichert vor ${bkAge} Tagen.`}</div><button id="bk2">Jetzt sichern</button>`:""}${saved.n?`<a href="#fortschritt">Fortschritt</a>`:""}<button id="undo">Rückgängig</button></div>`:"";
  $("workout").innerHTML=sv+`<h2>${w.k} · ${esc(w.t)}</h2><div class="meta">Runde ${st.round} · ${ph}${st.round===7?", Sätze halbiert":""} · ${doneN} von ${total} Sätzen${st.cur!==st.next?` · dran wäre ${W[st.next].k}`:""}</div>${al}`+
@@ -379,23 +400,43 @@ function renderT(){const [ph]=phase(st.round),w=W[st.cur],day=new Date().getDay(
  if($("undo"))$("undo").onclick=()=>{st=Object.assign(FRESH(),JSON.parse(saved.prev));saved=null;save();fadeW=true;render()};
  W_.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{openEx=+b.dataset.o;render()});
  W_.querySelectorAll("details.more").forEach(d=>d.ontoggle=()=>{if(d.open)openH=d.dataset.h;else if(openH===d.dataset.h)openH=null});
- W_.querySelectorAll(".set").forEach(b=>b.onclick=()=>{const id=b.dataset.id,i=+b.dataset.i,j=+b.dataset.j,e=w.x[i],l=st.sets[id]||[],add=!l.includes(j);
-  if(add){if(!st.t0||Date.now()-st.t0>144e5)st.t0=Date.now();const a=st.w[id]=st.w[id]||[],v=a[j]=a[j]||{},p=sug(e,id,j);if(!v.k&&p.k!=="")v.k=de(p.k);if(!v.r&&p.r!=="")v.r=String(p.r);
-   const k=num(v.k),r=num(v.r);if(isRecord(e,id,j,k,r))toast(`Neuer Bestwert · ${e[0]}: ${BWX.has(id)&&!k?r+" Wdh.":(BWX.has(id)?"+":"")+de(k??0)+" kg × "+r}`)}
+ const fld=(id,j,f)=>W_.querySelector(`.kg[data-id="${id}"][data-j="${j}"][data-f="${f}"]`);
+ W_.querySelectorAll(".set").forEach(b=>b.onclick=()=>{const id=b.dataset.id,i=+b.dataset.i,j=+b.dataset.j,e=w.x[i],l=st.sets[id]||[],add=!l.includes(j),kb=b.matches(":focus-visible");
+  if(add){const a=st.w[id]=st.w[id]||[],v=a[j]=a[j]||{},p=sug(e,id,j);if(!v.k&&p.k!=="")v.k=de(p.k);if(!v.r&&p.r!=="")v.r=String(p.r);
+   // Ohne Wdh. oder mit unsinnigen Werten kein Satz: Hinweis, Feld rot, Fokus dorthin
+   const bk=bad(e,id,"k",v.k),m=bk||bad(e,id,"r",v.r)||(num(v.r)>0?"":timed(e)?"Sekunden eintragen":"Wdh. eintragen");
+   if(m){save();toast(m);render();const f=fld(id,j,bk?"k":"r");if(f)f.focus();return}
+   st.ts[w.k]??=Date.now();const k=num(v.k),r=num(v.r);if(isRecord(e,id,j,k,r))toast(`Neuer Bestwert · ${e[0]}: ${BWX.has(id)&&!k?r+" Wdh.":kgs(id,k??0)+" × "+r}`)}
+  else if(tFor===id+"-"+j)$("tstop").onclick(); // Häkchen zurück: Pause für genau diesen Satz endet
   st.sets[id]=add?[...l,j]:l.filter(x=>x!==j);justSet=add?id+"-"+j:"";if(add){saved=null;armed=false}if(openEx===i&&st.sets[id].filter(x=>x<nSets(e)).length>=nSets(e))openEx=null;
-  save();if(add){const c=st.sets[id].filter(x=>x<nSets(e)).length;startTimer(secs(e[5]),c<nSets(e)?`Satz ${c+1} von ${nSets(e)}`:"Nächste Übung")}render()});
- W_.querySelectorAll(".kg").forEach(inp=>inp.onchange=()=>{const a=st.w[inp.dataset.id]=st.w[inp.dataset.id]||[],j=+inp.dataset.j;(a[j]=a[j]||{})[inp.dataset.f]=inp.value.trim();save()});
+  save();if(add){const c=st.sets[id].filter(x=>x<nSets(e)).length;startTimer(secs(e[5]),c<nSets(e)?`Satz ${c+1} von ${nSets(e)}`:"Nächste Übung");tFor=id+"-"+j}render();
+  if(kb){const n=$("workout").querySelector(`.set[data-id="${id}"][data-j="${j}"]`)||$("workout").querySelector(".ex .set");if(n)n.focus()}}); // Tastatur: Fokus bleibt in der Karte
+ W_.querySelectorAll(".kg").forEach(inp=>inp.onchange=()=>{const id=inp.dataset.id,j=+inp.dataset.j,a=st.w[id]=st.w[id]||[],v=inp.value.trim(),m=bad(w.x[+id.slice(1)],id,inp.dataset.f,v),u=inp.nextElementSibling;
+  (a[j]=a[j]||{})[inp.dataset.f]=v;if(v)st.ts[w.k]??=Date.now();inp.setAttribute("aria-invalid",!!m);if(m)toast(m);if(u.classList.contains("sg"))u.textContent=/^[-−]/.test(v)?"−kg":"+kg";save()});
+ // Dips/Klimmzüge: +kg (Zusatz) und −kg (Hilfe) umschalten; die iPhone-Zahlentastatur hat kein Minus
+ W_.querySelectorAll(".sg").forEach(b=>b.onclick=()=>{const id=b.dataset.id,j=+b.dataset.j,a=st.w[id]=st.w[id]||[],v=a[j]=a[j]||{};let k=String(v.k??"").trim().replace("−","-");
+  if(!k){const p=sug(w.x[+id.slice(1)],id,j).k;k=p===""?"":de(p)}
+  v.k=k.startsWith("-")?k.slice(1):"-"+(num(k)?k:"");if(v.k)st.ts[w.k]??=Date.now();save();render();
+  if(v.k==="-"){const f=fld(id,j,"k");f.focus();f.setSelectionRange(1,1)}});
  W_.querySelectorAll(".en").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.c);toast("Kopiert: "+b.dataset.c)}catch(e){}});
- $("fin").onclick=()=>{if(!armed){armed=true;render();return}armed=false;openEx=null;openH=null;const prev=JSON.stringify(st),x=toLog(w),n=Object.values(x).reduce((s,a)=>s+a.length,0);
-  w.x.forEach((e,i)=>{const id=w.k+i;if(x[id]){const m=Math.max(...x[id].map(s=>s[0]));if(m)st.kg[id]=String(m)}delete st.sets[id];delete st.w[id]});
-  const mi=st.t0?Math.round((Date.now()-st.t0)/6e4):0,min=mi>=5&&mi<=240?mi:0,f=n?wfazit(w,x):[],tot=w.x.reduce((s,e)=>s+nSets(e),0);
+ $("fin").onclick=()=>{const c=chk(w);if(c){armed=false;openEx=c.i;toast(c.m);render();return}
+  if(!armed){armed=true;armedAt=Date.now();render();return}if(Date.now()-armedAt<700)return; // Doppeltippen ist kein „Sicher?“
+  armed=false;openEx=null;openH=null;const prev=JSON.stringify(st),x=toLog(w),f=Object.keys(x).length?wfazit(w,x):[],tot=w.x.reduce((s,e)=>s+nSets(e),0),t0=st.ts[w.k];
+  const mi=t0?Math.round((Date.now()-t0)/6e4):0,min=mi>=5&&mi<=240?mi:0;
   // Einheit zählt zum Tag, an dem sie begonnen hat (Start 21 Uhr, Ende nach Mitternacht)
-  const d0=st.t0&&Date.now()-st.t0<432e5?new Date(st.t0).toLocaleDateString("sv"):today();delete st.t0;
-  if(n){const L={d:d0,w:w.k,r:st.round,x};if(num(st.bw)>0)L.bw=num(st.bw);if(min)L.min=min;st.log.push(L);st.log.sort(byD)}
+  const n=commit(w,t0&&Date.now()-t0<432e5?new Date(t0).toLocaleDateString("sv"):today(),min);
   $("tstop").onclick();saved={k:w.k,t:w.t,n,tot,min,prev,f};if(st.cur===3)st.round=st.round>=7?1:st.round+1;st.cur=st.next=(st.cur+1)%4;save();fadeW=true;render();scrollTo({top:0,behavior:"smooth"})}}
-// Was beim Abschließen gespeichert wird: abgehakte Sätze und Zeilen mit eingetragenen Wdh. (bzw. Sekunden)
+// Was beim Abschließen gespeichert wird: abgehakte Sätze und Zeilen mit eingetragenen Wdh. (bzw. Sekunden). Leeres kg-Feld = angezeigter Vorschlag
 function toLog(w){const x={};w.x.forEach((e,i)=>{const id=w.k+i,n=nSets(e),on=st.sets[id]||[],a=st.w[id]||[],s=[];
-  for(let j=0;j<n;j++){const v=a[j]||{};if(on.includes(j)||num(v.r)>0)s.push([num(v.k)??0,num(v.r)??0])}if(s.length)x[id]=s});return x}
+  for(let j=0;j<n;j++){const v=a[j]||{};if(on.includes(j)||num(v.r)>0)s.push([num(v.k)??num(sug(e,id,j).k)??0,num(v.r)??0])}if(s.length)x[id]=s});return x}
+const clear=w=>{w.x.forEach((e,i)=>{delete st.sets[w.k+i];delete st.w[w.k+i]});delete st.ts[w.k]};
+// Einheit ins Logbuch, angefangene Sätze des Tages leeren. Gibt die Zahl der Sätze zurück.
+function commit(w,d0,min){const x=toLog(w),n=Object.values(x).reduce((s,a)=>s+a.length,0);
+ for(const id in x){const m=Math.max(...x[id].map(s=>s[0]));if(m)st.kg[id]=String(m)}clear(w);
+ if(n){const L={d:d0,w:w.k,r:st.round,x};if(num(st.bw)>0)L.bw=num(st.bw);if(min)L.min=min;st.log.push(L);st.log.sort(byD)}return n}
+// Vor dem Abschließen: unsinnige Werte oder abgehakte Sätze ohne Wdh. melden statt still verwerfen
+function chk(w){for(const [i,e] of w.x.entries()){const id=w.k+i,on=st.sets[id]||[],a=st.w[id]||[];
+ for(let j=0;j<nSets(e);j++){const v=a[j]||{},m=bad(e,id,"k",v.k)||bad(e,id,"r",v.r)||(on.includes(j)&&!(num(v.r)>0)?(timed(e)?"Sekunden eintragen":"Wdh. eintragen"):"");if(m)return {i,m:`${e[0]}, Satz ${j+1}: ${m}`}}}return null}
 
 // Regelmäßigkeit: Einheiten pro Woche (Mo–So), letzte 8 Wochen. Plan: 4 Tage in etwa 8 Tagen = 3–4 pro Woche
 function reg(){const mon=d=>{const x=new Date(d+"T12:00");x.setDate(x.getDate()-(x.getDay()+6)%7);return x.toLocaleDateString("sv")},w0=mon(today()),c=Array(8).fill(0);
@@ -416,7 +457,7 @@ function renderF(){const S=st.log.map((l,i)=>({l,i})).filter(o=>o.l.x).slice(-8)
   return `<details class="ex2"><summary><span>${esc(e[0])}</span><span class="${T?T.pct>=2?"plus":T.pct<=-5?"minus":"plan":"plan"}">${T?(T.pct>0?"+":"")+T.pct+" %":H.length+"×"}</span></summary><div>
    ${T?`${spark(e,id)}<div class="note">Geschätzte Maximalkraft: ${Math.round(T.a.v)} kg am ${dd(T.a.d)} → ${Math.round(T.b.v)} kg am ${dd(T.b.d)}${BWX.has(id)?" (mit Körpergewicht)":""}</div>`:""}
    <ul class="hist">${H.slice(-8).reverse().map(h=>`<li>${dd(h.d)}${h.r===7?" (Deload)":""}: ${fsj(e,h.s,id)}</li>`).join("")}</ul>
-   ${T&&T.f?`<div class="note">Prognose in 4 Wochen, wenn es so weitergeht: ca. ${BWX.has(id)?"+":""}${de(T.f.k)} kg × ${T.f.r} (Schätzung)</div>`:timed(e)?"":`<div class="small">Prognose ab 3 Einheiten über mindestens 2 Wochen.</div>`}</div></details>`}).join("");
+   ${T&&T.f?`<div class="note">Prognose in 4 Wochen, wenn es so weitergeht: ca. ${kgs(id,T.f.k)} × ${T.f.r} (Schätzung)</div>`:timed(e)?"":`<div class="small">Prognose ab 3 Einheiten über mindestens 2 Wochen.</div>`}</div></details>`}).join("");
   const hd=`<span><i class="dot a-${a.c}" aria-hidden="true"></i>${w.k} · ${esc(w.t)}</span><span class="plan">${a.t||a.y}</span>`;
   return rows?`<details class="ex2 dayf"><summary>${hd}</summary><div><div class="small" style="padding:0 0 4px">${a.y}</div>${rows}</div></details>`:`<div class="drow">${hd}</div>`}).join("")+
   `<h3 style="margin-top:28px">Letzte Einheiten</h3>${sess}`+
@@ -426,7 +467,9 @@ function renderF(){const S=st.log.map((l,i)=>({l,i})).filter(o=>o.l.x).slice(-8)
  $("vf").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const l=st.log[+b.dataset.del];if(l&&confirm(`Einheit vom ${dd(l.d)} (${l.w}) löschen? Das lässt sich nicht rückgängig machen.`)){st.log.splice(+b.dataset.del,1);saved=null;save();render()}})}
 
 function renderM(){const [ph,txt]=phase(st.round);$("rtxt").textContent=`${st.round} von 7 · ${ph}: ${txt}`;$("bw").value=st.bw??"";
- $("bktxt").textContent=`Nur auf diesem Handy. ${st.bk?"Gesichert: "+dd(st.bk):"Noch nie gesichert."}`}
+ $("bktxt").textContent=`Nur auf diesem Handy. ${st.bk?"Gesichert: "+dd(st.bk):"Noch nie gesichert."}`;
+ $("sp").innerHTML=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"].map((t,i)=>`<button data-d="${(i+1)%7}" aria-label="${t}" aria-pressed="${(st.sport||[]).includes((i+1)%7)}">${t.slice(0,2)}</button>`).join("")}
+$("sp").onclick=ev=>{const b=ev.target.closest("[data-d]");if(!b)return;const d=+b.dataset.d,s=st.sport||[];st.sport=s.includes(d)?s.filter(x=>x!==d):[...s,d];save();render()};
 $("rm").onclick=()=>{st.round=Math.max(1,st.round-1);save();render()};$("rp").onclick=()=>{st.round=Math.min(7,st.round+1);save();render()};
 $("bw").onchange=()=>{const v=num($("bw").value);if(v>0)st.bw=v;else delete st.bw;save();render()};
 document.addEventListener("click",ev=>{const s=ev.target.closest("summary");if(!s||RM.matches)return;const d=s.parentElement,c=s.nextElementSibling;ev.preventDefault();if(!c||c.dataset.busy)return;c.dataset.busy=1;
@@ -443,11 +486,17 @@ $("bk").onclick=async()=>{const n="TimeToGym-Daten.json",f=new File([JSON.string
  const ok=()=>{st.bk=today();save();render()};
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});ok();return}}catch(e){if(e.name==="AbortError")return}
  const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=n;a.click();ok()};
+// Sicherung prüfen, bevor sie alles ersetzt: jede Einheit mit Datum, Tag und Sätzen aus Zahlen, Felder in der richtigen Form
+// Felder dürfen fehlen (alte Sicherungen), aber nicht null sein: null würde die Vorgaben überschreiben
+const isO=o=>!!o&&typeof o==="object"&&!Array.isArray(o),no=v=>v===undefined,arrs=o=>no(o)||isO(o)&&Object.values(o).every(Array.isArray);
+const validLog=d=>isO(d)&&Array.isArray(d.log)&&d.log.every(l=>isO(l)&&/^\d{4}-\d\d-\d\d$/.test(l.d)&&typeof l.w==="string"&&(l.x==null||isO(l.x)&&Object.values(l.x).every(s=>Array.isArray(s)&&s.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))))
+ &&arrs(d.sets)&&arrs(d.w)&&(no(d.kg)||isO(d.kg))&&(no(d.ts)||isO(d.ts))&&(no(d.sport)||Array.isArray(d.sport))&&[d.cur,d.next].every(v=>no(v)||Number.isInteger(v)&&v>=0&&v<4)&&(no(d.round)||Number.isInteger(d.round)&&d.round>=1&&d.round<=7);
+console.assert(validLog({log:[{d:"2026-12-09",w:"A",x:{A0:[[11.25,10]]}},{d:"2026-12-01",w:"Z"}],cur:1})&&!validLog({log:[{d:"2026-12-01",w:"A",x:{A0:"kaputt"}}]})&&!validLog({log:[],cur:9})&&!validLog({log:[{d:"1.12.",w:"A"}]})&&!validLog({log:[],sets:null})&&!validLog({log:[],ts:null}),"validLog");
 $("ld").onchange=async()=>{try{const d=JSON.parse(await $("ld").files[0].text());
  // Altwerte-Datei: nur ergänzen, nichts ersetzen
  if(d&&!d.log&&d.old&&typeof d.old==="object"&&Object.values(d.old).every(v=>typeof v==="string")){st.old=d.old;saved=null;save();render();toast(`Alte Bestwerte geladen (${Object.keys(d.old).length} Übungen). Zu sehen unter „Technik und Verlauf“.`)}
- else{if(!d||!Array.isArray(d.log))throw 0;
- if(confirm("Backup laden? Die Daten auf diesem Handy werden ersetzt.")){st=Object.assign(FRESH(),st.old?{old:st.old}:{},d);saved=null;save();render()}}}catch(e){alert("Diese Datei ist kein Trainings-Backup.")}$("ld").value=""};
+ else{if(!validLog(d))throw 0;
+ if(confirm("Backup laden? Die Daten auf diesem Handy werden ersetzt.")){st=Object.assign(FRESH(),st.old?{old:st.old}:{},d);saved=null;save();render()}}}catch(e){alert("Diese Datei ist kein gültiges Trainings-Backup. Nichts geändert.")}$("ld").value=""};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 </script>
