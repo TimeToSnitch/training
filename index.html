@@ -65,7 +65,9 @@ button:active,.exh:active{transform:scale(.97)}
 .knee{color:var(--warn);font-weight:600}
 .sets{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .row{display:flex;gap:8px;align-items:center}.row .kg{flex:1;width:auto;max-width:120px}
-.set{min-width:44px;height:44px;border-radius:var(--r-s);border:1.5px solid var(--line);background:none;color:var(--ink);font:600 15px var(--f-body);cursor:pointer}
+.sn{width:16px;flex:none;text-align:center;font-weight:600;font-size:14px;color:var(--mute)}
+.row.done .kg{border-color:var(--ok)}
+.set{min-width:52px;flex:none;height:44px;border-radius:var(--r-s);border:1.5px solid var(--line);background:none;color:var(--ink);font:600 15px var(--f-body);cursor:pointer}
 .set.on{background:var(--ok);border-color:var(--ok);color:var(--on-ok)}
 .set.pop{animation:pop .3s var(--ease)}@keyframes pop{0%{transform:scale(.82)}60%{transform:scale(1.06)}100%{transform:none}}
 .kg{width:80px;height:44px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px var(--f-body);padding:0 10px}
@@ -317,9 +319,9 @@ function card(w,e,i,open,isDone){const id=w.k+i,n=nSets(e),on=st.sets[id]||[],c=
  if(i===0&&!c){const k1=num(((st.w[id]||[])[0]||{}).k)??num(sug(e,id,0).k);
   if(BWX.has(id))s+=`<div class="note">Aufwärmen: 1–2 lockere Sätze ohne Zusatz, z. B. 5 Wdh.</div>`;
   else if(k1>0&&!timed(e))s+=`<div class="note">Aufwärmen: ${warm(k1).map(([a,r])=>de(a)+" × "+r).join(" · ")}</div>`}
- s+=`<div class="sets">${Array.from({length:n},(_,j)=>{const v=(st.w[id]||[])[j]||{},p=sug(e,id,j),d=on.includes(j),bw=BWX.has(id);return `<div class="row"><button class="set${d?" on":""}${justSet===id+"-"+j?" pop":""}" data-id="${id}" data-i="${i}" data-j="${j}" aria-pressed="${d}" aria-label="Satz ${j+1} erledigt">${d?"✓":j+1}</button>
+ s+=`<div class="sets">${Array.from({length:n},(_,j)=>{const v=(st.w[id]||[])[j]||{},p=sug(e,id,j),d=on.includes(j),bw=BWX.has(id);return `<div class="row${d?" done":""}"><span class="sn" aria-hidden="true">${j+1}</span>
   <input class="kg" inputmode="decimal" data-id="${id}" data-j="${j}" data-f="k" placeholder="${esc(p.k===""?"":(bw?"+":"")+de(p.k))}" aria-label="Satz ${j+1} ${bw?"Zusatzgewicht":"Gewicht"} in kg" value="${esc(v.k??"")}"><span class="u">${bw?"+kg":"kg"}</span>
-  <input class="kg" inputmode="numeric" data-id="${id}" data-j="${j}" data-f="r" placeholder="${esc(p.r)}" aria-label="Satz ${j+1} ${timed(e)?"Sekunden":"Wiederholungen"}" value="${esc(v.r??"")}"><span class="u">${timed(e)?"s":"Wdh"}</span></div>`}).join("")}</div>`;
+  <input class="kg" inputmode="numeric" data-id="${id}" data-j="${j}" data-f="r" placeholder="${esc(p.r)}" aria-label="Satz ${j+1} ${timed(e)?"Sekunden":"Wiederholungen"}" value="${esc(v.r??"")}"><span class="u">${timed(e)?"s":"Wdh"}</span><button class="set${d?" on":""}${justSet===id+"-"+j?" pop":""}" data-id="${id}" data-i="${i}" data-j="${j}" aria-pressed="${d}" aria-label="Satz ${j+1} ${d?"erledigt, antippen zum Zurücknehmen":"speichern und Pause starten"}">${d?"✓":"OK"}</button></div>`}).join("")}</div>${!st.log.length&&!Object.values(st.sets).some(a=>a.length)&&i===0?`<div class="small" style="margin-top:6px">Satz eintragen und <b>OK</b> tippen: Der Satz wird gespeichert und die Pause startet.</div>`:""}`;
  const info=[!knee&&e[6]?`<div class="note">${e[6]}</div>`:"",
   H.length?`<ul class="hist">${H.slice(-5).reverse().map(h=>`<li>${dd(h.d)}${h.r===7?" (Deload)":""}: ${h.s.map(x=>fs(e,x,id)).join(" · ")}</li>`).join("")}</ul>`:"",
   T?`<div class="note ${T.pct>=2?"plus":T.pct<=-2?"minus":""}">Trend: ${T.pct>0?"+":""}${T.pct} % seit ${dd(T.a.d)} <a href="#fortschritt">Fortschritt</a></div>`:""].join("");
