@@ -142,7 +142,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
   <h2>Mehr</h2>
   <div class="opt"><div><b>Runde</b><div class="small" id="rtxt"></div></div><span class="rnd"><button id="rm" aria-label="Runde zurück">−</button><button id="rp" aria-label="Runde vor">+</button></span></div>
   <div class="opt"><label for="bw"><b>Körpergewicht</b><div class="small">für Dips und Klimmzüge: dort nur das Zusatzgewicht eintragen</div></label><input id="bw" class="kg" inputmode="decimal" placeholder="kg"></div>
-  <div class="opt"><div><b>Daten</b><div class="small">liegen nur auf diesem Handy, ab und zu sichern</div></div><span style="display:flex;gap:6px"><button class="btn" id="bk">Sichern</button><label class="btn">Laden<input type="file" id="ld" accept=".json,application/json" hidden></label></span></div>
+  <div class="opt"><div><b>Daten</b><div class="small">liegen nur auf diesem Handy. Sichern → „In Dateien sichern“ → iCloud Drive → Ordner TimeToGym</div></div><span style="display:flex;gap:6px"><button class="btn" id="bk">Sichern</button><label class="btn">Laden<input type="file" id="ld" accept=".json,application/json" hidden></label></span></div>
 
   <details class="fold"><summary>Rechner</summary><div>
     <h3>Aufwärmen</h3>
@@ -189,7 +189,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
     </table>
   </div></details>
 
-  <div class="foot"><svg aria-hidden="true"><use href="#tg"/></svg><span>TimeToGym · Stand 09.12.2026 · <a href="brand.html">Marke &amp; Downloads</a></span></div>
+  <div class="foot"><svg aria-hidden="true"><use href="#tg"/></svg><span>TimeToGym · Stand 09.12.2026 (v11) · <a href="brand.html">Marke &amp; Downloads</a></span></div>
 </section>
 </main>
 
@@ -230,7 +230,7 @@ const W=[
   ["Crunches kniend am Kabel","Kneeling Crunches · Cable",1,"3 × 10–15","RIR 1","1:00",""],
   ["Pallof Press","Pallof Press · Cable",0,"2 × 10 je Seite","–","1:00","Rumpf hält gegen die Drehung"]]}
 ];
-const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast("Speichern hat nicht geklappt. Bitte unter Mehr sichern.");return false}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const FRESH=()=>({cur:0,next:0,round:1,sets:{},kg:{},w:{},log:[]});
 let st=Object.assign(FRESH(),store.get("tp-state")||{});
@@ -264,8 +264,8 @@ const warm=k=>[[.5,8],[.7,4],[.85,2]].map(([p,r])=>[r25(k*p),r]);
 // Ziel erreicht = letzte normale Einheit mit allen geplanten Sätzen am oberen Ende des Bereichs
 const up=(e,L)=>!!L&&st.round!==7&&L.r!==7&&e[4]!=="–"&&!timed(e)&&L.s.length>=(parseInt(e[3])||1)&&L.s.every(s=>s[1]>=topR(e));
 // Vorschlag: Gewicht vom Satz davor (heute), sonst vom letzten Mal; Wdh. vom letzten Mal, sonst vom Satz davor
-function sug(e,id,j){const L=hist(id).at(-1),p=L?L.s[Math.min(j,L.s.length-1)]:null,c=j>0?(st.w[id]||[])[j-1]||{}:{};let k=p?p[0]:num(st.kg[id]);if(k!=null&&up(e,L))k+=2.5;
- const ck=num(c.k);if(ck!=null)k=ck;return {k:k??"",r:p?p[1]:num(c.r)??""}}
+function sug(e,id,j){const L=hist(id).at(-1),p=L?L.s[Math.min(j,L.s.length-1)]:null,c=j>0?(st.w[id]||[])[j-1]||{}:{},u=up(e,L);let k=L?Math.max(...L.s.map(x=>x[0])):num(st.kg[id]);if(k!=null&&u)k+=2.5;
+ const ck=num(c.k);if(ck!=null)k=ck;return {k:k??"",r:p?(u?lowR(e):p[1]):num(c.r)??""}}
 function isRecord(e,id,j,k,r){const v=timed(e)?0:e1(load(id,k,st.bw),r);if(!v)return false;const H=hist(id);let best=0;for(const h of H)best=Math.max(best,best1(id,h));(st.sets[id]||[]).forEach(i=>{if(i!==j){const x=(st.w[id]||[])[i]||{};best=Math.max(best,e1(load(id,num(x.k),st.bw),num(x.r)))}});return H.length>0&&v>best+1e-6}
 // Fortschritt: bester 1RM je Einheit (ohne Deload). Prognose erst ab 3 Einheiten über 14 Tage.
 function trend(e,id){if(timed(e))return null;const H=hist(id).filter(h=>h.r!==7).map(h=>({d:h.d,v:best1(id,h)})).filter(h=>h.v>0);if(H.length<2)return null;
@@ -323,6 +323,7 @@ function card(w,e,i,open,isDone){const id=w.k+i,n=nSets(e),on=st.sets[id]||[],c=
   <input class="kg" inputmode="decimal" data-id="${id}" data-j="${j}" data-f="k" placeholder="${esc(p.k===""?"":(bw?"+":"")+de(p.k))}" aria-label="Satz ${j+1} ${bw?"Zusatzgewicht":"Gewicht"} in kg" value="${esc(v.k??"")}"><span class="u">${bw?"+kg":"kg"}</span>
   <input class="kg" inputmode="numeric" data-id="${id}" data-j="${j}" data-f="r" placeholder="${esc(p.r)}" aria-label="Satz ${j+1} ${timed(e)?"Sekunden":"Wiederholungen"}" value="${esc(v.r??"")}"><span class="u">${timed(e)?"s":"Wdh"}</span><button class="set${d?" on":""}${justSet===id+"-"+j?" pop":""}" data-id="${id}" data-i="${i}" data-j="${j}" aria-pressed="${d}" aria-label="Satz ${j+1} ${d?"erledigt, antippen zum Zurücknehmen":"speichern und Pause starten"}">${d?"✓":"OK"}</button></div>`}).join("")}</div>${!st.log.length&&!Object.values(st.sets).some(a=>a.length)&&i===0?`<div class="small" style="margin-top:6px">Satz eintragen und <b>OK</b> tippen: Der Satz wird gespeichert und die Pause startet.</div>`:""}`;
  const info=[!knee&&e[6]?`<div class="note">${e[6]}</div>`:"",
+  st.old&&st.old[id]?`<div class="small">Früher (Alpha Progression): ${esc(st.old[id])}</div>`:"",
   H.length?`<ul class="hist">${H.slice(-5).reverse().map(h=>`<li>${dd(h.d)}${h.r===7?" (Deload)":""}: ${h.s.map(x=>fs(e,x,id)).join(" · ")}</li>`).join("")}</ul>`:"",
   T?`<div class="note ${T.pct>=2?"plus":T.pct<=-2?"minus":""}">Trend: ${T.pct>0?"+":""}${T.pct} % seit ${dd(T.a.d)} <a href="#fortschritt">Fortschritt</a></div>`:""].join("");
  return s+`<details class="more" data-h="${id}"${openH===id?" open":""}><summary>Technik und Verlauf</summary><div>${info}</div></details></div>`}
@@ -335,7 +336,7 @@ function renderT(){const [ph]=phase(st.round),w=W[st.cur],day=new Date().getDay(
  const act=openEx??done.findIndex(d=>!d);let al="";
  if(w.k==="C")al+=`<div class="alert">Knie: max. ca. 90° unter Last, Schmerz höchstens 3/10. <a href="#mehr" onclick="document.getElementById('knie').open=true">Regeln</a></div>`;
  if(w.k==="C"&&(day===0||day===2))al+=`<div class="alert info">Morgen Basketball: heute lieber D, Beine einen Tag später.</div>`;
- const sv=saved?`<div class="saved" role="status"><b>✓ ${saved.k} · ${esc(saved.t)} ${saved.n?`gespeichert: ${saved.n} Sätze`:"abgeschlossen, nichts gespeichert"}</b>${saved.n?`<a href="#fortschritt">Unter Fortschritt ansehen</a>`:""}<button id="undo">Rückgängig</button></div>`:"";
+ const sv=saved?`<div class="saved" role="status"><b>✓ ${saved.k} · ${esc(saved.t)} ${saved.n?`gespeichert: ${saved.n} ${saved.n===1?"Satz":"Sätze"}`:"abgeschlossen, nichts gespeichert"}</b>${saved.n?`<a href="#fortschritt">Unter Fortschritt ansehen</a>`:""}<button id="undo">Rückgängig</button></div>`:"";
  $("workout").innerHTML=sv+`<h2>${w.k} · ${esc(w.t)}</h2><div class="meta">${esc(w.m)}<br>Runde ${st.round} · ${ph}${st.round===7?", Sätze halbiert":""} · ${doneN} von ${total} Sätzen</div>${al}`+
   w.x.map((e,i)=>card(w,e,i,i===act,done[i])).join("")+
   `<button class="btn fin" id="fin">${armed?"Sicher? Nochmal tippen":"Workout abschließen"}</button>${armed?(()=>{const n=Object.values(toLog(w)).reduce((s,a)=>s+a.length,0);return `<p class="small">${n?`${n} ${n===1?"Satz wird":"Sätze werden"} gespeichert`:"Noch nichts eingetragen, es wird nichts gespeichert"}. Danach geht es mit ${W[(st.cur+1)%4].k} weiter.</p>`})():""}`;
@@ -349,14 +350,14 @@ function renderT(){const [ph]=phase(st.round),w=W[st.cur],day=new Date().getDay(
  W_.querySelectorAll(".set").forEach(b=>b.onclick=()=>{const id=b.dataset.id,i=+b.dataset.i,j=+b.dataset.j,e=w.x[i],l=st.sets[id]||[],add=!l.includes(j);
   if(add){const a=st.w[id]=st.w[id]||[],v=a[j]=a[j]||{},p=sug(e,id,j);if(!v.k&&p.k!=="")v.k=String(p.k);if(!v.r&&p.r!=="")v.r=String(p.r);
    const k=num(v.k),r=num(v.r);if(isRecord(e,id,j,k,r))toast(`Neuer Rekord! ${e[0]}: ${BWX.has(id)?"+":""}${de(k??0)} kg × ${r} (1RM ≈ ${Math.round(e1(load(id,k,st.bw),r))} kg${BWX.has(id)?" mit Körpergewicht":""})`)}
-  st.sets[id]=add?[...l,j]:l.filter(x=>x!==j);justSet=add?id+"-"+j:"";if(add)saved=null;if(openEx===i&&st.sets[id].filter(x=>x<nSets(e)).length>=nSets(e))openEx=null;
+  st.sets[id]=add?[...l,j]:l.filter(x=>x!==j);justSet=add?id+"-"+j:"";if(add){saved=null;armed=false}if(openEx===i&&st.sets[id].filter(x=>x<nSets(e)).length>=nSets(e))openEx=null;
   save();if(add)startTimer(secs(e[5]),e[0]);render()});
  W_.querySelectorAll(".kg").forEach(inp=>inp.onchange=()=>{const a=st.w[inp.dataset.id]=st.w[inp.dataset.id]||[],j=+inp.dataset.j;(a[j]=a[j]||{})[inp.dataset.f]=inp.value.trim();save()});
  W_.querySelectorAll(".en").forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.c);toast("Kopiert: "+b.dataset.c)}catch(e){}});
  $("fin").onclick=()=>{if(!armed){armed=true;render();return}armed=false;openEx=null;openH=null;const prev=JSON.stringify(st),x=toLog(w),n=Object.values(x).reduce((s,a)=>s+a.length,0);
-  w.x.forEach((e,i)=>{const id=w.k+i;if(x[id]&&x[id].at(-1)[0])st.kg[id]=String(x[id].at(-1)[0]);delete st.sets[id];delete st.w[id]});
+  w.x.forEach((e,i)=>{const id=w.k+i;if(x[id]){const m=Math.max(...x[id].map(s=>s[0]));if(m)st.kg[id]=String(m)}delete st.sets[id];delete st.w[id]});
   if(n){const L={d:today(),w:w.k,r:st.round,x};if(num(st.bw)>0)L.bw=num(st.bw);st.log.push(L)}
-  saved={k:w.k,t:w.t,n,prev};if(st.cur===3)st.round=st.round>=7?1:st.round+1;st.cur=st.next=(st.cur+1)%4;save();fadeW=true;render();scrollTo({top:0,behavior:"smooth"})}}
+  $("tstop").onclick();saved={k:w.k,t:w.t,n,prev};if(st.cur===3)st.round=st.round>=7?1:st.round+1;st.cur=st.next=(st.cur+1)%4;save();fadeW=true;render();scrollTo({top:0,behavior:"smooth"})}}
 // Was beim Abschließen gespeichert wird: abgehakte Sätze und Zeilen mit eingetragenen Wdh. (bzw. Sekunden)
 function toLog(w){const x={};w.x.forEach((e,i)=>{const id=w.k+i,n=nSets(e),on=st.sets[id]||[],a=st.w[id]||[],s=[];
   for(let j=0;j<n;j++){const v=a[j]||{};if(on.includes(j)||num(v.r)>0)s.push([num(v.k)??0,num(v.r)??0])}if(s.length)x[id]=s});return x}
@@ -364,9 +365,9 @@ function toLog(w){const x={};w.x.forEach((e,i)=>{const id=w.k+i,n=nSets(e),on=st
 // Fortschritt: Ampel je Tag, Trend und Verlauf je Übung
 function renderF(){const S=st.log.map((l,i)=>({l,i})).filter(o=>o.l.x).slice(-12).reverse(),wd=d=>["So","Mo","Di","Mi","Do","Fr","Sa"][new Date(d+"T12:00").getDay()];
  const sess=S.length?S.map(({l,i})=>{const w=W.find(v=>v.k===l.w)||{t:"",x:[]},n=Object.values(l.x).reduce((s,a)=>s+a.length,0);
-  return `<details class="ex2"><summary><span>${wd(l.d)} ${dd(l.d)} · ${l.w} ${esc(w.t)}${l.r===7?" (Deload)":""}</span><span class="plan">${n} Sätze</span></summary><div>
+  return `<details class="ex2"><summary><span>${wd(l.d)} ${dd(l.d)} · ${l.w} ${esc(w.t)}${l.r===7?" (Deload)":""}</span><span class="plan">${n} ${n===1?"Satz":"Sätze"}</span></summary><div>
    <ul class="hist">${Object.entries(l.x).map(([id,s])=>{const e=w.x[+id.slice(1)];return e?`<li>${esc(e[0])}: ${s.map(x=>fs(e,x,id)).join(" · ")}</li>`:""}).join("")}</ul>
-   <button class="btn del" data-del="${i}">Eintrag löschen</button></div></details>`}).join(""):`<div class="small">Noch keine Einheit gespeichert. Nach „Workout abschließen“ steht sie hier.</div>`;
+   <label class="small" style="display:flex;align-items:center;gap:8px;margin:6px 0">Datum <input type="date" class="kg" style="width:auto" data-dt="${i}" value="${l.d}" max="${today()}"></label><button class="btn del" data-del="${i}">Eintrag löschen</button></div></details>`}).join(""):`<div class="small">Noch keine Einheit gespeichert. Nach „Workout abschließen“ steht sie hier.</div>`;
  $("vf").innerHTML=`<h2>Fortschritt</h2><h3>Letzte Einheiten</h3>${sess}<h3 style="margin-top:28px">Ampel und Übungen</h3>`+W.map(w=>{const a=amp(w),rows=w.x.map((e,i)=>{const id=w.k+i,H=hist(id);if(!H.length)return "";const T=trend(e,id);
   return `<details class="ex2"><summary><span>${esc(e[0])}</span><span class="${T?T.pct>=2?"plus":T.pct<=-2?"minus":"plan":"plan"}">${T?(T.pct>0?"+":"")+T.pct+" %":H.length+"× eingetragen"}</span></summary><div>
    ${T?`<div class="note">Bester geschätzter 1RM: ${Math.round(T.a.v)} kg am ${dd(T.a.d)} → ${Math.round(T.b.v)} kg am ${dd(T.b.d)}${BWX.has(id)?" (mit Körpergewicht)":""}</div>`:""}
@@ -374,7 +375,9 @@ function renderF(){const S=st.log.map((l,i)=>({l,i})).filter(o=>o.l.x).slice(-12
    ${T&&T.f?`<div class="note">Prognose in 4 Wochen, wenn es so weitergeht: ca. ${BWX.has(id)?"+":""}${de(T.f.k)} kg × ${T.f.r} (Schätzung)</div>`:timed(e)?"":`<div class="small">Prognose ab 3 Einheiten über mindestens 2 Wochen.</div>`}</div></details>`}).join("");
   return `<div class="fday"><i class="dot a-${a.c}" aria-hidden="true"></i>${w.k} · ${esc(w.t)}: ${a.t}<span class="small">${a.y}</span></div>${rows||`<div class="small">Noch keine Einträge.</div>`}`}).join("")+
   `<p class="small" style="margin-top:24px"><b>Ampel</b> (Faustregel pro Trainingstag, nicht pro Muskel):<br>Grün, Aufbau: zuletzt vor höchstens ${AMP.aufbau} Tagen und mindestens ${AMP.vol*100} % der geplanten Sätze in 14 Tagen.<br>Gelb, Erhalt: länger her oder zu wenig Sätze, der Reiz reicht eher zum Halten.<br>Rot, Abbau möglich: über ${AMP.abbau} Tage nichts.<br>Trend: bester geschätzter 1RM, erste gegen letzte Einheit, ohne Deload.</p>`;
- $("vf").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const l=st.log[+b.dataset.del];if(l&&confirm(`Einheit vom ${dd(l.d)} (${l.w}) löschen? Das lässt sich nicht rückgängig machen.`)){st.log.splice(+b.dataset.del,1);save();render()}})}
+ // Log bleibt nach Datum sortiert, sonst stimmt "Letztes Mal" nicht
+ $("vf").querySelectorAll("[data-dt]").forEach(inp=>inp.onchange=()=>{const l=st.log[+inp.dataset.dt];if(!l||!/^\d{4}-\d\d-\d\d$/.test(inp.value)||inp.value>today()){inp.value=l?l.d:"";return}l.d=inp.value;saved=null;st.log.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);save();render()});
+ $("vf").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const l=st.log[+b.dataset.del];if(l&&confirm(`Einheit vom ${dd(l.d)} (${l.w}) löschen? Das lässt sich nicht rückgängig machen.`)){st.log.splice(+b.dataset.del,1);saved=null;save();render()}})}
 
 function renderM(){const [ph,txt]=phase(st.round);$("rtxt").textContent=`${st.round} von 7 · ${ph}: ${txt}`;$("bw").value=st.bw??""}
 $("rm").onclick=()=>{st.round=Math.max(1,st.round-1);save();render()};$("rp").onclick=()=>{st.round=Math.min(7,st.round+1);save();render()};
@@ -388,11 +391,14 @@ $("wk").oninput=()=>{const k=num($("wk").value);$("wo").textContent=k>0?warm(k).
 const pc=()=>{const k=num($("pk").value),b=+$("pb").value;if(!(k>0)){$("po").textContent="";return}if(k<b){$("po").textContent="Weniger als die Stange.";return}
  const {out,rest}=plates(k,b);$("po").textContent=(out.length?"Pro Seite: "+out.map(de).join(" + ")+" kg":"Nur die Stange")+(rest>.01?` · Rest ${de(rest)} kg pro Seite geht nicht auf`:"")};
 $("pk").oninput=pc;$("pb").onchange=pc;
-$("bk").onclick=async()=>{const n="training-backup-"+today()+".json",f=new File([JSON.stringify(st)],n,{type:"application/json"});
+$("bk").onclick=async()=>{const n="TimeToGym-Daten.json",f=new File([JSON.stringify(st)],n,{type:"application/json"});
  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==="AbortError")return}
  const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=n;a.click()};
-$("ld").onchange=async()=>{try{const d=JSON.parse(await $("ld").files[0].text());if(!d||!Array.isArray(d.log))throw 0;
- if(confirm("Backup laden? Die Daten auf diesem Handy werden ersetzt.")){st=Object.assign(FRESH(),d);save();render()}}catch(e){alert("Diese Datei ist kein Trainings-Backup.")}$("ld").value=""};
+$("ld").onchange=async()=>{try{const d=JSON.parse(await $("ld").files[0].text());
+ // Altwerte-Datei: nur ergänzen, nichts ersetzen
+ if(d&&!d.log&&d.old&&typeof d.old==="object"&&Object.values(d.old).every(v=>typeof v==="string")){st.old=d.old;saved=null;save();render();toast(`Alte Bestwerte geladen (${Object.keys(d.old).length} Übungen). Zu sehen unter „Technik und Verlauf“.`)}
+ else{if(!d||!Array.isArray(d.log))throw 0;
+ if(confirm("Backup laden? Die Daten auf diesem Handy werden ersetzt.")){st=Object.assign(FRESH(),st.old?{old:st.old}:{},d);saved=null;save();render()}}}catch(e){alert("Diese Datei ist kein Trainings-Backup.")}$("ld").value=""};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 </script>
