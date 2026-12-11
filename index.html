@@ -233,7 +233,7 @@ const W=[
   ["Dips","Dips",0,"3 × 6–10","RIR 2","2:30","2 Wdh. Reserve, am Wochenende ist Spiel"],
   ["Hängendes Beinheben","Hanging Leg Raises",0,"3 × 8–12","RIR 1–2","1:30","Ohne Schwung, Becken einrollen"]]}
 ];
-const APPV="v19 · 09.12.2026"; // bei jeder neuen Version mit V in sw.js hochzählen
+const APPV="v21 · 11.12.2026"; // bei jeder neuen Version mit V in sw.js hochzählen
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast("Speichern hat nicht geklappt. Bitte unter Mehr sichern.");return false}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const FRESH=()=>({cur:0,next:0,round:1,sets:{},kg:{},w:{},ts:{},log:[]});
@@ -391,7 +391,7 @@ function card(w,e,i,open,isDone){const id=w.k+i,n=nSets(e),on=st.sets[id]||[],c=
   H.length>1?`<ul class="hist">${H.slice(-5,-1).reverse().map(h=>`<li>${dd(h.d)}${h.r===7?" (Deload)":""}: ${fsj(e,h.s,id)}</li>`).join("")}</ul>`:""].join("");
  return s+(info?`<details class="more" data-h="${id}"${openH===id?" open":""}><summary>${e[6]&&!knee?(info.includes("<ul")||info.includes("Bestwert")?"Technik und Verlauf":"Technik"):"Verlauf"}</summary><div>${info}</div></details>`:"")+`</div>`}
 
-function renderT(){const day=new Date().getDay(),pl=PLAN[day];if(st.pd!==today()&&!/nopick/.test(location.search)){st.pd=today();if(pl!=null&&!Object.keys(st.ts).length)st.cur=pl}
+function renderT(){const day=new Date().getDay(),pl=PLAN[day];if(st.pd!==today()&&!/nopick/.test(location.search)){st.pd=today();if(pl!=null&&!Object.values(st.ts).some(t=>Date.now()-t<432e5))st.cur=pl} // nur eine laufende Einheit (< 12 h) hält den Tag fest; alte Reste fragt der Tag selbst ab
  const [ph]=phase(st.round),w=W[st.cur];
  if(!$("days").children.length){$("days").innerHTML=W.map(x=>`<button class="day" style="--c:${x.c}"><b>${x.k}</b>${x.s||x.t}</button>`).join("");
   $("days").querySelectorAll(".day").forEach((b,i)=>b.onclick=()=>{if(i===st.cur)return;st.cur=i;armed=false;openEx=null;fadeW=true;save();render()})}
@@ -407,7 +407,7 @@ function renderT(){const day=new Date().getDay(),pl=PLAN[day];if(st.pd!==today()
  if(w.k==="C"&&(st.sport||[]).includes((day+1)%7))al+=`<div class="alert info">Morgen Sport: heute lieber D, Beine einen Tag später.</div>`;
  const bkAge=st.bk?Math.round((Date.parse(today())-Date.parse(st.bk))/DAY):null,bkOld=saved&&saved.n&&(bkAge==null||bkAge>7);
  const sv=saved?`<div class="saved" role="status"><b>✓ ${saved.k} · ${esc(saved.t)} ${saved.n?`gespeichert · ${saved.n<saved.tot?`${saved.n} von ${saved.tot} Sätzen`:`${saved.n} ${saved.n===1?"Satz":"Sätze"}`}${saved.min?` · ${saved.min} Min.`:""}`:"abgeschlossen, nichts gespeichert"}</b>${saved.f&&saved.f.length?`<div class="small" style="flex:1 1 100%">${saved.f.map(esc).join("<br>")}</div>`:""}${bkOld?`<div class="small" style="flex:1 1 100%">${bkAge==null?"Noch nie gesichert.":`Zuletzt gesichert vor ${bkAge} Tagen.`}</div><button id="bk2">Jetzt sichern</button>`:""}${saved.n?`<a href="#fortschritt">Fortschritt</a>`:""}<button id="undo">Rückgängig</button></div>`:"";
- $("workout").innerHTML=sv+`<h2>${w.k} · ${esc(w.t)}</h2><div class="meta">Runde ${st.round} · ${ph}${st.round===7?", Sätze halbiert":""} · ${doneN} von ${total} Sätzen${pl==null?" · heute: Spiel oder Rad + Sauna":st.cur!==pl?` · heute dran: ${W[pl].k}`:""}</div>${al}`+
+ $("workout").innerHTML=sv+`<h2>${w.k} · ${esc(w.t)}</h2><div class="meta">Runde ${st.round} · ${ph}${st.round===7?", Sätze halbiert":""} · ${doneN} von ${total} Sätzen${pl==null?" · heute: Spiel oder Rad + Sauna":st.cur!==pl&&!st.log.some(l=>l.d===today()&&l.w===W[pl].k)?` · heute dran: ${W[pl].k}`:""}</div>${al}`+
   w.x.map((e,i)=>e[7]?"":card(w,e,i,i===act,done[i])).join("")+
   `<button class="btn fin${doneN||armed?"":" ghost"}" id="fin">${armed?"Sicher? Nochmal tippen":"Workout abschließen"}</button>${armed?(()=>{const n=Object.values(toLog(w)).reduce((s,a)=>s+a.length,0);return `<p class="small">${n?`${n} ${n===1?"Satz wird":"Sätze werden"} gespeichert`:"Noch nichts eingetragen, es wird nichts gespeichert"}. Danach geht es mit ${W[(st.cur+1)%W.length].k} weiter.</p>`})():""}<button class="btn fin ghost" id="akt" aria-pressed="${(st.akt||[]).includes(today())}">${(st.akt||[]).includes(today())?"✓ Heute Spiel, Basketball oder Rad · zurücknehmen":"Heute Spiel, Basketball oder Rad erledigt"}</button>`;
  $("akt").onclick=()=>{const t=today(),a=st.akt||[];st.akt=a.includes(t)?a.filter(d=>d!==t):[...a,t];save();render()};
