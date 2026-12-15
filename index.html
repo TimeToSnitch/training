@@ -25,6 +25,7 @@
  --pa:#b06a5c;--pb:#6d87a3;--pc:#c4a46b;--pd:#7c9a84;--pe:#9a86b5;
  --night:#101214;--snow:#ebe7e0;--slate:#9da2a8;
  --r:12px;--ease:cubic-bezier(.2,.8,.2,1);--r-s:10px;--f-head:"Barlow Condensed",Inter,system-ui,sans-serif;--f-body:Inter,system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--f-body);overflow-x:clip;-webkit-tap-highlight-color:transparent;padding-bottom:env(safe-area-inset-bottom);min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 /* Platz für den Timer nur, solange er läuft */
@@ -52,7 +53,7 @@ button:active,.exh:active{transform:scale(.97)}
 .hrow h1{font:600 26px/1 var(--f-head);letter-spacing:.02em;margin:0}
 #hsub{display:block;font-size:13px;color:var(--slate);margin-top:3px}
 .tabs{display:flex;margin-top:12px;border-bottom:1px solid #23272c}
-.tabs a{flex:1;justify-content:center;color:var(--slate);text-decoration:none;font:500 15px var(--f-body);padding:0 8px;min-height:44px;display:flex;align-items:center;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a{flex:1;justify-content:center;color:var(--slate);text-decoration:none;font:500 15px var(--f-body);padding:0 4px;min-height:44px;display:flex;align-items:center;border-bottom:2px solid transparent;margin-bottom:-1px}
 @media(prefers-color-scheme:dark){.top::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:linear-gradient(var(--night),transparent);pointer-events:none}}
 .tabs a[aria-current=page]{color:var(--snow);border-bottom-color:var(--acc-bg)}
 .days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
@@ -105,6 +106,16 @@ label.btn{display:inline-flex;align-items:center}
 
 .plsw{display:flex;gap:8px;margin-top:10px}.plsw[hidden]{display:none}.plsw button{flex:1;min-height:44px;border:1px solid #2c3035;border-radius:var(--r-s);background:none;color:var(--slate);font:600 15px var(--f-body);cursor:pointer}.plsw button[aria-pressed=true]{background:#2a2f35;border-color:var(--acc-bg);color:var(--snow)}
 
+/* Heute: Empfehlung, Kalender, Claude fragen */
+.rec{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--c,var(--acc));border-radius:var(--r);padding:14px;margin:4px 0 20px}.rec h2{margin:2px 0 8px}.rec ul{margin:0;font-size:15px}
+.calh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.calh h3{margin:0}.calh button{width:44px;height:44px;border:1px solid var(--line);border-radius:var(--r-s);background:var(--card);color:var(--ink);font:500 18px var(--f-body);cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cal small{text-align:center;color:var(--mute);font-size:13px}
+.cal button{height:48px;padding:4px 0 3px;border:1px solid transparent;border-radius:8px;background:var(--card);color:var(--ink);font:13px/1.2 var(--f-body);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:inset 0 -3px 0 var(--c,transparent)}
+.cal button b{font:600 17px/1.1 var(--f-head)}.cal button.now{border-color:var(--acc)}.cal button[aria-pressed=true]{background:var(--raise);border-color:var(--ink)}
+.cald{min-height:44px;padding:10px 0 4px;font-size:15px}.cald .btn{margin:8px 8px 0 0}
+#aq{display:block;width:100%;min-height:72px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px/1.4 var(--f-body);padding:10px;resize:vertical}
+#aa{white-space:pre-wrap;font-size:15px;margin-top:12px}#aa:empty{display:none}
+
 /* Fortschritt */
 .dot{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none}
 .a-ok{background:var(--ok)}.a-acc{background:var(--acc)}.a-warn{background:var(--warn)}.a-none{border:2px solid var(--mute)}
@@ -149,12 +160,18 @@ ol,ul{padding-left:1.2em}li{margin:4px 0}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tg" viewBox="68 86 376 376"><polygon points="100,92 412,92 388,126 124,126" fill="#d1a464"/><polygon points="150,142 362,142 342,172 170,172" fill="currentColor"/><rect x="237" y="172" width="38" height="178" fill="currentColor"/><path d="M326.7 245.7 A110 110 0 1 0 364.3 311" fill="none" stroke="currentColor" stroke-width="38"/><rect x="256" y="311" width="128" height="39" fill="currentColor"/></symbol></svg>
 <header class="top">
   <div class="hrow"><svg aria-hidden="true"><use href="#tg"/></svg><div><h1>TimeToGym</h1><span id="hsub"></span></div></div>
-  <nav class="tabs" aria-label="Bereiche"><a href="#" data-v="training">Training</a><a href="#fortschritt" data-v="fortschritt">Fortschritt</a><a href="#mehr" data-v="mehr">Mehr</a></nav>
-  <div class="plsw" id="plsw" role="group" aria-label="Trainingsplan"><button>Standard</button><button>Calisthenics</button></div>
+  <nav class="tabs" aria-label="Bereiche"><a href="#heute" data-v="heute">Heute</a><a href="#training" data-v="training">Training</a><a href="#fortschritt" data-v="fortschritt">Fortschritt</a><a href="#mehr" data-v="mehr">Mehr</a></nav>
+  <div class="plsw" id="plsw" role="group" aria-label="Trainingsplan"><button>Kraft</button><button>Calisthenics</button></div>
   <div class="days" id="days" aria-label="Workout wählen"></div>
 </header>
 
-<main>
+<div class="band" id="load" hidden></div>
+<main id="main">
+<section class="band" id="vh" hidden><div id="heute"></div>
+  <h3 style="margin-top:24px"><label for="aq">Claude fragen</label></h3>
+  <div class="small" id="an" style="margin-bottom:8px"></div>
+  <textarea id="aq" placeholder="z. B. Ich habe heute nur 30 Minuten. Was lasse ich weg?"></textarea>
+  <button class="btn fin ghost" id="ab"></button><div id="aa" aria-live="polite"></div></section>
 <section class="band" id="vt"><div id="workout"></div></section>
 
 <section class="band" id="vf" hidden></section>
@@ -163,7 +180,7 @@ ol,ul{padding-left:1.2em}li{margin:4px 0}
   <div class="opt"><div><b>Runde</b><div class="small" id="rtxt"></div></div><span class="rnd"><button id="rm" aria-label="Runde zurück">−</button><button id="rp" aria-label="Runde vor">+</button></span></div>
   <div class="opt"><label for="bw"><b>Körpergewicht</b><div class="small">für Dips und Klimmzüge: dort nur das Zusatzgewicht eintragen</div></label><input id="bw" class="kg" inputmode="decimal" placeholder="kg"></div>
   <div class="opt"><div><b>Sporttage</b><div class="small">anderer Sport: Beine nicht am Tag davor</div></div><span class="rnd wk" id="sp" role="group" aria-label="Sporttage"></span></div>
-  <div class="opt"><div><b>Daten</b><div class="small" id="bktxt"></div></div><span style="display:flex;gap:6px"><button class="btn" id="bk">Sichern</button><label class="btn">Laden<input type="file" id="ld" accept=".json,application/json" hidden></label></span></div>
+  <div class="opt"><div><b>Daten</b><div class="small" id="bktxt"></div></div><span style="display:flex;gap:6px"><button class="btn" id="bk">Sichern</button><label class="btn">Laden<input type="file" id="ld" accept=".json,application/json" hidden></label></span><div id="ldq" style="flex:1 1 100%" hidden></div></div>
 
   <details class="fold"><summary>Rechner</summary><div>
     <h3>Aufwärmen</h3>
@@ -180,7 +197,7 @@ ol,ul{padding-left:1.2em}li{margin:4px 0}
       <li><b>Dips und Klimmzüge:</b> erst Wiederholungen steigern. Schaffst du alle Sätze am oberen Ende, 2,5–5 kg Zusatz (Dip-Gürtel mit Kette, Gewichtsweste oder Kurzhantel zwischen den Füßen) und wieder unten im Bereich anfangen. Mit Hilfe (Band, Maschine): neben dem Feld „+kg“ antippen, dann steht „−kg“. Weniger Hilfe zählt als Steigerung.</li>
       <li><b>RIR</b> = Wiederholungen im Tank. RIR 2 heißt: noch 2 wären gegangen. Grundübungen RIR 1–2, Isolation RIR 0–1, Beine RIR 2–3.</li>
       <li>Die Runde zählt die App selbst: nach D oder H und „Workout abschließen“ eine Runde weiter. <b>Runde 1–2:</b> überall RIR 3. <b>Runde 3–6:</b> nach Plan. <b>Runde 7:</b> Deload, gleiche Gewichte, Sätze halbiert, RIR 4.</li>
-      <li><b>Zwei Pläne, ein Ziel:</b> Standard und Calisthenics treffen an jedem Tag dieselben Regionen mit gleich vielen Sätzen. Oben umschalten, am besten für die ganze Woche. Runde, Ampel und gleiche Übungen (Dips, Klimmzüge, Butterfly, Seitheben, Curls) zählen gemeinsam. Beine (C) und Calis (E) gelten für beide.</li>
+      <li><b>Zwei Pläne, ein Ziel:</b> Kraft und Calisthenics treffen an jedem Tag dieselben Regionen mit gleich vielen Sätzen. Oben umschalten, am besten für die ganze Woche. Runde, Ampel und gleiche Übungen (Dips, Klimmzüge, Butterfly, Seitheben, Curls) zählen gemeinsam. Beine (C) und Calis (E) gelten für beide.</li>
       <li><b>Übung ohne Gewicht:</b> Schaffst du alle Sätze am oberen Ende, nennt die App die nächste schwerere Variante.</li>
       <li>Aufwärmsätze vor der ersten Übung zeigt die App dort an. Vor dem Beintag zusätzlich 5–8 Min. Rad.</li>
     </ol>
@@ -261,13 +278,34 @@ const W=[
   ["Ab Wheel","Ab Wheel Rollouts",0,"3 × 6–12","RIR 1–2","1:00","Auf den Knien mit Polster, Rücken rund halten. Knie unangenehm: Plank mit Füßen in den Schlingen",0,"weiter ausrollen"],
   ["Seitstütz","Side Plank",0,"2 × 30–45 s","–","1:00","Je Seite. Hüfte hoch"]]}
 ];
-const APPV="v27 · 15.12.2026"; // bei jeder neuen Version mit V in sw.js hochzählen
+const ART=false; // true nur in der claude.ai-Kopie (build-artifact.py): Daten dann in der Claude-Datenbank statt im Handy
+const APPV="v28 · 15.12.2026"; // bei jeder neuen Version mit V in sw.js hochzählen
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast("Speichern hat nicht geklappt. Bitte unter Mehr sichern.");return false}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const FRESH=()=>({cur:0,next:0,round:1,sets:{},kg:{},w:{},ts:{},log:[]});
-let st=Object.assign(FRESH(),store.get("tp-state")||{});
+let st=Object.assign(FRESH(),(!ART&&store.get("tp-state"))||{});
 if(st.t0){if(W[st.cur])st.ts[W[st.cur].k]??=st.t0;delete st.t0} // bis v15 eine Startzeit für alle Tage
-const save=()=>store.set("tp-state",st);
+const save=()=>ART?artSave():store.set("tp-state",st);
+// claude.ai: erst lesen, dann schreiben. Vor dem ersten sicheren Lesen wird nie gespeichert, sonst überschreibt ein leerer Stand die Daten
+let doc=null,ready=!ART,dirty=false,busy=false,rv=0,sT=0;
+function artSave(){if(!ready)return false;dirty=true;store.set("tp-art",{rv,st});clearTimeout(sT);sT=setTimeout(flush,1500);return true}
+async function flush(){if(!ready||busy||!dirty)return;busy=true;dirty=false;clearTimeout(sT);let ok=true;
+ try{await doc.set(JSON.parse(JSON.stringify({...st,rv:rv+1})));rv++;if(dirty)store.set("tp-art",{rv,st});else localStorage.removeItem("tp-art")}
+ catch(e){ok=false;dirty=true;toast("Noch nicht online gespeichert. Seite offen lassen, ich versuche es weiter.");sT=setTimeout(flush,10000)}
+ busy=false;if(ok&&dirty)flush();if(curView==="mehr")renderM()}
+// Liest den Stand; alles außer einer bestätigten Antwort ist ein Fehler, nie „leer“
+async function artRead(){const s=await Promise.race([doc.get(),new Promise((_,no)=>setTimeout(()=>no(Error("zeit")),15000))]);if(s.metadata&&s.metadata.fromCache)throw Error("cache");
+ const d=s.exists?JSON.parse(JSON.stringify(s.data())):null;if(d&&!validLog(d))throw Error("form");return d}
+async function artLoad(){$("main").hidden=true;$("load").hidden=false;$("load").innerHTML="<p>Daten werden geladen …</p>";
+ try{const db=await Promise.race([window.claude.use("db"),new Promise(r=>setTimeout(r,60000,null))]);if(!db)throw Error("db");doc=db.doc("app/state");
+  const d=await artRead(),loc=store.get("tp-art");rv=d&&d.rv||0;st=Object.assign(FRESH(),d||{});ready=true;
+  // Nicht hochgeladener Rest vom letzten Mal: gleicher Ausgangsstand = übernehmen, sonst nur fehlende Einheiten ergänzen
+  if(loc&&loc.st&&validLog(loc.st)){if(loc.rv===rv)st=Object.assign(FRESH(),loc.st);else{for(const l of loc.st.log)if(!st.log.some(x=>x.d===l.d&&x.w===l.w))st.log.push(l);st.log.sort(byD)}save()}
+  $("main").hidden=false;$("load").hidden=true;home=running()?"training":"heute";render()}
+ catch(e){$("load").innerHTML=`<div class="alert"><b>Daten nicht erreichbar</b><div class="small">Es wurde nichts geändert. Internet prüfen und nochmal versuchen.</div></div><button class="btn fin" id="again">Nochmal versuchen</button>`;$("again").onclick=artLoad}}
+// Zurück aus dem Hintergrund: Stand von einem anderen Gerät holen, solange hier nichts offen ist
+if(ART)document.addEventListener("visibilitychange",async()=>{if(document.visibilityState==="hidden"){flush();return}if(!ready||dirty||busy)return;
+ try{const d=await artRead();if(d&&!dirty&&!busy&&(d.rv||0)>rv){rv=d.rv;st=Object.assign(FRESH(),d);saved=null;render()}}catch(e){}});
 const $=id=>document.getElementById(id);
 const RM=matchMedia("(prefers-reduced-motion: reduce)");
 const anim=(el,kf,ms)=>RM.matches||!el.animate?null:el.animate(kf,{duration:ms,easing:"cubic-bezier(.2,.8,.2,1)"});
@@ -378,6 +416,30 @@ function amp(w){const L=st.log.filter(l=>W.some(v=>v.k===l.w&&grp(v)===grp(w))&&
  if(ago>AMP.abbau)return {c:"warn",t:"Abbau möglich",y:`zuletzt ${vor}`};
  if(ago<=AMP.aufbau&&v>=AMP.vol*n)return {c:"ok",t:"Aufbau",y:`zuletzt ${vor} · ${v} Sätze in 14 Tagen`};
  return {c:"acc",t:"Erhalt",y:ago>AMP.aufbau?`zuletzt ${vor}`:`nur ${v} von ${n} Sätzen in 14 Tagen`}}
+// Empfehlung nach festen Regeln (keine KI). st.sport = feste Sporttage, st.sp = eingetragene Spieltage, st.akt = erledigter Sport
+const sh=(d,n)=>{const x=new Date(d+"T12:00");x.setDate(x.getDate()+n);return x.toLocaleDateString("sv")},running=()=>Object.values(st.ts).some(t=>Date.now()-t<432e5);
+const REG={A:["Push","Schulter"],B:["Pull"],C:["Beine"],D:["Schulter"],E:["Push","Pull"]},gOf=l=>{const w=W.find(v=>v.k===l.w);return w?grp(w):""};
+// E zählt nur für das, was wirklich gemacht wurde (ab 2 Sätzen)
+const regs=(S,d)=>[...new Set(S.log.filter(l=>l.d===d).flatMap(l=>{const g=gOf(l),n=i=>((l.x||{})[i]||[]).length;return g==="E"&&l.x?[...(n("E1")>1?["Push"]:[]),...(n("E0")>1?["Pull"]:[])]:REG[g]||[]}))];
+const sportOn=(S,d)=>(S.sport||[]).includes(new Date(d+"T12:00").getDay())||(S.sp||[]).includes(d)||(S.akt||[]).includes(d);
+function rec(d,S=st){const y=[],has=x=>S.log.some(l=>l.d===x),wk=new Date(d+"T12:00").getDay(),tr=S.log.filter(l=>l.d===d);
+ if(tr.length)return {i:null,done:true,t:"Heute ist erledigt",y:[tr.map(l=>`${l.w} ${(W.find(v=>v.k===l.w)||{t:""}).t}`).join(", ")+" gespeichert"]};
+ if((S.sp||[]).includes(d))return {i:null,t:"Spieltag",y:["Heute ist ein Spiel eingetragen: kein Krafttraining"]};
+ let row=0;while(has(sh(d,-1-row)))row++;if(row>4)return {i:null,t:"Pause",y:[`${row} Tage am Stück trainiert: heute Pause oder locker Rad`]};
+ let n6=0;for(let k=1;k<7;k++)if(has(sh(d,-k)))n6++;
+ if(wk%6===0){if(n6>3)return {i:null,t:"Pause",y:[`Wochenende und schon ${n6} Trainingstage in den letzten 6 Tagen: Pause, Rad oder Sauna`]};y.push(`Wochenende, aber erst ${n6} ${n6===1?"Trainingstag":"Trainingstage"} in den letzten 6 Tagen`)}
+ const Y=regs(S,sh(d,-1)),s0=sportOn(S,d),s1=sportOn(S,sh(d,1)),O=ORDER[S.plan===1?1:0],last=i=>S.log.filter(l=>gOf(l)===grp(W[i])).map(l=>l.d).sort().at(-1)||"";
+ const ok=O.filter(i=>!(grp(W[i])==="C"&&(s0||s1))&&!REG[grp(W[i])].some(r=>Y.includes(r)));
+ if(!ok.length)return {i:null,t:"Pause",y:["Alles Passende war gestern dran"]};
+ const pl=PLANS[S.plan===1?1:0][wk],i=ok.reduce((a,b)=>last(b)<last(a)||last(b)===last(a)&&b===pl?b:a),L=last(i),ago=L?Math.round((Date.parse(d)-Date.parse(L))/DAY):0;
+ y.unshift(L?`${W[i].t} ist am längsten her: ${ago===1?"gestern":`vor ${ago} Tagen`}`:`${W[i].t} hast du noch nicht trainiert`);
+ if(Y.length)y.push(`Gestern: ${Y.join(" und ")}, das bekommt heute Pause`);
+ if(s0||s1)y.push(`${s0?"Heute":"Morgen"} Sport: deshalb keine Beine`);
+ return {i,t:`${W[i].k} · ${W[i].t}`,y}}
+{const x=(n,id)=>({[id]:Array(n).fill([0,8])}),S=(log,o)=>({log,plan:0,...o}),B=[{d:"2026-12-08",w:"A"},{d:"2026-12-09",w:"B"},{d:"2026-12-10",w:"D"},{d:"2026-12-11",w:"C"},{d:"2026-12-14",w:"E",x:{...x(3,"E0"),...x(1,"E1")}}],k=(d,s)=>{const r=rec(d,s);return r.i==null?r.t:W[r.i].k};
+ console.assert(k("2026-12-15",S(B,{sport:[1,3]}))==="A"&&k("2026-12-15",S(B,{sport:[1,3],plan:1}))==="F","rec: Push nach Pull-lastigem E");
+ console.assert(k("2026-12-15",S([],{sport:[3]}))==="B"&&k("2026-12-17",S(B.filter(l=>l.w!=="C"),{sport:[1,3]}))==="C"&&k("2026-12-17",S(B.filter(l=>l.w!=="C"),{sp:["2026-12-18"]}))==="A","rec: Beine nie vor Sport");
+ console.assert(k("2026-12-14",S(B))==="Heute ist erledigt"&&k("2026-12-19",S(B,{sp:["2026-12-19"]}))==="Spieltag"&&k("2026-12-12",S(B))==="Pause","rec: Pause")}
 console.assert(plates(100,20).out.join()==="25,15"&&plates(61,20).rest>0,"plates");
 console.assert(warm(100).map(x=>x[0]).join()==="50,70,85"&&topR(["","","","3 × 8–10"])===10&&lowR(["","","","3 × 8–10"])===8&&timed(["","","","3 × 30–45 s"]),"helpers");
 console.assert(fsj(["","","","3 × 8–10"],[[20,10],[20,10],[20,9]],"A0")==="20 × 10/10/9"&&fsj(["","","","3 × 8–10"],[[12,10],[16,10]],"A0")==="12 × 10 · 16 × 10"&&fsj(["","","","3 × 6–10"],[[0,10],[0,9]],"B0")==="10/9","fsj");
@@ -387,6 +449,7 @@ console.assert(load("B0",5,80)===85&&load("A0",5,80)===5&&load("B0",5,null)===0&
 console.assert(fsj(["","","","3 × 30–45 s"],[[0,40],[0,40]],"C4")==="40/40 s"&&fsj(["","","","3 × 6–10"],[[-10,8],[-10,8]],"B0")==="−10 × 8/8"&&wsOf([[-10,8],[-10,8],[-20,8]]).length===2&&kgs("B0",-7.5)==="7,5 kg Hilfe","hilfe");
 console.assert(bad(W[0].x[0],"A0","r","999")&&bad(W[0].x[0],"A0","k","-5")&&!bad(W[0].x[0],"A0","k","11,25")&&!bad(W[1].x[0],"B0","k","-10")&&bad(W[2].x[4],"C4","r","700")&&!bad(W[2].x[4],"C4","r","45"),"bad");
 let tT=0;function toast(t,pr){$("toast").textContent=t;$("toast").classList.toggle("pr",!!pr);$("toast").classList.add("on");clearTimeout(tT);tT=setTimeout(()=>$("toast").classList.remove("on"),5000)}
+const twice=b=>{if(b.dataset.a)return Date.now()-b.dataset.a>700;b.dataset.a=Date.now();b.textContent="Sicher? Nochmal tippen";return false};
 const phase=r=>r<=2?["Einstieg","überall RIR 3, Technik und Gewichte finden"]:r<=6?["Aufbau","RIR wie angegeben, Gewicht steigern"]:["Deload","Sätze halbiert, gleiche Gewichte, RIR 4"];
 const nSets=e=>{if(e[7])return 0;const n=parseInt(e[3])||1;return st.round===7?Math.ceil(n/2):n};
 const secs=t=>{const[m,s]=t.split(":").map(Number);return m*60+(s||0)};
@@ -401,12 +464,14 @@ function startTimer(sec,lbl){try{ac=ac||new AudioContext();ac.resume()}catch(e){
 $("tplus").onclick=()=>{tEnd=Math.max(tEnd,Date.now())+30000;if(!tId){tId=setInterval(tick,500);wake(true)}tick()};
 $("tstop").onclick=()=>{clearInterval(tId);tId=0;tFor="";wake(false);$("timer").classList.remove("on","end")};
 
-let kgAsked=false,armed=false,armedAt=0,openEx=null,openH=null,saved=null,curView="",lastKey="",fadeW=false,justSet="";
-const VIEWS={training:"vt",fortschritt:"vf",mehr:"vm"};
-function render(){const v=VIEWS[location.hash.slice(1)]?location.hash.slice(1):"training";
- for(const k in VIEWS)$(VIEWS[k]).hidden=k!==v;$("days").hidden=$("plsw").hidden=v!=="training";const S=serie();$("hsub").textContent=`${wd(today())} ${dd(today())} · Runde ${st.round}`+(S.n?` · Serie ${S.n} ${S.n===1?"Tag":"Tage"}${S.heute?"":", heute offen"}${S.n>1&&S.n>=S.best?" · Rekord":""}`:"");
+let kgAsked=false,armed=false,armedAt=0,openEx=null,openH=null,saved=null,curView="",home="heute",calM=0,calD="",lastKey="",fadeW=false,justSet="";
+const VIEWS={heute:"vh",training:"vt",fortschritt:"vf",mehr:"vm"};
+function render(){const v=VIEWS[location.hash.slice(1)]?location.hash.slice(1):home,R0=rec(today());
+ // Neuer Tag: Empfehlung vorwählen. Eine laufende Einheit (< 12 h) hält den Tag fest; alte Reste fragt der Tag selbst ab
+ if(st.pd!==today()&&!/nopick/.test(location.search)){st.pd=today();if(R0.i!=null&&!running())st.cur=R0.i}
+ for(const k in VIEWS)$(VIEWS[k]).hidden=k!==v;$("days").hidden=v!=="training";$("plsw").hidden=v!=="training"&&v!=="heute";$("plsw").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",i===pn()));const S=serie();$("hsub").textContent=`${wd(today())} ${dd(today())} · Runde ${st.round}`+(S.n?` · Serie ${S.n} ${S.n===1?"Tag":"Tage"}${S.heute?"":", heute offen"}${S.n>1&&S.n>=S.best?" · Rekord":""}`:"");
  document.querySelectorAll(".tabs a").forEach(a=>a.dataset.v===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
- v==="training"?renderT():v==="fortschritt"?renderF():renderM();
+ v==="heute"?renderH(R0):v==="training"?renderT(R0):v==="fortschritt"?renderF():renderM();
  if(curView&&v!==curView)anim($(VIEWS[v]),FADE,240);curView=v}
 addEventListener("hashchange",()=>{render();scrollTo(0,0)});
 
@@ -431,24 +496,58 @@ function card(w,e,i,open,isDone){const id=w.k+i,n=nSets(e),on=st.sets[id]||[],c=
   H.length>1?`<ul class="hist">${H.slice(-5,-1).reverse().map(h=>`<li>${dd(h.d)}${h.r===7?" (Deload)":""}: ${fsj(e,h.s,id)}</li>`).join("")}</ul>`:""].join("");
  return s+(info?`<details class="more" data-h="${id}"${openH===id?" open":""}><summary>${e[6]&&!knee?(info.includes("<ul")||info.includes("Bestwert")?"Technik und Verlauf":"Technik"):"Verlauf"}</summary><div>${info}</div></details>`:"")+`</div>`}
 
-function renderT(){const day=new Date().getDay(),pl=PLANS[pn()][day];if(st.pd!==today()&&!/nopick/.test(location.search)){st.pd=today();if(pl!=null&&!Object.values(st.ts).some(t=>Date.now()-t<432e5))st.cur=pl} // nur eine laufende Einheit (< 12 h) hält den Tag fest; alte Reste fragt der Tag selbst ab
+// Heute: Empfehlung mit Begründung und Kalender
+function renderH(R){const run=running(),w=run?W.find(v=>Date.now()-(st.ts[v.k]||0)<432e5):R.i!=null?W[R.i]:null,T=today(),N=R.done?rec(sh(T,1),{...st,log:st.log}):null;
+ const m=new Date(T+"T12:00");m.setDate(1);m.setMonth(m.getMonth()+calM);const y=m.getFullYear(),mo=m.getMonth(),off=(m.getDay()+6)%7,len=new Date(y,mo+1,0).getDate(),iso=n=>`${y}-${String(mo+1).padStart(2,"0")}-${String(n).padStart(2,"0")}`;
+ const cell=d=>{const L=st.log.filter(l=>l.d===d),k=[...new Set(L.map(l=>l.w))].join(""),v=L[0]&&W.find(q=>q.k===L[0].w),done=(st.akt||[]).includes(d),game=(st.sp||[]).includes(d),fix=d>=T&&(st.sport||[]).includes(new Date(d+"T12:00").getDay()),mk=(game?"S":"")+(done?"●":fix&&!game?"○":"");
+  return `<button data-c="${d}" class="${d===T?"now":""}" aria-pressed="${d===calD}" style="${v?`--c:${v.c}`:""}" aria-label="${wd(d)} ${dd(d)}${L.map(l=>`, ${l.w} trainiert`).join("")}${game?", Spiel":""}${done?", Sport erledigt":fix?", Sporttag":""}">${+d.slice(8)}<b>${k}${mk}</b></button>`};
+ const D=calD&&calD.slice(0,7)===iso(1).slice(0,7)?calD:"",dL=D?st.log.filter(l=>l.d===D):[];
+ $("heute").innerHTML=`<div class="rec" style="${w?`--c:${w.c}`:""}"><div class="small">${run?"Läuft gerade":"Empfehlung für heute"}</div><h2>${run?`${w.k} · ${esc(w.t)}`:esc(R.t)}</h2>${run?"":`<ul>${R.y.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`}${N?`<div class="note" style="margin-top:8px">Morgen: ${esc(N.t)}</div>`:""}${w?`<button class="btn fin" id="go">${run?"Weiter trainieren":`${w.k} starten`}</button>`:""}<button class="btn fin ghost" id="oth">${w?"Anderen Tag wählen":"Trotzdem trainieren"}</button></div>
+ <div class="calh"><button id="cp" aria-label="Monat zurück">‹</button><h3>${m.toLocaleDateString("de-DE",{month:"long",year:"numeric"})}</h3><button id="cn" aria-label="Monat vor">›</button></div>
+ <div class="cal">${["Mo","Di","Mi","Do","Fr","Sa","So"].map(t=>`<small>${t}</small>`).join("")}${"<span></span>".repeat(off)}${Array.from({length:len},(_,n)=>cell(iso(n+1))).join("")}</div>
+ <div class="cald">${D?`<b>${wd(D)} ${dd(D)}</b> ${dL.length?dL.map(l=>{const n=Object.values(l.x||{}).reduce((q,a)=>q+a.length,0);return `${esc(l.w)} ${esc((W.find(v=>v.k===l.w)||{t:""}).t)}${n?` · ${n} ${n===1?"Satz":"Sätze"}`:""}`}).join(", "):"kein Training"}<br>${D<=T?`<button class="btn" data-tg="akt">${(st.akt||[]).includes(D)?"Sport austragen":"Sport erledigt"}</button>`:""}${D>=T?`<button class="btn" data-tg="sp">${(st.sp||[]).includes(D)?"Spiel austragen":"Spiel eintragen"}</button>`:""}`:`<span class="small">Tag antippen: ansehen oder Spiel eintragen. Buchstabe = Training, S = Spiel, ● = Sport erledigt, ○ = fester Sporttag</span>`}</div>`;
+ if($("go"))$("go").onclick=()=>{const i=W.indexOf(w);if(st.cur!==i){st.cur=i;openEx=null;armed=false}save();location.hash="training"};
+ $("oth").onclick=()=>{location.hash="training"};
+ $("cp").onclick=()=>{calM--;calD="";render()};$("cn").onclick=()=>{calM++;calD="";render()};
+ $("heute").querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{calD=calD===b.dataset.c?"":b.dataset.c;render()});
+ $("heute").querySelectorAll("[data-tg]").forEach(b=>b.onclick=()=>{const f=b.dataset.tg,a=st[f]||[];st[f]=a.includes(D)?a.filter(x=>x!==D):[...a,D];st.pd="";save();render()})}
+// Was Claude zu sehen bekommt: Plan, Empfehlung, letzte Einheiten. Kein Körpergewicht, keine Diagnosen
+function askText(q){const R=rec(today()),L=st.log.filter(l=>l.x).slice(-8),w=W[R.i??st.cur];
+ return `Du hilfst mir beim Krafttraining. Antworte auf Deutsch, kurz und konkret, als einfacher Text ohne Markdown. Nutze nur diese Daten und sag, wenn etwas fehlt. Beinübungen immer knieschonend: keine Sprünge, keine tiefen Kniebeugen. Bei Schmerzen nichts diagnostizieren, sondern weglassen und zum Arzt oder Physio raten.
+
+Heute: ${wd(today())} ${dd(today())}, Plan ${pn()?"Calisthenics":"Kraft"}, Runde ${st.round} von 7 (${phase(st.round)[0]}).
+Empfehlung der App: ${R.t}. ${R.y.join(". ")}.
+Übungen ${w.k} ${w.t}: ${w.x.filter(e=>!e[7]).map(e=>`${e[0]} ${e[3]}`).join("; ")}.
+Letzte Einheiten (kg × Wdh.; bei Dips und Klimmzügen ist kg das Zusatzgewicht):
+${L.map(l=>{const v=W.find(x=>x.k===l.w);return v?`${wd(l.d)} ${dd(l.d)} ${l.w} ${v.t}: ${Object.entries(l.x).map(([id,s])=>{const e=v.x[+id.slice(1)];return e?`${e[0]} ${fsj(e,s,id)}`:""}).filter(Boolean).join("; ")}`:""}).filter(Boolean).join("\n")||"noch keine"}
+
+Meine Frage: ${q}`}
+$("an").textContent=ART?"Zählt auf dein Claude-Limit. Claude bekommt deine letzten 8 Einheiten mit.":"Kopiert deine Frage mit den letzten 8 Einheiten. Dann in der Claude-App einfügen.";$("ab").textContent=ART?"Fragen":"Frage kopieren";
+let smp,asking=false;
+$("ab").onclick=async()=>{const q=$("aq").value.trim(),A=$("aa");if(!q){toast("Erst eine Frage eintippen.");$("aq").focus();return}if(asking)return;
+ if(!ART){try{await navigator.clipboard.writeText(askText(q));toast("Kopiert. Jetzt in der Claude-App einfügen.")}catch(e){toast("Kopieren hat nicht geklappt.")}return}
+ asking=true;$("ab").disabled=true;A.textContent="Claude denkt nach …";
+ try{smp??=await window.claude.use("sample");if(!smp){smp=undefined;throw {code:"not_granted"}}const r=await smp(askText(q),{cache:false,onText:t=>{A.textContent=t.text}});A.textContent=r.text+(r.truncated?" …":"")}
+ catch(e){A.textContent=e.code==="not_granted"?"Claude ist hier nicht freigegeben. Die Empfehlung oben geht auch ohne.":e.code==="rate_limited"?"Dein Claude-Limit ist gerade erreicht. Später nochmal versuchen.":"Das hat nicht geklappt. Bitte nochmal versuchen."}
+ asking=false;$("ab").disabled=false};
+
+function renderT(R){const pl=R.i;
  const [ph]=phase(st.round),w=W[st.cur];
  const O=ORDER[pn()];if($("days").dataset.p!==String(pn())){$("days").dataset.p=pn();$("days").innerHTML=O.map(i=>W[i]).map(x=>`<button class="day" style="--c:${x.c}"><b>${x.k}</b>${x.s||x.t}</button>`).join("");
   $("days").querySelectorAll(".day").forEach((b,n)=>b.onclick=()=>{const i=O[n];if(i===st.cur)return;st.cur=i;armed=false;openEx=null;fadeW=true;save();render()})}
  $("days").querySelectorAll(".day").forEach((b,i)=>{b.setAttribute("aria-pressed",O[i]===st.cur)});
- $("plsw").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-pressed",i===pn()));
  // Angefangen an einem früheren Tag (über 12 h her): erst speichern oder verwerfen, nie still mitschleppen
  const t0=st.ts[w.k];if(t0&&Date.now()-t0>432e5){const x=toLog(w),n=Object.values(x).reduce((s,a)=>s+a.length,0),d0=new Date(t0).toLocaleDateString("sv");
   if(!n){clear(w);save()}else{$("workout").innerHTML=`<h2>${w.k} · ${esc(w.t)}</h2><div class="alert info"><b>Angefangen am ${wd(d0)} ${dd(d0)}: ${n} ${n===1?"Satz":"Sätze"}</b><div class="small">${Object.entries(x).map(([id,s])=>esc(w.x[+id.slice(1)][0])+": "+fsj(w.x[+id.slice(1)],s,id)).join("<br>")}</div></div><button class="btn fin" id="kp">Mit Datum ${dd(d0)} speichern</button><button class="btn fin ghost" id="kd">Verwerfen</button>`;
    $("kp").onclick=()=>{commit(w,d0,0);save();toast(`✓ ${w.k} vom ${dd(d0)} gespeichert. Unter Fortschritt ansehen.`);render()};
-   $("kd").onclick=()=>{if(confirm(`Angefangenes ${w.k} vom ${dd(d0)} verwerfen?`)){clear(w);save();render()}};return}}
+   $("kd").onclick=()=>{if(twice($("kd"))){clear(w);save();render()}};return}}
  let total=0,doneN=0;const done=w.x.map((e,i)=>{const n=nSets(e),c=(st.sets[w.k+i]||[]).filter(x=>x<n).length;total+=n;doneN+=c;return c>=n});
  const act=openEx??done.findIndex(d=>!d);let al="";
  if(w.k==="C")al+=`<div class="alert">Knie: max. ca. 90° unter Last, Schmerz höchstens 3/10. Vorher 5–8 Min. Rad, dann 2 × 30 s Wandsitzen. <a href="#mehr" onclick="document.getElementById('knie').open=true">Regeln</a></div>`;
- if(w.k==="C"&&(st.sport||[]).includes((day+1)%7))al+=`<div class="alert info">Morgen Sport: heute lieber D, Beine einen Tag später.</div>`;
- const bkAge=st.bk?Math.round((Date.parse(today())-Date.parse(st.bk))/DAY):null,bkOld=saved&&saved.n&&(bkAge==null||bkAge>7);
+ if(w.k==="C"&&sportOn(st,sh(today(),1)))al+=`<div class="alert info">Morgen Sport: heute lieber D, Beine einen Tag später.</div>`;
+ const bkAge=st.bk?Math.round((Date.parse(today())-Date.parse(st.bk))/DAY):null,bkOld=!ART&&saved&&saved.n&&(bkAge==null||bkAge>7);
  const sv=saved?`<div class="saved" role="status"><b>✓ ${saved.k} · ${esc(saved.t)} ${saved.n?`gespeichert · ${saved.n<saved.tot?`${saved.n} von ${saved.tot} Sätzen`:`${saved.n} ${saved.n===1?"Satz":"Sätze"}`}${saved.min?` · ${saved.min} Min.`:""}`:"abgeschlossen, nichts gespeichert"}</b>${saved.f&&saved.f.length?`<div class="small" style="flex:1 1 100%">${saved.f.map(esc).join("<br>")}</div>`:""}${bkOld?`<div class="small" style="flex:1 1 100%">${bkAge==null?"Noch nie gesichert.":`Zuletzt gesichert vor ${bkAge} Tagen.`}</div><button id="bk2">Jetzt sichern</button>`:""}${saved.n?`<a href="#fortschritt">Fortschritt</a>`:""}<button id="undo">Rückgängig</button></div>`:"";
- $("workout").innerHTML=sv+`<h2>${w.k} · ${esc(w.t)}</h2><div class="meta">Runde ${st.round} · ${ph}${st.round===7?", Sätze halbiert":""} · ${doneN} von ${total} Sätzen${pl==null?" · heute: Spiel oder Rad + Sauna":st.cur!==pl&&!st.log.some(l=>l.d===today()&&W.some(v=>v.k===l.w&&grp(v)===grp(W[pl])))?` · heute dran: ${W[pl].k}`:""}</div>${al}`+
+ $("workout").innerHTML=sv+`<h2>${w.k} · ${esc(w.t)}</h2><div class="meta">Runde ${st.round} · ${ph}${st.round===7?", Sätze halbiert":""} · ${doneN} von ${total} Sätzen${R.done?"":pl==null?` · heute: ${R.t}`:st.cur!==pl?` · empfohlen: ${W[pl].k}`:""}</div>${al}`+
   w.x.map((e,i)=>e[7]?"":card(w,e,i,i===act,done[i])).join("")+
   `<button class="btn fin${doneN||armed?"":" ghost"}" id="fin">${armed?"Sicher? Nochmal tippen":"Workout abschließen"}</button>${armed?(()=>{const n=Object.values(toLog(w)).reduce((s,a)=>s+a.length,0);return `<p class="small">${n?`${n} ${n===1?"Satz wird":"Sätze werden"} gespeichert`:"Noch nichts eingetragen, es wird nichts gespeichert"}.</p>`})():""}<button class="btn fin ghost" id="akt" aria-pressed="${(st.akt||[]).includes(today())}">${(st.akt||[]).includes(today())?"✓ Heute Spiel, Basketball oder Rad · zurücknehmen":"Heute Spiel, Basketball oder Rad erledigt"}</button>`;
  $("akt").onclick=()=>{const t=today(),a=st.akt||[];st.akt=a.includes(t)?a.filter(d=>d!==t):[...a,t];save();render()};
@@ -486,7 +585,7 @@ function renderT(){const day=new Date().getDay(),pl=PLANS[pn()][day];if(st.pd!==
   const mi=t0?Math.round((Date.now()-t0)/6e4):0,min=mi>=5&&mi<=240?mi:0;
   // Einheit zählt zum Tag, an dem sie begonnen hat (Start 21 Uhr, Ende nach Mitternacht)
   const n=commit(w,t0&&Date.now()-t0<432e5?new Date(t0).toLocaleDateString("sv"):today(),min);
-  $("tstop").onclick();saved={k:w.k,t:w.t,n,tot,min,prev,f};if(grp(w)==="D")st.round=st.round>=7?1:st.round+1;const O=ORDER[pn()];st.cur=st.next=O[(O.indexOf(st.cur)+1)%O.length];save();fadeW=true;render();scrollTo({top:0,behavior:"smooth"})}}
+  $("tstop").onclick();saved={k:w.k,t:w.t,n,tot,min,prev,f};if(grp(w)==="D")st.round=st.round>=7?1:st.round+1;const O=ORDER[pn()];st.cur=st.next=O[(O.indexOf(st.cur)+1)%O.length];save();if(ART)flush();fadeW=true;render();scrollTo({top:0,behavior:"smooth"})}}
 // Was beim Abschließen gespeichert wird: abgehakte Sätze und Zeilen mit eingetragenen Wdh. (bzw. Sekunden). Leeres kg-Feld = angezeigter Vorschlag
 function toLog(w){const x={};w.x.forEach((e,i)=>{const id=w.k+i,n=nSets(e),on=st.sets[id]||[],a=st.w[id]||[],s=[];
   for(let j=0;j<n;j++){const v=a[j]||{};if(on.includes(j)||num(v.r)>0)s.push([num(v.k)??num(sug(e,id,j).k)??0,num(v.r)??0])}if(s.length)x[id]=s});return x}
@@ -529,10 +628,10 @@ function renderF(){const S=st.log.map((l,i)=>({l,i})).filter(o=>o.l.x).slice(-8)
   `<p class="small" style="margin-top:24px;line-height:1.8"><i class="dot a-ok"></i> Aufbau: in den letzten ${AMP.aufbau} Tagen trainiert, genug Sätze<br><i class="dot a-acc"></i> Erhalt: länger her oder weniger Sätze<br><i class="dot a-warn"></i> Abbau möglich: über ${AMP.abbau} Tage Pause<br>% = geschätzte Maximalkraft, erste gegen letzte Einheit (ab 3 Einheiten in 2 Wochen)</p>`;
  // Log bleibt nach Datum sortiert, sonst stimmt "Letztes Mal" nicht
  $("vf").querySelectorAll("[data-dt]").forEach(inp=>inp.onchange=()=>{const l=st.log[+inp.dataset.dt];if(!l||!/^\d{4}-\d\d-\d\d$/.test(inp.value)||inp.value>today()){inp.value=l?l.d:"";return}l.d=inp.value;saved=null;st.log.sort(byD);save();render()});
- $("vf").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const l=st.log[+b.dataset.del];if(l&&confirm(`Einheit vom ${dd(l.d)} (${l.w}) löschen? Das lässt sich nicht rückgängig machen.`)){st.log.splice(+b.dataset.del,1);saved=null;save();render()}})}
+ $("vf").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const l=st.log[+b.dataset.del];if(l&&twice(b)){st.log.splice(+b.dataset.del,1);saved=null;save();render()}})}
 
 function renderM(){const [ph,txt]=phase(st.round);$("rtxt").textContent=`${st.round} von 7 · ${ph}: ${txt}`;$("bw").value=st.bw??"";
- $("bktxt").textContent=`Nur auf diesem Handy. ${st.bk?"Gesichert: "+dd(st.bk):"Noch nie gesichert."}`;
+ $("bk").hidden=ART;$("bktxt").textContent=ART?(dirty||busy?"Wird online gespeichert …":"Online gespeichert, nur für dich sichtbar."):`Nur auf diesem Handy. ${st.bk?"Gesichert: "+dd(st.bk):"Noch nie gesichert."}`;
  $("sp").innerHTML=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"].map((t,i)=>`<button data-d="${(i+1)%7}" aria-label="${t}" aria-pressed="${(st.sport||[]).includes((i+1)%7)}">${t.slice(0,2)}</button>`).join("")}
 // Planwechsel: gleicher Tag im anderen Plan. Verlauf, Runde und angefangene Sätze bleiben
 $("plsw").querySelectorAll("button").forEach((b,i)=>b.onclick=()=>{if(i===pn())return;const n=ORDER[pn()].indexOf(st.cur);st.plan=i;st.cur=ORDER[i][Math.max(0,n)];armed=false;kgAsked=false;openEx=null;fadeW=true;save();render()});
@@ -543,8 +642,7 @@ document.addEventListener("click",ev=>{const s=ev.target.closest("summary");if(!
  c.style.overflow="hidden";const done=()=>{c.style.overflow="";delete c.dataset.busy};
  if(d.open){const a=anim(c,[{height:c.offsetHeight+"px",opacity:1},{height:"0px",opacity:0}],240);after(240,()=>{d.open=false;a&&a.cancel();done()})}
  else{d.open=true;anim(c,[{height:"0px",opacity:0},{height:c.offsetHeight+"px",opacity:1}],300);after(300,done)}});
-$("ver").innerHTML=`TimeToGym ${APPV} · <a href="brand.html">Marke</a>`;
-render();
+$("ver").innerHTML=`TimeToGym ${APPV} · ${ART?"Testversion auf claude.ai":`<a href="brand.html">Marke</a>`}`;
 $("wk").oninput=()=>{const k=num($("wk").value);$("wo").textContent=k>0?warm(k).map(([a,r])=>de(a)+" kg × "+r).join(" · ")+" · dann Arbeitssätze":""};
 const pc=()=>{const k=num($("pk").value),b=+$("pb").value;if(!(k>0)){$("po").textContent="";return}if(k<b){$("po").textContent="Weniger als die Stange.";return}
  const {out,rest}=plates(k,b);$("po").textContent=(out.length?"Pro Seite: "+out.map(de).join(" + ")+" kg":"Nur die Stange")+(rest>.01?` · Rest ${de(rest)} kg pro Seite geht nicht auf`:"")};
@@ -557,7 +655,7 @@ $("bk").onclick=async()=>{const n="TimeToGym-Daten.json",f=new File([JSON.string
 // Felder dürfen fehlen (alte Sicherungen), aber nicht null sein: null würde die Vorgaben überschreiben
 const isO=o=>!!o&&typeof o==="object"&&!Array.isArray(o),no=v=>v===undefined,arrs=o=>no(o)||isO(o)&&Object.values(o).every(Array.isArray);
 const validLog=d=>isO(d)&&Array.isArray(d.log)&&d.log.every(l=>isO(l)&&/^\d{4}-\d\d-\d\d$/.test(l.d)&&typeof l.w==="string"&&(l.x==null||isO(l.x)&&Object.values(l.x).every(s=>Array.isArray(s)&&s.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))))
- &&arrs(d.sets)&&arrs(d.w)&&(no(d.kg)||isO(d.kg))&&(no(d.ts)||isO(d.ts))&&(no(d.sport)||Array.isArray(d.sport))&&(no(d.akt)||Array.isArray(d.akt)&&d.akt.every(v=>/^\d{4}-\d\d-\d\d$/.test(v)))&&[d.cur,d.next].every(v=>no(v)||Number.isInteger(v)&&v>=0&&v<W.length)&&(no(d.plan)||d.plan===0||d.plan===1)&&(no(d.round)||Number.isInteger(d.round)&&d.round>=1&&d.round<=7);
+ &&arrs(d.sets)&&arrs(d.w)&&(no(d.kg)||isO(d.kg))&&(no(d.ts)||isO(d.ts))&&(no(d.sport)||Array.isArray(d.sport))&&(no(d.akt)||Array.isArray(d.akt)&&d.akt.every(v=>/^\d{4}-\d\d-\d\d$/.test(v)))&&(no(d.sp)||Array.isArray(d.sp)&&d.sp.every(v=>/^\d{4}-\d\d-\d\d$/.test(v)))&&[d.cur,d.next].every(v=>no(v)||Number.isInteger(v)&&v>=0&&v<W.length)&&(no(d.plan)||d.plan===0||d.plan===1)&&(no(d.round)||Number.isInteger(d.round)&&d.round>=1&&d.round<=7);
 console.assert(validLog({log:[{d:"2026-12-09",w:"A",x:{A0:[[11.25,10]]}},{d:"2026-12-01",w:"Z"}],cur:1})&&!validLog({log:[{d:"2026-12-01",w:"A",x:{A0:"kaputt"}}]})&&!validLog({log:[],cur:9})&&!validLog({log:[{d:"1.12.",w:"A"}]})&&!validLog({log:[],sets:null})&&!validLog({log:[],ts:null}),"validLog");
 $("ld").onchange=async()=>{try{const d=JSON.parse(await $("ld").files[0].text());
  // Altwerte-Datei: nur ergänzen, nichts ersetzen
@@ -565,10 +663,12 @@ $("ld").onchange=async()=>{try{const d=JSON.parse(await $("ld").files[0].text())
  else{if(!validLog(d))throw 0;
  // Vor dem Ersetzen beide Stände zeigen; ältere oder kleinere Datei = Warnung, sonst gehen neuere Einheiten still verloren
  const sm=g=>{const D=g.filter(l=>l.x).map(l=>l.d).sort();return {n:D.length,d:D.at(-1)||"",t:D.length?`${D.length} ${D.length===1?"Einheit":"Einheiten"}, letzte ${dd(D.at(-1))}`:"keine Einheiten"}},a=sm(d.log),b=sm(st.log);
- if(confirm(`${a.d<b.d||a.n<b.n?"Achtung: Die Datei hat ältere oder weniger Einheiten als dieses Handy. Was nur hier steht, geht verloren.\n\n":""}Datei: ${a.t}\nHier: ${b.t}\n\nBackup laden? Die Daten auf diesem Handy werden ersetzt.`)){st=Object.assign(FRESH(),st.old?{old:st.old}:{},d);st.log.sort(byD);saved=null;save();render()}}}catch(e){alert("Diese Datei ist kein gültiges Trainings-Backup. Nichts geändert.")}$("ld").value=""};
+ $("ldq").innerHTML=`<div class="alert"><div style="white-space:pre-line">${a.d<b.d||a.n<b.n?"Achtung: Die Datei hat ältere oder weniger Einheiten als dieses Handy. Was nur hier steht, geht verloren.\n\n":""}Datei: ${a.t}\nHier: ${b.t}\n\nBackup laden? Die Daten hier werden ersetzt.</div></div><button class="btn" id="ldy">Laden und ersetzen</button> <button class="btn" id="ldn">Abbrechen</button>`;$("ldq").hidden=false;$("ldn").onclick=()=>{$("ldq").hidden=true};
+ $("ldy").onclick=()=>{$("ldq").hidden=true;st=Object.assign(FRESH(),st.old?{old:st.old}:{},d);st.log.sort(byD);saved=null;save();render();toast("Backup geladen.")}}}catch(e){toast("Diese Datei ist kein gültiges Trainings-Backup. Nichts geändert.")}$("ld").value=""};
 // Browser bitten, die Trainingsdaten bei Platzmangel nicht zu löschen. Ersetzt das Sichern nicht
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(!ART&&"serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if(ART)artLoad();else{home=running()?"training":"heute";render()}
 }
 </script>
 </body>
