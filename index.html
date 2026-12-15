@@ -90,6 +90,7 @@ details.more>summary::before{content:"+ ";white-space:pre}details.more[open]>sum
 .en{all:unset;cursor:pointer;font-size:13px;color:var(--mute);margin:-13px 0 -11px;justify-self:start;padding:13px 0} /* Tippfläche 44 px, Lage wie vorher */.en:focus-visible{outline:2px solid var(--acc)}
 .alert{border-radius:var(--r);padding:10px 14px;margin:0 0 10px;font-size:15px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--warn)}
 .alert.info{border-left-color:var(--acc)}
+.alert a{display:inline-block;padding:12px 6px;margin:-12px -6px} /* Tippfläche 44 px, Zeile bleibt gleich hoch */
 .saved{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;border-radius:var(--r);padding:10px 14px;margin:0 0 12px;font-size:15px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ok)}
 .saved b{flex:1 1 100%}.saved a,.saved button{display:inline-flex;align-items:center;font:600 15px var(--f-body);color:var(--acc);background:none;border:0;padding:0;min-height:44px;cursor:pointer;text-decoration:none}
 .del{margin-top:6px;color:var(--warn)!important;border-color:var(--line)!important}
@@ -235,7 +236,7 @@ const W=[
   ["Dips","Dips",0,"3 × 6–10","RIR 2","2:30","2 Wdh. Reserve, am Wochenende ist Spiel"],
   ["Hängendes Beinheben","Hanging Leg Raises",0,"3 × 8–12","RIR 1–2","1:30","Ohne Schwung, Becken einrollen"]]}
 ];
-const APPV="v22 · 11.12.2026"; // bei jeder neuen Version mit V in sw.js hochzählen
+const APPV="v26 · 15.12.2026"; // bei jeder neuen Version mit V in sw.js hochzählen
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast("Speichern hat nicht geklappt. Bitte unter Mehr sichern.");return false}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const FRESH=()=>({cur:0,next:0,round:1,sets:{},kg:{},w:{},ts:{},log:[]});
@@ -412,7 +413,7 @@ function renderT(){const day=new Date().getDay(),pl=PLAN[day];if(st.pd!==today()
  const sv=saved?`<div class="saved" role="status"><b>✓ ${saved.k} · ${esc(saved.t)} ${saved.n?`gespeichert · ${saved.n<saved.tot?`${saved.n} von ${saved.tot} Sätzen`:`${saved.n} ${saved.n===1?"Satz":"Sätze"}`}${saved.min?` · ${saved.min} Min.`:""}`:"abgeschlossen, nichts gespeichert"}</b>${saved.f&&saved.f.length?`<div class="small" style="flex:1 1 100%">${saved.f.map(esc).join("<br>")}</div>`:""}${bkOld?`<div class="small" style="flex:1 1 100%">${bkAge==null?"Noch nie gesichert.":`Zuletzt gesichert vor ${bkAge} Tagen.`}</div><button id="bk2">Jetzt sichern</button>`:""}${saved.n?`<a href="#fortschritt">Fortschritt</a>`:""}<button id="undo">Rückgängig</button></div>`:"";
  $("workout").innerHTML=sv+`<h2>${w.k} · ${esc(w.t)}</h2><div class="meta">Runde ${st.round} · ${ph}${st.round===7?", Sätze halbiert":""} · ${doneN} von ${total} Sätzen${pl==null?" · heute: Spiel oder Rad + Sauna":st.cur!==pl&&!st.log.some(l=>l.d===today()&&l.w===W[pl].k)?` · heute dran: ${W[pl].k}`:""}</div>${al}`+
   w.x.map((e,i)=>e[7]?"":card(w,e,i,i===act,done[i])).join("")+
-  `<button class="btn fin${doneN||armed?"":" ghost"}" id="fin">${armed?"Sicher? Nochmal tippen":"Workout abschließen"}</button>${armed?(()=>{const n=Object.values(toLog(w)).reduce((s,a)=>s+a.length,0);return `<p class="small">${n?`${n} ${n===1?"Satz wird":"Sätze werden"} gespeichert`:"Noch nichts eingetragen, es wird nichts gespeichert"}. Danach geht es mit ${W[(st.cur+1)%W.length].k} weiter.</p>`})():""}<button class="btn fin ghost" id="akt" aria-pressed="${(st.akt||[]).includes(today())}">${(st.akt||[]).includes(today())?"✓ Heute Spiel, Basketball oder Rad · zurücknehmen":"Heute Spiel, Basketball oder Rad erledigt"}</button>`;
+  `<button class="btn fin${doneN||armed?"":" ghost"}" id="fin">${armed?"Sicher? Nochmal tippen":"Workout abschließen"}</button>${armed?(()=>{const n=Object.values(toLog(w)).reduce((s,a)=>s+a.length,0);return `<p class="small">${n?`${n} ${n===1?"Satz wird":"Sätze werden"} gespeichert`:"Noch nichts eingetragen, es wird nichts gespeichert"}.</p>`})():""}<button class="btn fin ghost" id="akt" aria-pressed="${(st.akt||[]).includes(today())}">${(st.akt||[]).includes(today())?"✓ Heute Spiel, Basketball oder Rad · zurücknehmen":"Heute Spiel, Basketball oder Rad erledigt"}</button>`;
  $("akt").onclick=()=>{const t=today(),a=st.akt||[];st.akt=a.includes(t)?a.filter(d=>d!==t):[...a,t];save();render()};
  const W_=$("workout"),ex=W_.querySelector(".ex"),key=w.k+act;
  if(fadeW)anim(W_,FADE,260);
@@ -523,7 +524,11 @@ $("ld").onchange=async()=>{try{const d=JSON.parse(await $("ld").files[0].text())
  // Altwerte-Datei: nur ergänzen, nichts ersetzen
  if(d&&!d.log&&d.old&&typeof d.old==="object"&&Object.values(d.old).every(v=>typeof v==="string")){st.old=d.old;saved=null;save();render();toast(`Alte Bestwerte geladen (${Object.keys(d.old).length} Übungen). Zu sehen unter „Technik und Verlauf“.`)}
  else{if(!validLog(d))throw 0;
- if(confirm("Backup laden? Die Daten auf diesem Handy werden ersetzt.")){st=Object.assign(FRESH(),st.old?{old:st.old}:{},d);saved=null;save();render()}}}catch(e){alert("Diese Datei ist kein gültiges Trainings-Backup. Nichts geändert.")}$("ld").value=""};
+ // Vor dem Ersetzen beide Stände zeigen; ältere oder kleinere Datei = Warnung, sonst gehen neuere Einheiten still verloren
+ const sm=g=>{const D=g.filter(l=>l.x).map(l=>l.d).sort();return {n:D.length,d:D.at(-1)||"",t:D.length?`${D.length} ${D.length===1?"Einheit":"Einheiten"}, letzte ${dd(D.at(-1))}`:"keine Einheiten"}},a=sm(d.log),b=sm(st.log);
+ if(confirm(`${a.d<b.d||a.n<b.n?"Achtung: Die Datei hat ältere oder weniger Einheiten als dieses Handy. Was nur hier steht, geht verloren.\n\n":""}Datei: ${a.t}\nHier: ${b.t}\n\nBackup laden? Die Daten auf diesem Handy werden ersetzt.`)){st=Object.assign(FRESH(),st.old?{old:st.old}:{},d);st.log.sort(byD);saved=null;save();render()}}}catch(e){alert("Diese Datei ist kein gültiges Trainings-Backup. Nichts geändert.")}$("ld").value=""};
+// Browser bitten, die Trainingsdaten bei Platzmangel nicht zu löschen. Ersetzt das Sichern nicht
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 </script>
